@@ -44,7 +44,7 @@ page_debut([
     </div>
     <div class="annexes-conseil__fiche" id="conseil">
       <?= fiche_conseil($conseil, [
-          'titre' => 'Conseil du jour',
+          'titre' => 'Conseil du jour', 'niveau' => 2,
           'actions_html' => bouton('Un autre conseil', 'services-annexes.php#conseil', ['taille' => 'compacte', 'attributs' => ['data-autre-conseil' => '#conseil-du-jour']])
               . bouton('Partager le conseil', null, ['type' => 'button', 'variante' => 'secondaire', 'taille' => 'compacte',
                   'attributs' => ['data-partager' => 'conseil', 'data-source' => '#conseil-du-jour', 'hidden' => true]]),
