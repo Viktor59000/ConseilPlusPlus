@@ -136,3 +136,26 @@ function libelle_horaire(string $horaire): string
 {
     return str_replace(':', ' h ', substr($horaire, 0, 5));
 }
+
+/**
+ * Le dernier rendez-vous déposé au guichet, pour la vue « des deux côtés » du Hall : rien de personnel
+ * (ni nom, ni email, ni téléphone), seulement ce que l'API transporte d'un côté à l'autre. Null si aucun.
+ */
+function dernier_depot(PDO $bdd): ?array
+{
+    $ligne = $bdd->query("SELECT id, statut, jour, TIME_FORMAT(horaire, '%H:%i') AS horaire, date_creation
+                          FROM inscriptions ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+    return $ligne ?: null;
+}
+
+/**
+ * Le ticket du visiteur connecté : son prochain rendez-vous à venir et non annulé, affiché dans l'en-tête de chaque
+ * page (le fil rouge du site). Null s'il n'en a pas.
+ */
+function ticket_du_visiteur(PDO $bdd, int $utilisateur): ?array
+{
+    $stmt = $bdd->prepare("SELECT id, statut, jour, TIME_FORMAT(horaire, '%H:%i') AS horaire, date_creation FROM inscriptions
+                           WHERE id_utilisateur = ? AND statut <> 'annule' AND jour >= CURDATE() ORDER BY jour, horaire LIMIT 1");
+    $stmt->execute([$utilisateur]);
+    return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+}

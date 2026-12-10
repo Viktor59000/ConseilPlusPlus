@@ -60,7 +60,7 @@ $delai = ucfirst(texte_hasard('delais'));
 page_debut([
     'titre' => 'Réclamations',
     'description' => 'Les Réclamations de ConseilPlus+ : une question, une réclamation, un devis Premium ? Mireille enregistre votre demande. Réponse sous 3 jours ou jamais.',
-    'page' => 'reclamations',
+    'page' => 'annexes',
     'css' => ['css/v2/pages/formulaire.css', 'css/v2/pages/reclamations.css'],
 ]);
 ?>

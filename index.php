@@ -1,25 +1,34 @@
 <?php
 /**
- * index.php — Le Hall (accueil du Guichet) : la démonstration en moins d'une minute.
- * Héros (gravure du cabinet + ticket de la file, lu dans les rendez-vous), conseil du jour (générateur : un autre
- * conseil sans recharger, partage), la phrase-manifeste qui s'encre et l'article du règlement du jour, le parcours d'un
- * dossier en quatre étapes illustrées, le mot du jour en bref et l'épisode de la semaine du feuilleton, puis
- * l'invitation à prendre rendez-vous. Styles : css/v2/pages/hall.css.
+ * index.php — Le Hall (accueil du Guichet) : la démonstration en trois temps.
+ * 1. Le héros : prendre un numéro (le ticket lit la vraie file des rendez-vous).
+ * 2. Des deux côtés du guichet : le dernier dossier déposé, vu par le client (site) et par Le Bureau (logiciel de
+ *    gestion), avec entre les deux les requêtes de l'API qui l'ont fait passer de l'un à l'autre, cochées selon son
+ *    statut réel. Rien de personnel n'est affiché (ni nom, ni email, ni téléphone).
+ * 3. Les horaires du guichet et l'invitation à prendre rendez-vous.
+ * Le conseil du jour, le Petit Moyen et le feuilleton vivent sur leurs pages (Services annexes, Le Petit Moyen).
+ * Styles : css/v2/pages/hall.css.
  */
 require_once __DIR__ . '/includes/init.php';
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/includes/gabarit.php';
-require_once __DIR__ . '/includes/tirage.php';
-require_once __DIR__ . '/includes/mot-du-jour.php';
-require_once __DIR__ . '/includes/textes.php';
-require_once __DIR__ . '/includes/feuilleton.php';
 require_once __DIR__ . '/includes/guichets.php';
 
-$conseil = tirer_conseil($bdd);
-$mot = mot_du_jour($bdd);
-$article = article_du_jour();
-$episode = episode_de_la_semaine();
 $file = file_du_guichet($bdd);
+$depot = dernier_depot($bdd);
+$exemple = $depot === null; // base vide : un dossier d'exemple, annoncé comme tel
+$depot ??= ['id' => 1, 'statut' => 'importe', 'jour' => date('Y-m-d', strtotime('+3 weekday')), 'horaire' => HORAIRES_GUICHET[2], 'date_creation' => date('Y-m-d H:i:s')];
+$statut = $depot['statut'];
+$numero = numero_rendez_vous($depot);
+// Les requêtes qui font traverser le dossier, et jusqu'où il est allé (statut réel côté site)
+$rang = ['nouveau' => 1, 'importe' => 2, 'confirme' => 3, 'annule' => 3][$statut] ?? 1;
+$requetes = [
+    ['POST', '/api/inscriptions.php', '201 Created', 'Le client dépose sa demande. Le site la range, statut « nouveau ».'],
+    ['GET', '/api/inscriptions.php?depuis_id=' . max(0, (int) $depot['id'] - 1), '200 OK', 'Le Bureau relève les demandes plus récentes que la dernière reçue, et les copie dans sa table inscris.'],
+    ['PATCH', '/api/inscriptions.php?id=' . (int) $depot['id'], '200 OK', 'Le Bureau tranche (confirmé ou annulé) et renvoie sa réponse au site.'],
+    ['DELETE', '/api/inscriptions.php', '200 OK', 'Une fois le jour passé, le site oublie le rendez-vous : seul Le Bureau en garde la trace.'],
+];
+const STATUT_COTE_BUREAU = ['nouveau' => 'Pas encore relevé', 'importe' => 'À traiter', 'confirme' => 'Confirmé', 'annule' => 'Annulé'];
 $dossier = isset($_SESSION['user_id']) ? 'compte.php' : 'login.php';
 $aujourdhui = new DateTimeImmutable('now', new DateTimeZone('Europe/Paris'));
 
@@ -28,7 +37,6 @@ page_debut([
     'description' => 'ConseilPlus+, le conseiller moyen : prenez rendez-vous au guichet, déposez votre problème, suivez votre dossier et repartez avec un verdict tamponné.',
     'page' => 'hall',
     'css' => ['css/v2/pages/hall.css'],
-    'scripts' => ['js/conseil.js', 'js/partage.js'],
 ]);
 ?>
 <section class="heros" data-enter aria-labelledby="heros-titre">
@@ -49,86 +57,48 @@ page_debut([
   </div>
 </section>
 
-<section class="ecran ecran--papier" id="conseil" aria-labelledby="conseil-titre">
-  <div class="conteneur grille hall-conseil">
-    <h2 id="conseil-titre">Le conseil du jour</h2>
-    <div class="c-8 hall-conseil__fiche">
-      <?= fiche_conseil($conseil, [
-          'titre' => 'Conseil du jour',
-          'actions_html' => bouton('Un autre conseil', 'index.php#conseil', ['taille' => 'compacte', 'attributs' => ['data-autre-conseil' => '#conseil-du-jour']])
-              . bouton('Partager le conseil', null, ['type' => 'button', 'variante' => 'secondaire', 'taille' => 'compacte',
-                  'attributs' => ['data-partager' => 'conseil', 'data-source' => '#conseil-du-jour', 'hidden' => true]]),
-      ]) ?>
-    </div>
-    <div class="d-10 hall-conseil__marge">
-      <p class="chapeau">Trois idées tirées au sort, qui ne se connaissaient pas, présentées les unes aux autres.</p>
-      <p>Le conseil ne concerne pas votre problème, mais il est disponible tout de suite, et un autre attend derrière.</p>
-      <p class="hall-conseil__mention"><?= e(texte_hasard('mentions')) ?></p>
-    </div>
-  </div>
-</section>
-
-<section class="ecran" id="reglement" aria-labelledby="reglement-titre">
-  <div class="conteneur hall-reglement">
-    <h2 id="reglement-titre" class="visuellement-cache">Le règlement intérieur</h2>
-    <p class="phrase-encre" data-encre>Ici, chaque problème est reçu, numéroté, tamponné, et traité <em>avec le plus grand sérieux</em>, ce qui ne veut pas dire correctement.</p>
-    <div class="hall-article">
-      <p class="hall-article__numero">Article <?= (int) $article['numero'] ?></p>
-      <p class="hall-article__texte"><?= e($article['texte']) ?></p>
-      <p class="hall-article__garde">Affiché ce matin par Bertrand, gardien du règlement, qui en connaît chaque article et n'en applique aucun à lui-même.</p>
-    </div>
-  </div>
-</section>
-
-<section class="ecran ecran--fond-2" id="parcours" aria-labelledby="parcours-titre">
+<section class="ecran ecran--fond-2 cotes" id="deux-cotes" aria-labelledby="cotes-titre">
   <div class="conteneur">
     <div class="ecran__tete">
-      <h2 id="parcours-titre">Un dossier en quatre étapes</h2>
-      <p class="chapeau">Le circuit est le même pour tout le monde. Seule la durée change, et personne au cabinet ne sait de quoi elle dépend.</p>
+      <h2 id="cotes-titre">Le même dossier, des deux côtés du guichet</h2>
+      <p class="chapeau">À gauche, ce que lit le client. À droite, ce que voit Le Bureau, le logiciel de gestion du cabinet. Entre les deux, l'API, qui transporte le dossier sans jamais l'ouvrir.</p>
     </div>
-    <div class="rangee rangee--classeur hall-parcours" style="--par: 4">
-      <?= carte(['etiquette' => 'Étape 1', 'titre' => 'Prendre rendez-vous', 'niveau' => 3,
-          'texte' => 'Choisissez un jour et un horaire au guichet, puis déposez votre problème en une phrase. Le cabinet préfère les phrases courtes.',
-          'scene' => ['nom' => 'guichet', 'alt' => 'Le guichet du cabinet : une grille en laiton, un tampon suspendu au-dessus d\'une feuille vierge, un cordon rouge pour contenir une foule qui n\'est pas venue.']]) ?>
-      <?= carte(['etiquette' => 'Étape 2', 'titre' => 'Recevoir le reçu', 'niveau' => 3,
-          'texte' => 'Le tampon « Reçu » s\'abat sur votre attestation de dépôt. Elle ne prouve rien, mais elle le prouve officiellement.',
-          'scene' => ['nom' => 'methode-1', 'alt' => 'Une enveloppe tombe dans une corbeille en laiton, entre deux piles de formulaires et une sonnette que personne n\'ose actionner.']]) ?>
-      <?= carte(['etiquette' => 'Étape 3', 'titre' => 'Attendre l\'instruction', 'niveau' => 3,
-          'texte' => 'Bertrand relève votre demande au Bureau et la range dans le bon casier, puis dans un autre, par prudence.',
-          'scene' => ['nom' => 'salle-de-tri', 'alt' => 'La salle de tri du Bureau : des casiers jusqu\'au plafond, chacun étiqueté, aucun dans l\'ordre.']]) ?>
-      <?= carte(['etiquette' => 'Étape 4', 'titre' => 'Lire le verdict', 'niveau' => 3,
-          'texte' => 'Le cabinet confirme votre rendez-vous et vous répond dans Mon dossier. La réponse est tamponnée, donc définitive.',
-          'scene' => ['nom' => 'dossier', 'alt' => 'Une chemise kraft sanglée de rouge, un tampon encreur et un stylo plume : tout ce qu\'il faut pour décider sans lire.']]) ?>
-    </div>
-    <p class="hall-parcours__suite"><?= lien_fleche('Ouvrir Mon dossier', $dossier) ?></p>
-  </div>
-</section>
+    <p class="cotes__source"><?= $exemple ? "Dossier d'exemple : aucun rendez-vous n'a encore été déposé." : 'Le dernier dossier déposé, en direct. Sans nom ni téléphone : le cabinet est absurde, pas indiscret.' ?></p>
+    <div class="cotes__grille">
+      <article class="cotes__feuille cotes__feuille--client" aria-labelledby="cotes-client">
+        <p class="cotes__lieu">Côté client · Mon dossier</p>
+        <h3 id="cotes-client" class="cotes__numero"><?= e($numero) ?></h3>
+        <dl class="cotes__champs">
+          <div><dt>Rendez-vous</dt><dd><?= e(libelle_jour_court($depot['jour'])) ?>,<br><span class="mono"><?= e(libelle_horaire($depot['horaire'])) ?></span></dd></div>
+          <div><dt>Déposé le</dt><dd class="mono"><?= e(date('d/m/Y', strtotime($depot['date_creation']))) ?></dd></div>
+          <div><dt>État</dt><dd><?= e(LIBELLES_INSCRIPTION[$statut] ?? $statut) ?></dd></div>
+        </dl>
+<?php if ($statut === 'confirme' || $statut === 'annule'): ?>
+        <?= tampon($statut === 'confirme' ? 'Confirmé' : 'Annulé', ['couleur' => $statut === 'confirme' ? 'vert' : 'rouge', 'taille' => 'petit', 'angle' => -7, 'decoratif' => true, 'classe' => 'cotes__tampon']) ?>
+<?php endif; ?>
+      </article>
 
-<section class="ecran" id="publications" aria-labelledby="publications-titre">
-  <div class="conteneur grille hall-publications">
-    <div class="c-5 hall-publications__tete">
-      <h2 id="publications-titre">À lire en attendant votre tour</h2>
-      <p class="chapeau">Les deux publications du cabinet : un dictionnaire tenu au jour le jour, et un feuilleton joué par l'équipe en costume de carton.</p>
-    </div>
-    <div class="d-7 hall-publications__liste">
-<?php if ($mot): ?>
-      <article class="hall-entree" aria-labelledby="mot-titre">
-        <h3 id="mot-titre">Le mot du jour</h3>
-        <p class="hall-entree__article"><b class="hall-entree__mot"><?= e($mot['mot']) ?></b>, <i><?= e($mot['nature']) ?></i>
-<?php if ($mot['format'] === 'sketch'): ?>
-          Mot joué en sketch par le conseiller et le stagiaire, qui conclut : « <?= e((string) chute_sketch($mot)) ?> »</p>
-<?php else: ?>
-          <?= e($mot['definition']) ?></p>
-<?php endif; ?>
-        <p><?= lien_fleche('Lire Le Petit Moyen', 'petit-moyen.php') ?></p>
-      </article>
-<?php endif; ?>
-      <article class="hall-entree" aria-labelledby="feuilleton-titre">
-        <h3 id="feuilleton-titre">Le feuilleton de la semaine</h3>
-        <p class="hall-entree__article"><b>La Plume et le Tampon</b>, épisode <?= (int) $episode['numero'] ?>, « <?= e($episode['titre']) ?> ». <?= e($episode['heraut']) ?></p>
-        <p><?= lien_fleche('Voir l\'épisode', 'petit-moyen.php#feuilleton') ?></p>
+      <ol class="cotes__fil" aria-label="Les requêtes de l'API qui font traverser le dossier">
+<?php foreach ($requetes as $i => [$methode, $chemin, $reponse, $phrase]): $faite = $i < $rang; ?>
+        <li class="cotes__requete<?= $faite ? ' cotes__requete--faite' : '' ?>">
+          <p class="cotes__ligne"><span class="cotes__methode"><?= $methode ?></span> <code><?= e($chemin) ?></code></p>
+          <p class="cotes__reponse"><?= $faite ? e($reponse) : 'pas encore' ?></p>
+          <p class="cotes__phrase"><?= e($phrase) ?></p>
+        </li>
+<?php endforeach; ?>
+      </ol>
+
+      <article class="cotes__feuille cotes__feuille--bureau<?= $statut === 'nouveau' ? ' cotes__feuille--attente' : '' ?>" aria-labelledby="cotes-bureau">
+        <p class="cotes__lieu">Côté Bureau · table inscris</p>
+        <h3 id="cotes-bureau" class="cotes__numero">remote_Id <?= (int) $depot['id'] ?></h3>
+        <dl class="cotes__champs mono">
+          <div><dt>jour</dt><dd><?= e($depot['jour']) ?></dd></div>
+          <div><dt>horaire</dt><dd><?= e($depot['horaire']) ?></dd></div>
+          <div><dt>Statut</dt><dd><?= e(STATUT_COTE_BUREAU[$statut] ?? $statut) ?></dd></div>
+        </dl>
       </article>
     </div>
+    <p class="cotes__suite"><?= lien_fleche("Lire la documentation de l'API", 'developpeurs.php') ?></p>
   </div>
 </section>
 

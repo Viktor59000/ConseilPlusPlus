@@ -1,0 +1,29 @@
+/* Services annexes (services-annexes.php) : le conseil du jour posé à côté du titre, puis le tableau d'affichage
+   des services (une ligne par service : nom, responsable, état). Couche « page ». */
+
+/* ---------- Le conseil du jour : le titre à gauche, la fiche à droite ---------- */
+.annexes-conseil { align-items: start; row-gap: var(--e-6); }
+.annexes-conseil__texte { grid-column: 1 / span 5; display: grid; gap: var(--e-5); }
+.annexes-conseil__fiche { grid-column: 7 / -1; }
+.annexes-conseil__fiche .attestation { max-width: none; }
+.annexes-conseil__mention { padding-left: var(--e-4); border-left: 2px solid var(--encre); font-size: var(--t-petit); font-style: italic; color: var(--encre-2); }
+@media (max-width: 1023px) { .annexes-conseil__texte, .annexes-conseil__fiche { grid-column: 1 / -1; } }
+
+/* ---------- Le tableau d'affichage ---------- */
+.affichage { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--encre); }
+.affichage__ligne {
+  position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); gap: var(--e-4);
+  align-items: baseline; padding: var(--e-5) 0; border-bottom: 1px solid var(--filet-fort);
+}
+.affichage__service { font-size: var(--t-lead); font-weight: var(--g-appui); color: var(--encre); text-decoration: none; }
+/* Toute la ligne est cliquable : le lien du service la couvre */
+.affichage__service::after { content: ""; position: absolute; inset: 0; }
+.affichage__ligne:hover .affichage__service { text-decoration: underline; text-underline-offset: .2em; }
+.affichage__service:focus-visible { outline: none; }
+.affichage__ligne:has(.affichage__service:focus-visible) { outline: 2px solid var(--encre); outline-offset: 4px; }
+.affichage__responsable { color: var(--encre-2); font-size: var(--t-petit); }
+.affichage__etat { font: 500 var(--t-petit)/1.4 var(--mono); }
+.affichage__etat--ferme { color: var(--rouge); }
+@media (max-width: 767px) {
+  .affichage__ligne { grid-template-columns: minmax(0, 1fr); gap: var(--e-1, 4px); }
+}

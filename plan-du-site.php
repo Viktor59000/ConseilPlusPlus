@@ -11,7 +11,8 @@ $connecte = isset($_SESSION['user_id']);
 // [pictogramme, titre de colonne, [[adresse, libellé, précision, [sous-pages]], …]]
 $plan = [
     ['guichet', 'Services', [
-        ['index.php', 'Le Hall', 'Le conseil du jour, le ticket, l\'article du règlement'],
+        ['index.php', 'Le Hall', 'Le ticket, le même dossier des deux côtés du guichet'],
+        ['services-annexes.php', 'Services annexes', 'Le conseil du jour et le tableau d\'affichage des services'],
         ['guichet.php', 'Le Guichet', 'Déposer une demande, prendre rendez-vous', [
             ['stagiaire.php', 'Questions pour un stagiaire'],
             ['duel.php', 'Le Duel'],

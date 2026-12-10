@@ -1,37 +1,43 @@
-/* Le Hall (index.php) : conseil du jour, règlement, parcours, publications, horaires. Couche « page ».
-   Chaque section a sa propre composition : le document posé avec une note en marge, la phrase seule, la rangée du
-   classeur, deux entrées de registre, le tableau des horaires tamponné. */
+/* Le Hall (index.php) : le dossier des deux côtés du guichet, puis les horaires. Couche « page ».
+   Le rouge du tampon n'apparaît que pour ce qui s'est réellement passé (requête faite, décision rendue). */
 
-/* ---------- Conseil du jour : la fiche posée sur huit colonnes, l'explication en marge, comme une note ---------- */
-.hall-conseil { align-items: start; row-gap: var(--e-6); }
-.hall-conseil__fiche .attestation { max-width: none; }
-.hall-conseil__marge { display: grid; gap: var(--e-4); padding-top: var(--e-7); }
-.hall-conseil__mention { padding-left: var(--e-4); border-left: 2px solid var(--laiton); margin-left: 0; font-size: var(--t-petit); font-style: italic; color: var(--encre-2); }
-@media (max-width: 1023px) { .hall-conseil__marge { grid-column: 1 / -1; } }
+/* ---------- Des deux côtés : feuille client · fil des requêtes · fiche du Bureau ---------- */
+.cotes__source { margin: calc(-1 * var(--e-5)) 0 var(--e-6); font-size: var(--t-petit); color: var(--encre-2); }
+.cotes__grille { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr); gap: var(--colonne-gap); align-items: start; }
+.cotes__feuille {
+  position: relative; display: grid; gap: var(--e-4); padding: var(--e-6);
+  background: var(--papier); border: 1px solid var(--filet-fort); border-radius: var(--r-petit);
+}
+.cotes__feuille--bureau { font-family: var(--mono); }
+.cotes__feuille--attente { opacity: .55; border-style: dashed; }
+.cotes__lieu { font-size: var(--t-petit); color: var(--encre-2); }
+.cotes__feuille--bureau .cotes__lieu { font-family: var(--police, inherit); }
+.cotes__numero { font: 500 clamp(1.25rem, 1rem + 1vw, 1.75rem)/1.1 var(--mono); letter-spacing: -.02em; }
+.cotes__champs { display: grid; gap: var(--e-3); margin: 0; }
+.cotes__champs > div { display: grid; grid-template-columns: 10ch minmax(0, 1fr); gap: var(--e-3); padding-top: var(--e-3); border-top: 1px solid var(--filet); }
+.cotes__champs dt { color: var(--encre-2); font-size: var(--t-petit); }
+.cotes__champs dd { margin: 0; }
+.cotes__tampon { position: absolute; right: var(--e-5); bottom: var(--e-5); }
 
-/* ---------- Règlement : la phrase-manifeste, puis l'article du jour sous un filet ---------- */
-.hall-reglement { display: grid; align-content: start; }
-.hall-reglement .phrase-encre { max-width: 20ch; }
-.hall-article { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--e-3) var(--colonne-gap); margin-top: var(--e-8); padding-top: var(--e-5); border-top: 1px solid var(--filet-fort); }
-.hall-article__numero { grid-column: 1 / span 3; font-size: var(--t-lead); font-weight: var(--g-appui); line-height: 1.5; }
-.hall-article__texte { grid-column: 4 / span 6; font-size: var(--t-lead); line-height: 1.5; }
-.hall-article__garde { grid-column: 4 / span 6; font-size: var(--t-petit); color: var(--encre-2); }
-@media (max-width: 1023px) { .hall-article__numero, .hall-article__texte, .hall-article__garde { grid-column: 1 / -1; } }
+.cotes__fil { list-style: none; margin: 0; padding: 0; display: grid; }
+.cotes__requete { position: relative; display: grid; gap: var(--e-2); padding: var(--e-4) 0 var(--e-4) var(--e-6); border-left: 2px dashed var(--filet-fort); color: var(--encre-2); }
+.cotes__requete::before {
+  content: ""; position: absolute; left: -7px; top: calc(var(--e-4) + .35em); width: 12px; height: 12px;
+  border: 2px solid var(--filet-fort); border-radius: 50%; background: var(--fond-2);
+}
+.cotes__requete--faite { border-left: 2px solid var(--encre); color: var(--encre); }
+.cotes__requete--faite::before { border-color: var(--rouge); background: var(--rouge); }
+.cotes__ligne { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--e-2); font-family: var(--mono); font-size: .9375rem; overflow-wrap: anywhere; }
+.cotes__methode { font-weight: 600; }
+.cotes__requete--faite .cotes__methode { color: var(--rouge); }
+.cotes__reponse { font: 500 var(--t-petit)/1.4 var(--mono); }
+.cotes__phrase { font-size: var(--t-petit); max-width: 40ch; }
+.cotes__suite { margin-top: var(--e-7); }
 
-/* ---------- Parcours : quatre fiches bord à bord ---------- */
-.hall-parcours .carte__image { aspect-ratio: 3 / 2; }
-.hall-parcours .carte__image img { object-position: center 60%; }
-.hall-parcours__suite { margin-top: var(--e-6); }
-
-/* ---------- Publications : deux entrées de registre, comme dans un dictionnaire (mot en gras, nature en italique) ---------- */
-.hall-publications { align-items: start; }
-.hall-publications__tete { display: grid; gap: var(--e-4); }
-.hall-publications__liste { display: grid; border-top: 2px solid var(--encre); }
-.hall-entree { display: grid; gap: var(--e-3); padding: var(--e-6) 0; border-bottom: 1px solid var(--filet-fort); }
-.hall-entree__article { font-size: var(--t-lead); line-height: 1.55; max-width: 34em; }
-.hall-entree__mot { font-weight: 600; }
-.hall-entree__article i { color: var(--encre-2); }
-@media (max-width: 1023px) { .hall-publications__liste { margin-top: var(--e-6); } }
+@media (max-width: 1023px) {
+  .cotes__grille { grid-template-columns: minmax(0, 1fr); }
+  .cotes__fil { padding-left: var(--e-3); }
+}
 
 /* ---------- Horaires : le tableau d'affichage, tamponné « Ouvert » ---------- */
 .hall-tableau { position: relative; border-top: 2px solid var(--encre); border-bottom: 1px solid var(--filet-fort); }

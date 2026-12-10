@@ -15,7 +15,7 @@ $standard['annonces'] = textes()['annonces'];
 page_debut([
     'titre' => 'Le standard',
     'description' => 'Le standard téléphonique de ConseilPlus+ : un conseil, une réclamation, le stagiaire… Votre appel est important, il sera donc mis en attente.',
-    'page' => 'reclamations',
+    'page' => 'annexes',
     'css' => ['css/v2/pages/reclamations.css'],
     'scripts' => ['js/standard.js'],
 ]);

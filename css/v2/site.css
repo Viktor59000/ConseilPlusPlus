@@ -100,6 +100,16 @@
     .entete__dossier { width: 48px; padding: 0; }
   }
 
+  /* ---------- Ticket du visiteur dans l'en-tête : son prochain rendez-vous, de page en page ---------- */
+  .entete__ticket {
+    display: inline-grid; grid-auto-flow: column; align-items: center; gap: var(--e-2); min-height: 36px; padding: 0 var(--e-3);
+    border: 1px dashed var(--encre); border-radius: var(--r-petit); color: var(--encre); text-decoration: none; font-size: .8125rem; white-space: nowrap;
+  }
+  .entete__ticket-numero { font: 600 .875rem/1 var(--mono); }
+  .entete__ticket-etat { color: var(--encre-2); }
+  .entete__ticket:hover { border-style: solid; }
+  @media (max-width: 1023px) { .entete__ticket-etat { display: none; } }
+
   /* ---------- Sections : chacune prend la hauteur de son contenu, avec la même respiration en haut et en bas.
      Seul le héros remplit le premier écran sous l'en-tête (--ecran), borné entre 560 et 1000 px.
      Pas de hauteur forcée : une section courte ne laisse pas un demi-écran vide sous elle. */

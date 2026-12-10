@@ -11,7 +11,7 @@
  * page_debut(array $meta) — clés :
  *   titre          titre de l'onglet (« Le Hall » → « Le Hall — ConseilPlus+ ») ; titre_complet : tel quel
  *   description    meta description (une phrase, propre à la page)
- *   page           entrée du menu en cours : hall | guichet | petit-moyen | personnel | reclamations | dossier
+ *   page           entrée du menu en cours : hall | guichet | petit-moyen | annexes | dossier
  *   racine         préfixe des adresses depuis la page ('' à la racine, '../' pour tests/) ; aussi base_href
  *                  (<base href>, pour une page servie à une autre adresse : erreur 404)
  *   canonical      adresse canonique (défaut : adresse publique + nom du script ; false : aucune)
@@ -32,14 +32,16 @@ require_once __DIR__ . '/theme.php';
 require_once __DIR__ . '/textes.php';
 require_once __DIR__ . '/url.php';
 require_once __DIR__ . '/ui/ui.php';
+require_once __DIR__ . '/bdd.php';
+require_once __DIR__ . '/guichets.php';
 
 /** Entrées du menu principal : clé de page => [adresse, libellé, pictogramme (includes/ui/pictos.php)]. */
+// Menu resserré à l'essentiel : le guichet (prendre rendez-vous) et la publication du cabinet. « Mon dossier » est à
+// droite ; le Hall est le logo ; le reste (Personnel, Réclamations, Messmerde, standard…) passe par les Services annexes.
 const MENU_SITE = [
-    'hall' => ['index.php', 'Le Hall', 'sonnette'],
     'guichet' => ['guichet.php', 'Le Guichet', 'guichet'],
     'petit-moyen' => ['petit-moyen.php', 'Le Petit Moyen', 'plume'],
-    'personnel' => ['cabinet.php', 'Le Personnel', 'tampon'],
-    'reclamations' => ['contact.php', 'Réclamations', 'telephone'],
+    'annexes' => ['services-annexes.php', 'Services annexes', 'tampon'],
 ];
 
 /** Feuilles du nouveau site intégrées dans la page, minifiées, chemins des polices réécrits depuis la page. */
@@ -131,6 +133,20 @@ function page_debut(array $meta): void
     echo '</ul></nav><div class="entete__outils">';
     echo bouton('Mon dossier', $racine . $dossier, ['variante' => 'secondaire', 'taille' => 'compacte', 'fleche' => false,
         'icone_html' => picto('chemise'), 'classe' => 'entete__dossier', 'attributs' => ['aria-current' => $page === 'dossier' ? 'page' : null]]);
+    // Le ticket du visiteur : son prochain rendez-vous le suit de page en page, avec l'état réel de son dossier
+    $ticket = null;
+    if ($connecte) {
+        try {
+            $ticket = ticket_du_visiteur(bdd(), (int) $_SESSION['user_id']);
+        } catch (Throwable) {
+            $ticket = null; // base injoignable : l'en-tête s'affiche sans ticket
+        }
+    }
+    if ($ticket) {
+        echo '<a class="entete__ticket" href="', e($racine), 'compte.php#rendez-vous" title="Votre prochain rendez-vous">',
+            '<span class="entete__ticket-numero">N° ', sprintf('%03d', (int) $ticket['id']), '</span>',
+            '<span class="entete__ticket-etat">', e(ETAPES_RENDEZ_VOUS[$ticket['statut']]['libelle'] ?? ''), '</span></a>';
+    }
     echo theme_bouton(), regime_volet();
     echo '<button class="outil menu-bouton" type="button" aria-expanded="false" aria-controls="menu-principal">'
         . '<span class="visuellement-cache">Menu</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>';
@@ -142,8 +158,8 @@ function page_fin(): void
     $meta = $GLOBALS['gabarit_meta'] ?? [];
     $racine = (string) ($meta['racine'] ?? '');
     $colonnes = [
-        'Services' => [['guichet.php', 'Le Guichet'], ['compte.php', 'Mon dossier'], ['petit-moyen.php', 'Le Petit Moyen'], ['messmerde.php', 'Messmerde'], ['produit.php', 'Nos formules']],
-        'Le cabinet' => [['cabinet.php', 'Le Personnel'], ['contact.php', 'Réclamations'], ['standard.php', 'Le standard'], ['application.php', 'L\'application'], ['plan-du-site.php', 'Plan du site']],
+        'Services' => [['guichet.php', 'Le Guichet'], ['compte.php', 'Mon dossier'], ['petit-moyen.php', 'Le Petit Moyen'], ['services-annexes.php', 'Services annexes'], ['produit.php', 'Nos formules']],
+        'Le cabinet' => [['index.php', 'Le Hall'], ['cabinet.php', 'Le Personnel'], ['contact.php', 'Réclamations'], ['application.php', 'L\'application'], ['plan-du-site.php', 'Plan du site']],
         'Légal' => [['mentions-legales.php', 'Mentions légales'], ['confidentialite.php', 'Confidentialité'], ['accessibilite.php', 'Accessibilité']],
         'Développeurs' => [['developpeurs.php', 'L\'API'], ['api/openapi.php', 'Description OpenAPI'], ['api/conseils.php', 'Un conseil en JSON']],
     ];
