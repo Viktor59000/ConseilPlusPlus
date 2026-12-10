@@ -159,9 +159,9 @@ function page_fin(): void
     $racine = (string) ($meta['racine'] ?? '');
     $colonnes = [
         'Services' => [['guichet.php', 'Le Guichet'], ['compte.php', 'Mon dossier'], ['petit-moyen.php', 'Le Petit Moyen'], ['services-annexes.php', 'Services annexes'], ['produit.php', 'Nos formules']],
-        'Le cabinet' => [['index.php', 'Le Hall'], ['cabinet.php', 'Le Personnel'], ['contact.php', 'Réclamations'], ['application.php', 'L\'application'], ['plan-du-site.php', 'Plan du site']],
+        'Le cabinet' => [['index.php', 'Le Hall'], ['cabinet.php', 'Le Personnel'], ['contact.php', 'Réclamations'], ['plan-du-site.php', 'Plan du site']],
         'Légal' => [['mentions-legales.php', 'Mentions légales'], ['confidentialite.php', 'Confidentialité'], ['accessibilite.php', 'Accessibilité']],
-        'Développeurs' => [['developpeurs.php', 'L\'API'], ['api/openapi.php', 'Description OpenAPI'], ['api/conseils.php', 'Un conseil en JSON']],
+        'Partenaires' => [['developpeurs.php', 'Espace partenaires'], ['application.php', 'L\'application']],
     ];
     echo "</main>\n<footer class=\"pied\"><div class=\"conteneur\"><div class=\"pied__grille\">";
     // Colonne de la marque : logo, devise, et le régime « Guichet adapté » (CERFA 0-A)

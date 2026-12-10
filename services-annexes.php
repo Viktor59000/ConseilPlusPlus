@@ -25,7 +25,6 @@ $services = [
     ['attestation.php', 'Documents officiels', 'Le doyen', 'Ouvert, tampon encré ce matin', true],
     ['feuilleton.php', 'Le feuilleton', 'La troupe du cabinet', 'Un épisode par semaine', true],
     ['application.php', 'L\'application', 'Le service mobile', 'Ouvert, même hors ligne', true],
-    ['developpeurs.php', 'L\'API', 'Les machines', 'Ouvert jour et nuit : le seul service sérieux', true],
 ];
 
 page_debut([
@@ -45,7 +44,7 @@ page_debut([
     </div>
     <div class="annexes-conseil__fiche" id="conseil">
       <?= fiche_conseil($conseil, [
-          'titre' => 'Conseil du jour',
+          'titre' => 'Conseil du jour', 'niveau' => 2,
           'actions_html' => bouton('Un autre conseil', 'services-annexes.php#conseil', ['taille' => 'compacte', 'attributs' => ['data-autre-conseil' => '#conseil-du-jour']])
               . bouton('Partager le conseil', null, ['type' => 'button', 'variante' => 'secondaire', 'taille' => 'compacte',
                   'attributs' => ['data-partager' => 'conseil', 'data-source' => '#conseil-du-jour', 'hidden' => true]]),

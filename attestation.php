@@ -49,7 +49,7 @@ echo bandeau_guichets('documents');
       <form class="feuille" data-demande hidden aria-labelledby="formulaire-titre">
         <div class="feuille__entete">
           <h2 id="formulaire-titre">Le formulaire du jour</h2>
-          <p class="mono">Remis par Bertrand avant toute demande. Un formulaire par jour, le même pour tous. Les cases restent dans votre navigateur.</p>
+          <p class="mono">Remis par Bertrand avant toute demande. Un formulaire par jour, le même pour tous. Rien n'est transmis au cabinet, qui a assez de papier.</p>
         </div>
         <fieldset class="formulaire-jour">
           <legend><span class="mono">Formulaire <?= e($formulaire['code']) ?></span> <?= e($formulaire['titre']) ?></legend>

@@ -2,9 +2,9 @@
 /**
  * index.php — Le Hall (accueil du Guichet) : la démonstration en trois temps.
  * 1. Le héros : prendre un numéro (le ticket lit la vraie file des rendez-vous).
- * 2. Des deux côtés du guichet : le dernier dossier déposé, vu par le client (site) et par Le Bureau (logiciel de
- *    gestion), avec entre les deux les requêtes de l'API qui l'ont fait passer de l'un à l'autre, cochées selon son
- *    statut réel. Rien de personnel n'est affiché (ni nom, ni email, ni téléphone).
+ * 2. Un dossier, deux exemplaires : le dernier rendez-vous déposé, vu par le client (site) et par le registre du
+ *    cabinet (Le Bureau), avec entre les deux le circuit du dossier, coché selon son statut réel (qui reflète les
+ *    appels à l'API : dépôt, relève, décision, purge). Rien de personnel n'est affiché. Tout le texte reste dans le rôle.
  * 3. Les horaires du guichet et l'invitation à prendre rendez-vous.
  * Le conseil du jour, le Petit Moyen et le feuilleton vivent sur leurs pages (Services annexes, Le Petit Moyen).
  * Styles : css/v2/pages/hall.css.
@@ -20,15 +20,15 @@ $exemple = $depot === null; // base vide : un dossier d'exemple, annoncé comme 
 $depot ??= ['id' => 1, 'statut' => 'importe', 'jour' => date('Y-m-d', strtotime('+3 weekday')), 'horaire' => HORAIRES_GUICHET[2], 'date_creation' => date('Y-m-d H:i:s')];
 $statut = $depot['statut'];
 $numero = numero_rendez_vous($depot);
-// Les requêtes qui font traverser le dossier, et jusqu'où il est allé (statut réel côté site)
+// Le circuit d'un dossier, et jusqu'où le dernier est allé (son état réel)
 $rang = ['nouveau' => 1, 'importe' => 2, 'confirme' => 3, 'annule' => 3][$statut] ?? 1;
-$requetes = [
-    ['POST', '/api/inscriptions.php', '201 Created', 'Le client dépose sa demande. Le site la range, statut « nouveau ».'],
-    ['GET', '/api/inscriptions.php?depuis_id=' . max(0, (int) $depot['id'] - 1), '200 OK', 'Le Bureau relève les demandes plus récentes que la dernière reçue, et les copie dans sa table inscris.'],
-    ['PATCH', '/api/inscriptions.php?id=' . (int) $depot['id'], '200 OK', 'Le Bureau tranche (confirmé ou annulé) et renvoie sa réponse au site.'],
-    ['DELETE', '/api/inscriptions.php', '200 OK', 'Une fois le jour passé, le site oublie le rendez-vous : seul Le Bureau en garde la trace.'],
+$circuit = [
+    ['Déposé', 'au guichet n° 1', 'Votre demande est reçue, numérotée, et rangée dans la corbeille du jour.'],
+    ['Relevé', 'par le service du tri', 'Bertrand passe à la levée, recopie le dossier dans le registre du cabinet, et le pose sur le bon bureau.'],
+    ['Tranché', 'par le conseiller moyen', 'Le rendez-vous est confirmé ou annulé. La réponse vous revient, tamponnée, dans Mon dossier.'],
+    ['Archivé', 'aux archives du sous-sol', "Le jour passé, votre exemplaire disparaît de votre dossier. Le cabinet, lui, n'oublie rien."],
 ];
-const STATUT_COTE_BUREAU = ['nouveau' => 'Pas encore relevé', 'importe' => 'À traiter', 'confirme' => 'Confirmé', 'annule' => 'Annulé'];
+const ETAT_REGISTRE = ['nouveau' => 'Pas encore relevé', 'importe' => "À l'étude", 'confirme' => 'Confirmé', 'annule' => 'Annulé'];
 $dossier = isset($_SESSION['user_id']) ? 'compte.php' : 'login.php';
 $aujourdhui = new DateTimeImmutable('now', new DateTimeZone('Europe/Paris'));
 
@@ -60,13 +60,13 @@ page_debut([
 <section class="ecran ecran--fond-2 cotes" id="deux-cotes" aria-labelledby="cotes-titre">
   <div class="conteneur">
     <div class="ecran__tete">
-      <h2 id="cotes-titre">Le même dossier, des deux côtés du guichet</h2>
-      <p class="chapeau">À gauche, ce que lit le client. À droite, ce que voit Le Bureau, le logiciel de gestion du cabinet. Entre les deux, l'API, qui transporte le dossier sans jamais l'ouvrir.</p>
+      <h2 id="cotes-titre">Un dossier, deux exemplaires</h2>
+      <p class="chapeau">Chaque demande est établie en double : un exemplaire pour vous, un pour le registre du cabinet. Entre les deux, un circuit en quatre temps, que rien n'accélère.</p>
     </div>
-    <p class="cotes__source"><?= $exemple ? "Dossier d'exemple : aucun rendez-vous n'a encore été déposé." : 'Le dernier dossier déposé, en direct. Sans nom ni téléphone : le cabinet est absurde, pas indiscret.' ?></p>
+    <p class="cotes__source"><?= $exemple ? "Spécimen : le guichet n'a encore reçu personne aujourd'hui." : "Le dernier dossier reçu au guichet, tel qu'il est à cet instant. Les noms sont couverts : le cabinet est lent, pas indiscret." ?></p>
     <div class="cotes__grille">
       <article class="cotes__feuille cotes__feuille--client" aria-labelledby="cotes-client">
-        <p class="cotes__lieu">Côté client · Mon dossier</p>
+        <p class="cotes__lieu">Votre exemplaire</p>
         <h3 id="cotes-client" class="cotes__numero"><?= e($numero) ?></h3>
         <dl class="cotes__champs">
           <div><dt>Rendez-vous</dt><dd><?= e(libelle_jour_court($depot['jour'])) ?>,<br><span class="mono"><?= e(libelle_horaire($depot['horaire'])) ?></span></dd></div>
@@ -78,27 +78,27 @@ page_debut([
 <?php endif; ?>
       </article>
 
-      <ol class="cotes__fil" aria-label="Les requêtes de l'API qui font traverser le dossier">
-<?php foreach ($requetes as $i => [$methode, $chemin, $reponse, $phrase]): $faite = $i < $rang; ?>
+      <ol class="cotes__fil" aria-label="Le circuit d'un dossier au cabinet">
+<?php foreach ($circuit as $i => [$etape, $qui, $phrase]): $faite = $i < $rang; ?>
         <li class="cotes__requete<?= $faite ? ' cotes__requete--faite' : '' ?>">
-          <p class="cotes__ligne"><span class="cotes__methode"><?= $methode ?></span> <code><?= e($chemin) ?></code></p>
-          <p class="cotes__reponse"><?= $faite ? e($reponse) : 'pas encore' ?></p>
+          <p class="cotes__ligne"><span class="cotes__methode"><?= e($etape) ?></span> <span><?= e($qui) ?></span></p>
+          <p class="cotes__reponse"><?= $faite ? 'Fait' : 'Pas encore' ?></p>
           <p class="cotes__phrase"><?= e($phrase) ?></p>
         </li>
 <?php endforeach; ?>
       </ol>
 
       <article class="cotes__feuille cotes__feuille--bureau<?= $statut === 'nouveau' ? ' cotes__feuille--attente' : '' ?>" aria-labelledby="cotes-bureau">
-        <p class="cotes__lieu">Côté Bureau · table inscris</p>
-        <h3 id="cotes-bureau" class="cotes__numero">remote_Id <?= (int) $depot['id'] ?></h3>
+        <p class="cotes__lieu">Exemplaire du cabinet · registre des rendez-vous</p>
+        <h3 id="cotes-bureau" class="cotes__numero">Registre n° <?= sprintf('%04d', (int) $depot['id']) ?></h3>
         <dl class="cotes__champs mono">
-          <div><dt>jour</dt><dd><?= e($depot['jour']) ?></dd></div>
-          <div><dt>horaire</dt><dd><?= e($depot['horaire']) ?></dd></div>
-          <div><dt>Statut</dt><dd><?= e(STATUT_COTE_BUREAU[$statut] ?? $statut) ?></dd></div>
+          <div><dt>Jour</dt><dd><?= e(date('d/m/Y', strtotime($depot['jour']))) ?></dd></div>
+          <div><dt>Heure</dt><dd><?= e($depot['horaire']) ?></dd></div>
+          <div><dt>État</dt><dd><?= e(ETAT_REGISTRE[$statut] ?? $statut) ?></dd></div>
         </dl>
       </article>
     </div>
-    <p class="cotes__suite"><?= lien_fleche("Lire la documentation de l'API", 'developpeurs.php') ?></p>
+    <p class="cotes__suite"><?= lien_fleche('Ouvrir mon dossier', $dossier) ?></p>
   </div>
 </section>
 
