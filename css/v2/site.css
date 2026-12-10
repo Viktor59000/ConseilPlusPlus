@@ -138,6 +138,12 @@
   .heros__visuel { grid-column: 7 / -1; position: relative; align-self: start; }
   .heros__visuel .scene { aspect-ratio: 4 / 5; max-height: calc(var(--ecran) - var(--e-7) - var(--e-8)); width: 100%; }
   /* Un papier posé sur la gravure (ticket, plaque) : dans le cadre, en bas à gauche, jamais à cheval sur son bord */
+  /* Un document HTML (attestation, facture, ticket) à la place d'une gravure : posé à plat, la plaque légèrement dessus */
+  .heros__visuel--document { display: grid; justify-items: center; padding-top: var(--e-4); }
+  .heros__visuel--document > .attestation { width: 100%; max-width: 34rem; transform: rotate(-1deg); box-shadow: var(--ombre-papier-haute); }
+  .heros__visuel--document > .ticket { margin: var(--e-6) 0 var(--e-10); transform: scale(1.7) rotate(-2deg); transform-origin: top center; box-shadow: var(--ombre-papier-haute); }
+  @media (max-width: 1023px) { .heros__visuel--document > .ticket { transform: scale(1.3) rotate(-2deg); margin-bottom: var(--e-8); } }
+  .heros__visuel--document .heros__pose { position: relative; left: auto; bottom: auto; justify-self: end; margin-top: calc(-1 * var(--e-7)); }
   .heros__pose { position: absolute; left: var(--e-5); bottom: var(--e-5); max-width: calc(100% - 2 * var(--e-5)); }
   @media (max-width: 1023px) {
     .heros { min-height: 0; }
@@ -170,10 +176,10 @@
 
   /* ---------- Phrase qui s'encre mot à mot (data-encre) : lisible d'emblée (encre pâle 6:1), puis encrée ---------- */
   .phrase-encre { font-size: clamp(2rem, 1.2rem + 3.3vw, 4.25rem); font-weight: var(--g-titre); line-height: 1.08; letter-spacing: var(--approche-titre); max-width: 22ch; text-wrap: balance; }
-  .phrase-encre em { font-style: normal; color: var(--rouge); }
+  .phrase-encre em { font-style: normal; color: var(--encre); }
   .encre-mot { color: var(--encre-pale); transition: color var(--d-encre) ease-out, text-shadow var(--d-encre) ease-out; transition-delay: calc(var(--i) * 70ms); }
   .encre-mot.est-encre { color: var(--encre); }
-  .encre-mot--accent.est-encre { color: var(--rouge); }
+  .encre-mot--accent.est-encre { color: var(--encre); }
 
   /* ---------- Pied de page ---------- */
   .pied { background: var(--fond-2); border-top: 1px solid var(--filet); padding: var(--e-8) 0 var(--e-6); font-size: var(--t-petit); }

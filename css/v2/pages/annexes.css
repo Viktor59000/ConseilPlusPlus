@@ -23,7 +23,7 @@
 .affichage__ligne:has(.affichage__service:focus-visible) { outline: 2px solid var(--encre); outline-offset: 4px; }
 .affichage__responsable { color: var(--encre-2); font-size: var(--t-petit); }
 .affichage__etat { font: 500 var(--t-petit)/1.4 var(--mono); }
-.affichage__etat--ferme { color: var(--rouge); }
+.affichage__etat--ferme { color: var(--encre-2); font-style: italic; }
 @media (max-width: 767px) {
   .affichage__ligne { grid-template-columns: minmax(0, 1fr); gap: var(--e-1, 4px); }
 }

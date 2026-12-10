@@ -18,7 +18,7 @@
 .episode-cote { display: grid; gap: var(--e-6); align-content: start; }
 .episode-cote .ecran__tete { margin-bottom: 0; }
 @media (min-width: 1024px) { .episode-cote { position: sticky; top: calc(var(--nav) + var(--e-5)); align-self: start; } }
-.precedemment { display: grid; gap: var(--e-3); padding: var(--e-5); background: var(--fond); border-left: 3px solid var(--rouge); }
+.precedemment { display: grid; gap: var(--e-3); padding: var(--e-5); background: var(--fond); border-left: 3px solid var(--encre); }
 .precedemment--premier { color: var(--encre-2); font-style: italic; }
 .precedemment__titre { font-size: var(--t-h3); }
 .distribution { display: grid; gap: var(--e-3); }
@@ -40,8 +40,8 @@
 .liste-episodes li { display: flex; border-right: 1px solid var(--filet-fort); border-bottom: 1px solid var(--filet-fort); }
 .liste-episodes__lien { flex: 1; display: grid; gap: var(--e-3); align-content: start; justify-items: start; min-height: 168px; padding: var(--e-5); text-decoration: none; transition: background-color var(--d-out) var(--courbe); }
 .liste-episodes__lien:hover { background: var(--papier); transition-duration: var(--d-in); }
-.liste-episodes__lien[aria-current] { background: var(--papier); box-shadow: inset 0 3px 0 var(--rouge); }
-.liste-episodes__numero { font-size: var(--t-chiffre); line-height: 1; color: var(--rouge); }
+.liste-episodes__lien[aria-current] { background: var(--papier); box-shadow: inset 0 3px 0 var(--encre); }
+.liste-episodes__numero { font-size: var(--t-chiffre); line-height: 1; color: var(--encre); }
 .liste-episodes__titre { font-size: var(--t-lead); font-weight: var(--g-appui); line-height: 1.25; }
 @media (max-width: 1023px) { .liste-episodes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 639px) { .liste-episodes { grid-template-columns: 1fr; } .liste-episodes__lien { min-height: 0; } }

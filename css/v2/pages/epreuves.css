@@ -28,7 +28,7 @@
 .question { border: 0; margin: 0; padding: 0 0 var(--e-5); min-width: 0; border-bottom: 1px dotted var(--filet-fort); display: grid; gap: var(--e-2); }
 .question:last-of-type { border-bottom: 0; }
 .question legend { padding: 0; margin-bottom: var(--e-2); font-weight: var(--g-appui); line-height: 1.4; }
-.question legend .mono { color: var(--rouge); margin-right: var(--e-2); }
+.question legend .mono { color: var(--encre); margin-right: var(--e-2); }
 .question__choix { display: grid; grid-template-columns: 22px 1fr; gap: var(--e-3); align-items: start; min-height: 44px; padding: var(--e-2) 0; cursor: pointer; }
 .question__choix input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--encre); }
 
@@ -49,15 +49,15 @@
 /* Seconde section : règlement, tableau d'honneur */
 .epreuve-annexe { align-items: start; }
 .liste-reglement { padding-left: 1.4em; display: grid; gap: var(--e-3); }
-.liste-reglement li::marker { font: 500 var(--t-petit) var(--mono); color: var(--rouge); }
+.liste-reglement li::marker { font: 500 var(--t-petit) var(--mono); color: var(--encre); }
 .honneur { list-style: none; padding: 0; border-top: 1px solid var(--filet-fort); }
 .honneur li { display: grid; grid-template-columns: 40px 1fr auto auto; gap: var(--e-4); align-items: baseline; padding: var(--e-3) 0; border-bottom: 1px solid var(--filet); }
 .honneur__rang { font: 500 var(--t-lead)/1 var(--mono); color: var(--encre-2); }
-.honneur li:first-child .honneur__rang { color: var(--rouge); }
+.honneur li:first-child .honneur__rang { color: var(--encre); }
 .honneur .mono { font-size: var(--t-petit); color: var(--encre-2); }
 @media (max-width: 639px) { .honneur li { grid-template-columns: 32px 1fr; } .honneur li > :nth-child(n+3) { grid-column: 2; } }
 .lien-bouton { min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--encre); font: var(--g-appui) var(--t-petit)/1 var(--police); text-decoration: underline; text-underline-offset: .2em; }
-.lien-bouton:hover { color: var(--rouge); }
+.lien-bouton:hover { color: var(--encre); }
 
 /* ---------- Questions pour un stagiaire : le plateau ---------- */
 .plateau { display: grid; gap: var(--e-4); }
@@ -87,10 +87,10 @@ kbd { font: 500 .85em/1 var(--mono); padding: 2px 5px; border: 1px solid var(--f
 /* ---------- Service des documents officiels : le formulaire du jour ---------- */
 .formulaire-jour { border: 1.5px dashed var(--filet-fort); border-radius: var(--r-papier); padding: var(--e-5); margin: 0; display: grid; gap: var(--e-4); min-width: 0; }
 .formulaire-jour > legend { padding: 0 var(--e-2); font-weight: var(--g-appui); }
-.formulaire-jour > legend .mono { display: block; color: var(--rouge); font-size: var(--t-etiquette); }
+.formulaire-jour > legend .mono { display: block; color: var(--encre); font-size: var(--t-etiquette); }
 .case { margin: 0; padding: 0; border: 0; display: grid; gap: var(--e-2); min-width: 0; }
 .case > legend, .case > label { padding: 0; font-weight: var(--g-appui); font-size: var(--t-petit); }
-.case-n { color: var(--rouge); margin-right: var(--e-1); font: 500 var(--t-etiquette) var(--mono); white-space: nowrap; }
+.case-n { color: var(--encre); margin-right: var(--e-1); font: 500 var(--t-etiquette) var(--mono); white-space: nowrap; }
 .case-choix { display: flex; align-items: center; gap: var(--e-3); min-height: 44px; cursor: pointer; }
 .case-choix input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--encre); }
 .case-reserve p { padding: var(--e-3); border: 1px solid var(--filet); color: var(--encre-2); font-size: var(--t-petit); background: repeating-linear-gradient(-45deg, transparent 0 8px, color-mix(in srgb, var(--encre) 5%, transparent) 8px 9px); }
@@ -103,7 +103,7 @@ kbd { font: 500 .85em/1 var(--mono); padding: 2px 5px; border: 1px solid var(--f
 .apercu__image { position: relative; }
 .apercu__image img { width: 100%; height: auto; border-radius: var(--r-papier); box-shadow: var(--ombre-papier-haute); background: #F7F7F3; }
 .apercu__image .tampon { position: absolute; right: 6%; bottom: 12%; font-size: clamp(1.25rem, .9rem + 1.4vw, 2.25rem); }
-.apercu__verdict { padding-left: var(--e-4); border-left: 3px solid var(--rouge); font-weight: var(--g-appui); }
+.apercu__verdict { padding-left: var(--e-4); border-left: 3px solid var(--encre); font-weight: var(--g-appui); }
 .duel-tampon { display: flex; justify-content: flex-end; }
 .ecran__sous-titre { font-size: var(--t-h3); margin-bottom: var(--e-5); }
 .epreuve-annexe .liste-reglement { margin-bottom: var(--e-5); }

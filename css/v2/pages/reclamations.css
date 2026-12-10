@@ -36,6 +36,6 @@
 .standard-journal__titre { font-size: var(--t-h3); }
 .standard-journal ol { list-style: none; padding: 0; display: grid; gap: 0; }
 .standard-journal li { padding: var(--e-3) 0 var(--e-3) var(--e-4); border-left: 2px solid var(--filet-fort); border-bottom: 1px dotted var(--filet); }
-.standard-journal li.journal-vous { border-left-color: var(--rouge); font-weight: var(--g-appui); }
+.standard-journal li.journal-vous { border-left-color: var(--encre); font-weight: var(--g-appui); }
 .standard-journal ol:not(:empty) + .standard-journal__vide { display: none; }
 @media (max-width: 1023px) { .standard-journal { margin-top: var(--e-7); } }

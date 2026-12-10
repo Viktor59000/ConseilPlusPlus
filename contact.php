@@ -74,8 +74,14 @@ page_debut([
         <?= bouton('Joindre le standard', 'standard.php', ['variante' => 'secondaire', 'icone_html' => picto('telephone')]) ?>
       </div>
     </div>
-    <div class="heros__visuel">
-      <?= scene('standard', 'Le standard de Mireille : des fiches rouges branchées au hasard, un combiné décroché, une pile de formulaires, une sonnette et un café qui refroidit depuis 2009.', ['prioritaire' => true, 'tailles' => '(min-width: 1024px) 46vw, 100vw']) ?>
+    <div class="heros__visuel heros__visuel--document">
+      <?= attestation([
+          'titre' => 'Accusé de réception', 'niveau' => 2, 'reference' => 'REC-' . date('Y') . '-0000', 'service' => 'Service des réclamations',
+          'corps' => 'Votre réclamation sera lue. Le cabinet ne s\'engage pas sur la suite, mais il s\'engage sur la lecture.',
+          'champs' => ['Délai annoncé' => $delai, 'Transmise à' => 'le cabinet'],
+          'signataire' => 'Mireille', 'fonction' => 'Responsable des délais',
+          'tampon' => ['texte' => 'Spécimen', 'couleur' => 'encre', 'angle' => -8, 'decoratif' => true],
+      ]) ?>
       <div class="heros__pose accueil-mireille" data-papier>
         <img src="assets/equipe/delais.webp" alt="" width="640" height="640" decoding="async">
         <div>

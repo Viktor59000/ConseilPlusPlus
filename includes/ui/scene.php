@@ -30,7 +30,7 @@ function scene_fichiers(string $nom): array
 /**
  * Gravure en <picture> : source WebP (srcset), repli JPEG, width/height (pas de décalage au chargement), alt.
  *   scene('cabinet', 'Le bureau du cabinet : quatre-vingt-quatre tiroirs, une seule lampe allumée.')
- *   scene('methode-1', '', ['tailles' => '(min-width: 1024px) 40vw, 100vw'])   ('' = décorative)
+ *   scene('cabinet', '', ['tailles' => '(min-width: 1024px) 40vw, 100vw'])   ('' = décorative)
  * Options :
  *   tailles     attribut sizes (défaut « (min-width: 1024px) 50vw, 100vw »)
  *   chargement  'lazy' (défaut) | 'eager' ; prioritaire : bool (eager + fetchpriority="high", pour l'image du héros)

@@ -9,7 +9,7 @@
   transition: transform var(--d-out) var(--courbe), box-shadow var(--d-out) var(--courbe);
 }
 /* La marge rouge du cahier, et les filets d'une page de dictionnaire */
-.pm-vedette::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--e-6); width: 1px; background: var(--rouge); opacity: .55; }
+.pm-vedette::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--e-6); width: 1px; background: var(--encre); opacity: .55; }
 .pm-vedette__date { font-size: var(--t-etiquette); color: var(--encre-2); }
 .pm-vedette__mot { font-size: clamp(2.5rem, 1.6rem + 3vw, 4.25rem); font-weight: var(--g-titre); letter-spacing: -.045em; line-height: .95; overflow-wrap: anywhere; }
 .pm-vedette__nature { font-style: italic; color: var(--encre-2); font-size: var(--t-lead); }
@@ -70,7 +70,7 @@
 .sketch-relance .replique-qui { margin-right: var(--e-2); }
 .sketch.en-scene .sketch-court [data-qui]:not(.vu) { display: none; }
 .sketch.en-scene .vu { animation: pm-apparition 280ms var(--courbe-entree); }
-.replique.parle .replique-qui { color: var(--rouge); }
+.replique.parle .replique-qui { color: var(--encre); }
 @keyframes pm-apparition { from { opacity: 0; transform: translateY(6px); } }
 :root[data-regime="allege"] .sketch.en-scene .vu { animation: none; }
 @media (max-width: 639px) { .replique { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
@@ -101,7 +101,7 @@
 .sommaire-liste li { break-inside: avoid; padding: 3px 0; }
 .sommaire-liste a { text-decoration: none; }
 .sommaire-liste a:hover { text-decoration: underline; }
-.sommaire-liste a[aria-current="page"] { font-weight: var(--g-appui); color: var(--rouge); }
+.sommaire-liste a[aria-current="page"] { font-weight: var(--g-appui); color: var(--encre); }
 
 /* ---------- Le sigle du jour : les lettres au tampon, en très grand ---------- */
 .sigle-jour { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--e-5) var(--e-8); align-items: center; padding: var(--e-7) 0; border-top: 2px solid var(--encre); margin-bottom: var(--e-6); }
@@ -142,7 +142,7 @@
 .palmares__titre { font-size: var(--t-lead); }
 .palmares__liste { list-style: none; padding: 0; display: grid; }
 .palmares__liste li { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: var(--e-4); align-items: baseline; padding: var(--e-2) 0; border-bottom: 1px solid var(--filet); }
-.palmares__rang { color: var(--rouge); }
+.palmares__rang { color: var(--encre); }
 @media (max-width: 767px) { .palmares { grid-template-columns: 1fr; } .palmares__liste li { grid-template-columns: 2.5rem minmax(0, 1fr); } .palmares__liste li > :last-child { grid-column: 2; } }
 .archives { list-style: none; padding: 0; border-top: 1px solid var(--filet-fort); }
 .archive { border-bottom: 1px solid var(--filet-fort); }

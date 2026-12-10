@@ -30,8 +30,8 @@ page_debut([
         <?= bouton('Écrire plutôt', 'contact.php#formulaire', ['variante' => 'secondaire']) ?>
       </div>
     </div>
-    <div class="heros__visuel">
-      <?= scene('standard', 'Le standard du cabinet : un tableau de fiches rouges branchées au hasard, un combiné qui attend sur le comptoir, une horloge dont l\'aiguille pointe dans les deux sens.', ['prioritaire' => true, 'tailles' => '(min-width: 1024px) 46vw, 100vw']) ?>
+    <div class="heros__visuel heros__visuel--document">
+      <?= ticket('∞', ['guichet' => 'Standard', 'libelle' => 'Votre position dans la file', 'date' => 'Musique d\'attente : en cours', 'attente' => 'Temps estimé : importance']) ?>
     </div>
   </div>
 </section>

@@ -34,8 +34,13 @@ page_debut([
         <?= bouton('Voir les tarifs', '#tarifs', ['variante' => 'secondaire']) ?>
       </div>
     </div>
-    <div class="heros__visuel">
-      <?= scene('methode-1', 'Le règlement d\'une formule : une enveloppe tombe dans la corbeille en laiton, entre deux piles de formulaires et une sonnette que personne n\'ose actionner.',['prioritaire' => true, 'tailles' => '(min-width: 1024px) 46vw, 100vw']) ?>
+    <div class="heros__visuel heros__visuel--document">
+      <?= attestation([
+          'titre' => 'Facture', 'niveau' => 2, 'reference' => 'FAC-' . date('Y') . '-0000', 'service' => 'Service de la comptabilité moyenne',
+          'champs' => ['Formule' => 'Moyenne', 'Quantité' => '1 conseil', 'Remise' => '100 %', 'Total' => '0,00 €'],
+          'signataire' => 'C. M.', 'fonction' => 'Le conseiller moyen, fondateur',
+          'tampon' => ['texte' => 'Spécimen', 'couleur' => 'encre', 'angle' => -8, 'decoratif' => true],
+      ]) ?>
       <div class="heros__pose"><?= ticket('0 €', ['guichet' => '1', 'libelle' => 'Prix de la formule la plus choisie', 'attente' => 'Valable jusqu\'à nouvel ordre']) ?></div>
     </div>
   </div>

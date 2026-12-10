@@ -26,7 +26,8 @@
     --laiton: #BFB21A;          /* filets, surligneur, cloche : décor seulement */
     --laiton-texte: #6E6608;
     --surligneur: #E6DE7A;
-    --accent: var(--rouge);     /* l'accent unique, très présent : rouge tampon (Le Bureau prend le laiton) */
+    --accent: var(--encre);     /* l'interface est encre sur papier ; le rouge (--rouge) est réservé à ce qui se passe
+                                   vraiment : tampon posé, décision, erreur, suppression, requête faite (Le Bureau prend le laiton) */
     --encre: #181715;
     --encre-2: #4A4741;
     --encre-pale: #57544C;      /* phrase pas encore encrée : déjà lisible (6,2:1, grand texte) */

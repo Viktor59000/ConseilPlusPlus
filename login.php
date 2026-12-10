@@ -87,7 +87,7 @@ page_debut([
           'aide' => MDP_LONGUEUR_MIN . ' caractères minimum. Le cabinet ne le lira pas : il ne garde qu\'une empreinte.', 'attributs' => ['minlength' => MDP_LONGUEUR_MIN]]) ?>
       <div class="boutons"><?= bouton('Ouvrir mon dossier', null, ['type' => 'submit', 'variante' => 'secondaire']) ?></div>
     </form>
-    <div class="d-9 login-scene"><?= scene('dossier', 'Une chemise cartonnée kraft, encore vide, qui attend son premier problème.', ['tailles' => '(min-width: 1024px) 25vw, 100vw']) ?></div>
+    <div class="d-9 login-scene"><?= dossier(date('Y') . '-0000', 'nouveau', '<p>Ce dossier attend son premier problème. Il ne sera pas déçu.</p>', ['titre' => 'Votre dossier, encore vide']) ?></div>
   </div>
 </section>
 <?php page_fin(); ?>

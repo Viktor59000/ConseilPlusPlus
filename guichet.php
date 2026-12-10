@@ -149,8 +149,14 @@ if ($depot):
         <?= bouton('Voir les épreuves', '#epreuves', ['variante' => 'secondaire']) ?>
       </div>
     </div>
-    <div class="heros__visuel">
-      <?= scene('guichet', 'Le guichet n° 1 : une grille en laiton, une lampe allumée, un tampon suspendu au-dessus d\'une feuille vierge, et un cordon rouge pour contenir une foule qui n\'est pas venue.', ['prioritaire' => true, 'tailles' => '(min-width: 1024px) 46vw, 100vw']) ?>
+    <div class="heros__visuel heros__visuel--document">
+      <?= attestation([
+          'titre' => 'Attestation de dépôt', 'niveau' => 2, 'reference' => 'RDV-' . date('Y') . '-0000', 'service' => 'Guichet n° 1',
+          'corps' => 'Le cabinet certifie avoir reçu une demande de rendez-vous. Il ne certifie rien d\'autre.',
+          'champs' => ['Jour' => 'un jour ouvré', 'Horaire' => 'à la minute près', 'Problème' => 'en une phrase'],
+          'signataire' => 'Bertrand', 'fonction' => 'Agent d\'accueil',
+          'tampon' => ['texte' => 'Spécimen', 'couleur' => 'encre', 'angle' => -8, 'decoratif' => true],
+      ]) ?>
       <div class="heros__pose"><?= plaque_guichet('1', 'Rendez-vous') ?></div>
     </div>
   </div>
