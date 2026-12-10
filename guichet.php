@@ -124,7 +124,7 @@ if ($depot):
         <?= bouton('Télécharger l\'attestation', null, ['type' => 'button', 'variante' => 'secondaire', 'attributs' => ['data-telecharger' => true, 'hidden' => true]]) ?>
         <?= bouton('Partager', null, ['type' => 'button', 'variante' => 'secondaire', 'attributs' => ['data-partager-attestation' => true, 'hidden' => true]]) ?>
       </div>
-      <p class="guichet-depot__note muet">Le document est dessiné dans votre navigateur : rien ne repart au cabinet, qui en garde déjà un double.</p>
+      <p class="guichet-depot__note muet">Le document vous est remis tel quel. Le cabinet en garde déjà un double, et un double du double.</p>
     </div>
     <div class="heros__visuel">
       <?= attestation([

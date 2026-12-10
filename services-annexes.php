@@ -25,7 +25,6 @@ $services = [
     ['attestation.php', 'Documents officiels', 'Le doyen', 'Ouvert, tampon encré ce matin', true],
     ['feuilleton.php', 'Le feuilleton', 'La troupe du cabinet', 'Un épisode par semaine', true],
     ['application.php', 'L\'application', 'Le service mobile', 'Ouvert, même hors ligne', true],
-    ['developpeurs.php', 'L\'API', 'Les machines', 'Ouvert jour et nuit : le seul service sérieux', true],
 ];
 
 page_debut([
