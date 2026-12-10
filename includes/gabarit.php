@@ -52,11 +52,13 @@ function css_v2(array $fichiers, string $racine): string
 }
 
 /** Filtre SVG de l'encre des tampons (bords rongés, petits manques), une fois par page. */
+// Filtre SVG d'encre des tampons : bord irrégulier (déplacement) et manques d'encre (grain). Un seul niveau de bruit
+// par turbulence : le dessin d'un tampon coûtait cher sur mobile (Lighthouse, temps de blocage).
 function filtre_encre(): string
 {
     return '<svg class="visuellement-cache" aria-hidden="true" focusable="false" width="0" height="0"><defs>'
         . '<filter id="encre-tampon" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">'
-        . '<feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="11" result="bruit"/>'
+        . '<feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="1" seed="11" result="bruit"/>'
         . '<feDisplacementMap in="SourceGraphic" in2="bruit" scale="2" xChannelSelector="R" yChannelSelector="G" result="bord"/>'
         . '<feTurbulence type="fractalNoise" baseFrequency="1.9" numOctaves="1" seed="4" result="grain"/>'
         . '<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 4.1" result="manques"/>'

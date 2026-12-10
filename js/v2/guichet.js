@@ -135,9 +135,11 @@
   // En régime allégé (ou mouvement réduit) : un simple fondu. Rejouable (chaque appel recommence).
   const tamponner = (el) => {
     if (!el) return;
+    // Rejouer une animation déjà jouée demande un recalcul forcé ; au premier coup, inutile (et coûteux au chargement)
+    const deja = el.classList.contains('tampon--abat') || el.classList.contains('tampon--fondu');
     el.classList.remove('tampon--abat', 'tampon--fondu');
     el.removeAttribute('data-tampon');
-    void el.offsetWidth; // relance l'animation
+    if (deja) void el.offsetWidth;
     if (!mouvementPermis()) { el.classList.add('tampon--fondu'); return; }
     el.classList.add('tampon--abat');
     const papier = el.closest('.attestation, .dossier__feuille, .ticket, [data-papier]');

@@ -6,8 +6,8 @@
  * Sans agent (connexion), la page n'a pas de barre latérale : elle remplit seule le <main>.
  * Thème : « archives » sombre par défaut ; le choix clair est gardé dans le cookie bureau_theme (bureau/js/bureau.js),
  * lu ici pour poser data-theme avant tout affichage (le script de thème du site le respecte).
- * Application séparée possible (docker/bureau) : les ressources du site sont lues sous ../js et ../assets (alias /js et
- * /assets en ligne), le CSS est intégré depuis les fichiers du disque (css_v2(), css_integre()).
+ * Servi sous /bureau/ par le même conteneur que le site : les ressources du site sont lues sous ../js et ../assets,
+ * le CSS est intégré depuis les fichiers du disque (css_v2(), css_integre()).
  */
 $agent ??= null;
 $page ??= '';

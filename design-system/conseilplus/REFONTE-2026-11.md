@@ -97,7 +97,11 @@ Elles priment sur tout le reste du concept.
 - Le formulaire de contact actuel reste, pour les Réclamations ; les fonctions existantes du Bureau (dossiers, réponses,
   relecture du mot, statistiques, clés) restent, en second plan derrière les onglets du tableau.
 
-## Le Bureau en ligne : une application à part (décision du 20/11/2026)
+## Le Bureau en ligne (décision du 20/11/2026, revue le 10/12/2026)
+**Révision du 10/12/2026 :** le second service est abandonné (750 h gratuites par compte = un seul service éveillé).
+Le Bureau est servi sous `/bureau/` par le service du site ; il garde sa base « gestion » et ne parle au site que
+par l'API. `docker/bureau/` a été retiré. Historique de la première décision ci-dessous.
+
 Solution gratuite : un second service Render, même dépôt, `docker/bureau/Dockerfile` (racine web = bureau/), adresse
 du type `https://conseilplus-bureau.onrender.com` (nom choisi à la création). Il ne parle au site que par l'API
 (`BUREAU_API_URL` = https://conseilplus.onrender.com/api) et garde sa base « gestion ». Seul le site vitrine reste

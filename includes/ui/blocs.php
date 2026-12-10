@@ -42,7 +42,7 @@ function carte(array $o): string
  * $type : 'info' (défaut) | 'succes' | 'attention' | 'erreur'.
  * Options : titre, reference (petite mention avant le titre, défaut selon le type : « Avis », « Erreur »…),
  *           texte_html (remplace $texte, déjà échappé), id, classe.
- * (Ne pas confondre avec alerte() de includes/formulaire.php, utilisée par les anciennes pages.)
+ * Les messages en tête de formulaire passent tous par ce composant.
  */
 function bloc_alerte(string $texte, string $type = 'info', array $o = []): string
 {

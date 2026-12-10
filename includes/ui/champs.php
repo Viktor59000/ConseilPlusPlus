@@ -1,7 +1,7 @@
 <?php
 /**
  * Champ de formulaire : libellé visible au-dessus, aide facultative, message d'erreur sous le champ.
- * Reprend la convention de includes/formulaire.php : $erreurs = [nom du champ => message], le message porte
+ * Convention : $erreurs = [nom du champ => message] ; le message porte
  * l'id « err-<id> » et le champ en erreur reçoit aria-invalid="true" et aria-describedby (aide + erreur).
  * Erreurs vérifiées à l'envoi, côté serveur (jamais pendant la saisie) ; la page met le focus / l'alerte en tête.
  */

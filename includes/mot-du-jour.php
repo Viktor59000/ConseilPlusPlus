@@ -166,6 +166,20 @@ function lire_mot(PDO $bdd, string $jour): ?array
     return $e;
 }
 
+/**
+ * Les $nombre entrées publiées avant aujourd'hui, de la plus récente à la plus ancienne, en une seule requête
+ * (la base est distante : une requête par jour coûtait autant d'allers-retours).
+ */
+function mots_precedents(PDO $bdd, int $nombre = 30): array
+{
+    $stmt = $bdd->prepare('SELECT * FROM mots_du_jour WHERE jour < CURDATE() ORDER BY jour DESC LIMIT ' . max(1, $nombre));
+    $stmt->execute();
+    return array_map(function (array $e): array {
+        $e['sketch'] = $e['sketch'] ? json_decode($e['sketch'], true) : null;
+        return $e;
+    }, $stmt->fetchAll(PDO::FETCH_ASSOC));
+}
+
 /** La chute d'un sketch (dernière réplique), ou null pour une entrée au format définition. */
 function chute_sketch(array $mot): ?string
 {

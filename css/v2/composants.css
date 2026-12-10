@@ -67,17 +67,18 @@
   /* Dans l'univers du cabinet, un tampon est en capitales : c'est la seule exception à la casse de phrase. */
 
   /* Le tampon s'abat : il tombe de haut, frappe un peu écrasé, l'encre bave, le papier encaisse */
-  .tampon--abat { animation: tampon-abat var(--d-tampon) both; }
+  .tampon--abat { animation: tampon-abat var(--d-tampon) both; will-change: transform, opacity; } /* couche à part pendant la chute */
   .tampon--abat::before { animation: tampon-bave var(--d-tampon) both; }
   @keyframes tampon-abat {
     0%   { opacity: 0; transform: rotate(calc(var(--angle) - 9deg)) scale(2.3); animation-timing-function: var(--courbe-chute); }
     52%  { opacity: 1; transform: rotate(var(--angle)) scale(.95); animation-timing-function: var(--courbe-entree); }
     100% { opacity: .9; transform: rotate(var(--angle)) scale(1); }
   }
+  /* Seule l'opacité varie : animer le flou forçait un nouveau calcul du filtre à chaque image */
   @keyframes tampon-bave {
-    0%, 50% { opacity: 0; filter: blur(0); }
-    62%     { opacity: .42; filter: blur(1px); }
-    100%    { opacity: .14; filter: blur(2px); }
+    0%, 50% { opacity: 0; }
+    62%     { opacity: .42; }
+    100%    { opacity: .14; }
   }
   /* Régime allégé ou mouvement réduit : un simple fondu */
   .tampon--fondu { animation: tampon-fondu 260ms ease-out both; }
