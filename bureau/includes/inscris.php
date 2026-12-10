@@ -29,7 +29,7 @@ const REPONSE_INSCRIS_MAX = 500;
  */
 function synchroniser_inscriptions(PDO $bdd, ?int $id_agent): array
 {
-    $compte = ['importees' => 0, 'deja' => 0, 'annulees' => 0, 'erreurs' => 0];
+    $compte = ['importees' => 0, 'deja' => 0, 'annulees' => 0, 'purgees' => 0, 'erreurs' => 0];
     $liste = api('GET', 'inscriptions.php?statut=nouveau');
     if ($liste['code'] !== 200 || !isset($liste['data']['inscriptions'])) {
         return journaliser_synchro($bdd, ['erreurs' => 1] + $compte, message_erreur_api($liste) . '.', $id_agent);
@@ -60,10 +60,20 @@ function synchroniser_inscriptions(PDO $bdd, ?int $id_agent): array
         $compte['erreurs']++;
     }
 
+    // Purge du site : les rendez-vous passés, déjà copiés ici, n'ont plus rien à faire sur le site vitrine.
+    // Le site refuse de lui-même tout rendez-vous à venir ou pas encore relevé.
+    $passes = array_map('intval', $bdd->query('SELECT remote_id FROM inscris WHERE jour < CURDATE() ORDER BY remote_id DESC LIMIT 500')
+        ->fetchAll(PDO::FETCH_COLUMN));
+    if ($passes) {
+        $purge = api('DELETE', 'inscriptions.php', ['ids' => $passes]);
+        $purge['code'] === 200 ? $compte['purgees'] = (int) ($purge['data']['supprimees'] ?? 0) : $compte['erreurs']++;
+    }
+
     $total = count($liste['data']['inscriptions']);
     $detail = ($total === 0 ? 'Aucune nouvelle inscription sur le site.'
             : "$total inscription(s) nouvelle(s) sur le site : {$compte['importees']} importée(s), {$compte['deja']} déjà présente(s).")
-        . ($compte['annulees'] ? " {$compte['annulees']} annulation(s) reportée(s)." : '');
+        . ($compte['annulees'] ? " {$compte['annulees']} annulation(s) reportée(s)." : '')
+        . ($compte['purgees'] ? " {$compte['purgees']} rendez-vous passé(s) retiré(s) du site." : '');
     return journaliser_synchro($bdd, $compte, $detail, $id_agent);
 }
 

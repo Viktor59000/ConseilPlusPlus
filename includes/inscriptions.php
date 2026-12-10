@@ -252,3 +252,16 @@ function deposer_inscription(array $champs): array
     session_start();
     return $reponse;
 }
+
+/**
+ * Purge demandée par le logiciel de gestion : supprime, parmi $ids, les rendez-vous passés déjà relevés
+ * (statut autre que « nouveau »). Un rendez-vous à venir reste, car le client le suit dans « Mon dossier ».
+ * Retourne le nombre de lignes supprimées.
+ */
+function purger_inscriptions(PDO $bdd, array $ids): int
+{
+    $marques = implode(',', array_fill(0, count($ids), '?'));
+    $stmt = $bdd->prepare("DELETE FROM inscriptions WHERE id IN ($marques) AND statut <> 'nouveau' AND jour < CURDATE()");
+    $stmt->execute($ids);
+    return $stmt->rowCount();
+}

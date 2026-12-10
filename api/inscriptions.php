@@ -7,6 +7,7 @@
  * DELETE ?id=42             Le client connecté annule son rendez-vous (session + CSRF)     → 200 | 401 | 403 | 404 | 409
  * GET    ?statut=nouveau    Le logiciel de gestion liste les inscriptions (clé « lecture ») → 200 | 400
  * GET    ?id=42             Détail d'une inscription (clé « lecture »)                     → 200 | 404
+ * DELETE + clé             Purge des rendez-vous passés déjà relevés, corps {"ids":[…]} (clé « ecriture ») → 200 | 422
  * PATCH  ?id=42             Statut (importe par défaut, confirme, annule…) + réponse       → 200 | 404 | 409 | 422
  *                           facultative (clé « ecriture »)
  *
@@ -55,6 +56,12 @@ router([
             }
             $conditions[] = 'statut = :statut';
             $valeurs['statut'] = $_GET['statut'];
+        }
+        if (isset($_GET['depuis_id'])) {
+            // Relève incrémentale : seulement les inscriptions plus récentes que la dernière reçue
+            $depuis = lire_entier('depuis_id', 0) ?? repondre(400, ['erreur' => 'Paramètre depuis_id invalide (entier ≥ 0).']);
+            $conditions[] = 'id > :depuis_id';
+            $valeurs['depuis_id'] = $depuis;
         }
         foreach (['jour' => 'jour = :jour', 'du' => 'jour >= :du'] as $parametre => $condition) {
             if (!isset($_GET[$parametre])) {
@@ -122,6 +129,16 @@ router([
     },
 
     'DELETE' => function () use ($bdd, $client) {
+        if (($_SERVER['HTTP_X_API_KEY'] ?? '') !== '') {
+            // Le logiciel de gestion purge le site : seuls les rendez-vous passés et déjà relevés partent
+            exiger_cle('ecriture');
+            $ids = lire_corps()['ids'] ?? null;
+            $ids = is_array($ids) ? array_values(array_unique(array_filter(array_map('intval', $ids), fn ($i) => $i > 0))) : [];
+            if (!$ids || count($ids) > 500) {
+                repondre(422, ['erreur' => "Liste d'identifiants vide ou invalide (500 au plus)."]);
+            }
+            repondre(200, ['supprimees' => purger_inscriptions($bdd, $ids)]);
+        }
         $utilisateur = $client();
         $id = lire_id();
         match (annuler_inscription_client($bdd, $id, $utilisateur)) {

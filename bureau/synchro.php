@@ -60,6 +60,7 @@ require __DIR__ . '/includes/haut.php';
           <div><dt>Importées</dt><dd><?= (int) $compte_rendu['importees'] ?></dd></div>
           <div><dt>Déjà présentes</dt><dd><?= (int) $compte_rendu['deja'] ?></dd></div>
           <div><dt>Annulations reportées</dt><dd><?= (int) $compte_rendu['annulees'] ?></dd></div>
+          <div><dt>Retirés du site</dt><dd><?= (int) ($compte_rendu['purgees'] ?? 0) ?></dd></div>
           <div class="<?= $compte_rendu['erreurs'] ? 'compte-rendu--erreur' : '' ?>"><dt>Erreurs</dt><dd><?= (int) $compte_rendu['erreurs'] ?></dd></div>
         </dl>
         <p class="note-b"><?= e($compte_rendu['detail']) ?></p>
@@ -76,6 +77,7 @@ require __DIR__ . '/includes/haut.php';
         <li><strong>Elle les range dans la table inscris</strong><span class="note-b">sans doublon : <code>remote_id</code> est unique</span></li>
         <li><strong>Elle les marque comme importées sur le site</strong><code>PATCH /api/inscriptions.php?id=…</code></li>
         <li><strong>Elle reporte les annulations des clients</strong><code>GET …?statut=annule&amp;du=<?= date('Y-m-d') ?></code></li>
+        <li><strong>Elle retire du site les rendez-vous passés</strong><code>DELETE /api/inscriptions.php {"ids":[…]}</code></li>
       </ol>
       <p class="vide">Une inscription dont le marquage a échoué reste « nouveau » sur le site : la synchro suivante la retrouve et la marque, sans la recréer. Le cabinet appelle cela de la redondance maîtrisée.</p>
     </section>

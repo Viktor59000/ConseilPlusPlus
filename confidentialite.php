@@ -55,8 +55,9 @@ page_debut([
           à ses agents : la suppression du site a lieu quand un agent la déclenche, elle n'est pas automatique.</li>
         <li><strong>Rendez-vous au guichet</strong> (compte obligatoire) : nom, prénom, adresse email, téléphone, jour et horaire
           choisis, et le problème que vous déposez. Sert à organiser le rendez-vous et à vous répondre ; vous en suivez l'état
-          dans « Mon compte ». Annuler un rendez-vous le marque « annulé » et libère le créneau, sans effacer la demande ;
-          elle est effacée du site avec le compte.</li>
+          dans « Mon compte ». Annuler un rendez-vous le marque « annulé » et libère le créneau, sans effacer la demande.
+          Une fois le jour passé et le rendez-vous copié par Le Bureau, il est retiré du site à la synchro suivante ;
+          sinon, il est effacé avec le compte.</li>
         <li><strong>Votes « Moyen / Pas moyen »</strong> : une empreinte calculée à partir de votre adresse IP et du mot voté, qui empêche
           de voter deux fois. L'adresse IP elle-même n'est pas enregistrée avec le vote.</li>
         <li><strong>Notifications du mot du jour</strong> (si vous les activez) : l'adresse technique d'envoi fournie par votre

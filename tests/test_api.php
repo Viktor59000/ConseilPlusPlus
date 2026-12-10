@@ -251,6 +251,8 @@ constater('créneaux : 10 jours ouvrés à venir', count($creneaux) === 10 && mi
 verifier('GET inscriptions sans clé', 401, appeler_api('GET', "$base/inscriptions.php?statut=nouveau"));
 verifier('PATCH inscription sans clé', 401, appeler_api('PATCH', "$base/inscriptions.php?id=1", ['statut' => 'confirme']));
 verifier('GET inscriptions statut inconnu', 400, appeler_api('GET', "$base/inscriptions.php?statut=perdu", null, $cle));
+verifier('GET inscriptions depuis_id invalide', 400, appeler_api('GET', "$base/inscriptions.php?depuis_id=-3", null, $cle));
+verifier('DELETE inscriptions (purge) liste vide', 422, appeler_api('DELETE', "$base/inscriptions.php", ['ids' => []], $cle));
 verifier('GET inscriptions jour invalide', 400, appeler_api('GET', "$base/inscriptions.php?jour=2026-02-30", null, $cle));
 if ($local) {
     require_once __DIR__ . '/../includes/bdd.php';
