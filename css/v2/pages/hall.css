@@ -1,0 +1,66 @@
+/* Le Hall (index.php) : le dossier des deux côtés du guichet, puis les horaires. Couche « page ».
+   Le rouge du tampon n'apparaît que pour ce qui s'est réellement passé (requête faite, décision rendue). */
+
+/* ---------- Des deux côtés : feuille client · fil des requêtes · fiche du Bureau ---------- */
+.cotes__source { margin: calc(-1 * var(--e-5)) 0 var(--e-6); font-size: var(--t-petit); color: var(--encre-2); }
+.cotes__grille { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr); gap: var(--colonne-gap); align-items: start; }
+.cotes__feuille {
+  position: relative; display: grid; gap: var(--e-4); padding: var(--e-6);
+  background: var(--papier); border: 1px solid var(--filet-fort); border-radius: var(--r-petit);
+}
+.cotes__feuille--bureau { font-family: var(--mono); }
+.cotes__feuille--attente { opacity: .55; border-style: dashed; }
+.cotes__lieu { font-size: var(--t-petit); color: var(--encre-2); }
+.cotes__feuille--bureau .cotes__lieu { font-family: var(--police, inherit); }
+.cotes__numero { font: 500 clamp(1.25rem, 1rem + 1vw, 1.75rem)/1.1 var(--mono); letter-spacing: -.02em; }
+.cotes__champs { display: grid; gap: var(--e-3); margin: 0; }
+.cotes__champs > div { display: grid; grid-template-columns: 10ch minmax(0, 1fr); gap: var(--e-3); padding-top: var(--e-3); border-top: 1px solid var(--filet); }
+.cotes__champs dt { color: var(--encre-2); font-size: var(--t-petit); }
+.cotes__champs dd { margin: 0; }
+.cotes__tampon { position: absolute; right: var(--e-5); bottom: var(--e-5); }
+
+.cotes__fil { list-style: none; margin: 0; padding: 0; display: grid; }
+.cotes__requete { position: relative; display: grid; gap: var(--e-2); padding: var(--e-4) 0 var(--e-4) var(--e-6); border-left: 2px dashed var(--filet-fort); color: var(--encre-2); }
+.cotes__requete::before {
+  content: ""; position: absolute; left: -7px; top: calc(var(--e-4) + .35em); width: 12px; height: 12px;
+  border: 2px solid var(--filet-fort); border-radius: 50%; background: var(--fond-2);
+}
+.cotes__requete--faite { border-left: 2px solid var(--encre); color: var(--encre); }
+.cotes__requete--faite::before { border-color: var(--rouge); background: var(--rouge); }
+.cotes__ligne { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--e-2); font-family: var(--mono); font-size: .9375rem; overflow-wrap: anywhere; }
+.cotes__methode { font-weight: 600; }
+.cotes__requete--faite .cotes__methode { color: var(--rouge); }
+.cotes__reponse { font: 500 var(--t-petit)/1.4 var(--mono); }
+.cotes__phrase { font-size: var(--t-petit); max-width: 40ch; }
+.cotes__suite { margin-top: var(--e-7); }
+
+@media (max-width: 1023px) {
+  .cotes__grille { grid-template-columns: minmax(0, 1fr); }
+  .cotes__fil { padding-left: var(--e-3); }
+}
+
+/* ---------- Horaires : le tableau d'affichage, tamponné « Ouvert » ---------- */
+.hall-tableau { position: relative; border-top: 2px solid var(--encre); border-bottom: 1px solid var(--filet-fort); }
+.hall-tableau__horaires { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.hall-fermeture__tete { display: flex; justify-content: space-between; align-items: center; gap: var(--e-6); }
+.hall-fermeture__tampon { margin-right: var(--e-7); }
+.hall-tableau__horaires li {
+  padding: var(--e-7) var(--e-4) var(--e-7) 0; font: 500 clamp(1.75rem, 1.2rem + 2vw, 2.75rem)/1 var(--mono); letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.hall-tableau__horaires li + li { padding-left: var(--e-4); border-left: 1px solid var(--filet); }
+.hall-fermeture__action { margin-top: var(--e-7); }
+@media (max-width: 1279px) {
+  .hall-tableau__horaires { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hall-tableau__horaires li:nth-child(4) { padding-left: 0; border-left: 0; }
+  .hall-tableau__horaires li:nth-child(n + 4) { border-top: 1px solid var(--filet); }
+}
+@media (max-width: 639px) {
+  .hall-tableau__horaires { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hall-tableau__horaires li { padding: var(--e-4) 0; font-size: 1.5rem; }
+  .hall-tableau__horaires li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .hall-tableau__horaires li:nth-child(even) { padding-left: var(--e-4); border-left: 1px solid var(--filet); }
+  .hall-tableau__horaires li:nth-child(n + 3) { border-top: 1px solid var(--filet); }
+  .hall-fermeture__tete { display: grid; justify-items: start; }
+  .hall-fermeture__tampon { margin: 0 0 var(--e-6) var(--e-4); }
+}

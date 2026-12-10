@@ -3,7 +3,7 @@
 //   (ou si le site gratuit met trop longtemps à se réveiller).
 // - Polices, images, scripts : cache d'abord, mis à jour en arrière-plan.
 // - Espace client, formulaires, API d'écriture : jamais mis en cache.
-const VERSION = 'conseilplus-v6';
+const VERSION = 'conseilplus-v7';
 const HORS_LIGNE = 'hors-ligne.html';
 const A_PRECHARGER = [
   HORS_LIGNE,
@@ -13,7 +13,7 @@ const A_PRECHARGER = [
   'assets/fonts/jetbrains-mono-500.woff2',
   'assets/icons/icon-192.png',
 ];
-const PAGES_PUBLIQUES = ['', 'index.php', 'petit-moyen.php', 'produit.php'];
+const PAGES_PUBLIQUES = ['', 'index.php', 'guichet.php', 'petit-moyen.php', 'feuilleton.php', 'produit.php'];
 const DELAI_RESEAU = 6000; // au-delà, on montre la copie de secours (le réseau continue de la rafraîchir)
 
 const base = new URL('./', self.location).pathname;
