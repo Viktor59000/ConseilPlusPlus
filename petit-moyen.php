@@ -3,6 +3,8 @@
  * petit-moyen.php — Le Petit Moyen, dictionnaire officieux du cabinet : le mot (presque) du jour et son sketch,
  * le sigle du jour, le dictionnaire à feuilleter, l'épisode du feuilleton (page à part : feuilleton.php),
  * les mots préférés du public et les archives (table mots_du_jour, jamais les jours à venir).
+ * ?jour=AAAA-MM-JJ (un jour passé) ouvre l'entrée de ce jour à la place de celle d'aujourd'hui ; les archives n'affichent
+ * qu'une ligne par jour, qui y renvoie (une fiche complète par archive alourdissait la page de 2 000 éléments).
  * Le widget et l'API du mot du jour (api/mot-du-jour.php, api/widget.php) lisent les mêmes fonctions : rien ne change pour eux.
  */
 require_once __DIR__ . '/includes/init.php';
@@ -11,9 +13,11 @@ require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/includes/mot-du-jour.php';
 require_once __DIR__ . '/includes/feuilleton.php';
 
-$mot_jour = mot_du_jour($bdd);
-$jours = $bdd->query('SELECT jour FROM mots_du_jour WHERE jour < CURDATE() ORDER BY jour DESC LIMIT 60')->fetchAll(PDO::FETCH_COLUMN);
-$archives = array_filter(array_map(fn($j) => lire_mot($bdd, $j), $jours));
+// L'entrée affichée : celle d'un jour passé demandé (?jour=), sinon celle d'aujourd'hui
+$jour_demande = DateTime::createFromFormat('!Y-m-d', (string) ($_GET['jour'] ?? ''));
+$jour_demande = $jour_demande && $jour_demande->format('Y-m-d') === ($_GET['jour'] ?? '') && $_GET['jour'] < date('Y-m-d') ? $_GET['jour'] : null;
+$mot_jour = ($jour_demande ? lire_mot($bdd, $jour_demande) : null) ?? mot_du_jour($bdd);
+$archives = mots_precedents($bdd, 30);
 
 // Feuilleter : une page du dictionnaire (?page=N), au hasard si aucune n'est demandée
 $pages = pages_dictionnaire();
@@ -76,7 +80,7 @@ page_debut([
   <div class="conteneur grille pm-aujourdhui">
     <div class="c-5">
       <div class="ecran__tete">
-        <h2 id="aujourdhui-titre">L'entrée du jour</h2>
+        <h2 id="aujourdhui-titre"><?= $jour_demande && $mot_jour['jour'] === $jour_demande ? "L'entrée du " . e($format_court->format(new DateTime($jour_demande))) : "L'entrée du jour" ?></h2>
         <p class="chapeau"><?= $mot_jour['format'] === 'sketch'
             ? 'Le stagiaire lit le mot de travers, le conseiller le reprend, la scène tranche. Jouez-la, avec ou sans les voix.'
             : 'Une définition établie par le cabinet, un exemple d\'usage et un synonyme qu\'il n\'a pas essayé.' ?></p>
@@ -131,14 +135,6 @@ page_debut([
     <div class="d-7 pm-entree">
 <?php $mot = $feuillet; $titre_niveau = 'h3'; include __DIR__ . '/includes/carte-mot.php'; ?>
       <details class="volet">
-        <summary>Sommaire : les <?= $total ?> mots du dictionnaire</summary>
-        <ol class="sommaire-liste">
-<?php foreach ($pages as $p): ?>
-          <li><a href="petit-moyen.php?page=<?= $p['page'] ?>#feuilleter"<?= $p['page'] === $numero ? ' aria-current="page"' : '' ?>><?= e($p['mot']) ?></a><?= $p['format'] === 'sketch' ? ' <span class="muet">(sketch)</span>' : '' ?></li>
-<?php endforeach; ?>
-        </ol>
-      </details>
-      <details class="volet">
         <summary>Abréviations et conventions du Petit Moyen</summary>
         <dl class="glossaire">
           <div><dt>n. m., n. f., v. tr., adj.</dt><dd>Nature grammaticale, établie par le cabinet à l'issue d'un vote à main levée.</dd></div>
@@ -188,14 +184,11 @@ page_debut([
     <ul class="archives" role="list">
 <?php foreach ($archives as $mot): ?>
       <li>
-        <details class="archive">
-          <summary>
-            <span class="archive__date mono"><?= e($format_court->format(new DateTime($mot['jour']))) ?></span>
-            <span class="archive__mot"><?= e($mot['mot']) ?></span>
-            <span class="archive__extrait"><?= e(chute_sketch($mot) ?? $mot['definition']) ?></span>
-          </summary>
-<?php $titre_niveau = 'h3'; include __DIR__ . '/includes/carte-mot.php'; ?>
-        </details>
+        <a class="archive" href="petit-moyen.php?jour=<?= e($mot['jour']) ?>#aujourdhui">
+          <span class="archive__date mono"><?= e($format_court->format(new DateTime($mot['jour']))) ?></span>
+          <span class="archive__mot"><?= e($mot['mot']) ?></span>
+          <span class="archive__extrait"><?= e(chute_sketch($mot) ?? $mot['definition']) ?></span>
+        </a>
       </li>
 <?php endforeach; ?>
     </ul>

@@ -97,11 +97,6 @@
 .glossaire dt { font-weight: var(--g-appui); }
 .glossaire dt span { font-weight: var(--g-texte); font-style: italic; margin-left: var(--e-2); }
 .glossaire dd { margin: 2px 0 0; color: var(--encre-2); max-width: var(--mesure); }
-.sommaire-liste { columns: 3 12ch; column-gap: var(--e-6); padding-left: 2.2em; font-size: var(--t-petit); }
-.sommaire-liste li { break-inside: avoid; padding: 3px 0; }
-.sommaire-liste a { text-decoration: none; }
-.sommaire-liste a:hover { text-decoration: underline; }
-.sommaire-liste a[aria-current="page"] { font-weight: var(--g-appui); color: var(--encre); }
 
 /* ---------- Le sigle du jour : les lettres au tampon, en très grand ---------- */
 .sigle-jour { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--e-5) var(--e-8); align-items: center; padding: var(--e-7) 0; border-top: 2px solid var(--encre); margin-bottom: var(--e-6); }
@@ -145,16 +140,14 @@
 .palmares__rang { color: var(--encre); }
 @media (max-width: 767px) { .palmares { grid-template-columns: 1fr; } .palmares__liste li { grid-template-columns: 2.5rem minmax(0, 1fr); } .palmares__liste li > :last-child { grid-column: 2; } }
 .archives { list-style: none; padding: 0; border-top: 1px solid var(--filet-fort); }
-.archive { border-bottom: 1px solid var(--filet-fort); }
-.archive > summary {
+/* Une ligne par jour passé, qui ouvre l'entrée en tête de page (?jour=) */
+.archives li { border-bottom: 1px solid var(--filet-fort); }
+.archive {
   display: grid; grid-template-columns: 8.5rem minmax(8rem, 14rem) minmax(0, 1fr); gap: var(--e-1) var(--e-5); align-items: baseline;
-  min-height: 56px; padding: var(--e-4) 0; cursor: pointer; list-style: none;
+  min-height: 56px; padding: var(--e-4) 0; color: var(--encre); text-decoration: none;
 }
-.archive > summary::-webkit-details-marker { display: none; }
-.archive > summary:hover .archive__mot { text-decoration: underline; text-underline-offset: .2em; }
+.archive:hover .archive__mot { text-decoration: underline; text-underline-offset: .2em; }
 .archive__date { color: var(--encre-2); font-size: var(--t-etiquette); }
 .archive__mot { font-weight: var(--g-appui); font-size: var(--t-lead); }
 .archive__extrait { color: var(--encre-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.archive[open] .archive__extrait { visibility: hidden; }
-.archive .entree-mot { margin-bottom: var(--e-5); background: var(--papier); }
-@media (max-width: 639px) { .archive > summary { grid-template-columns: minmax(0, 1fr); } .archive__extrait { white-space: normal; } }
+@media (max-width: 639px) { .archive { grid-template-columns: minmax(0, 1fr); } .archive__extrait { white-space: normal; } }
