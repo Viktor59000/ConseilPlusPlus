@@ -1,7 +1,9 @@
 # Le Bureau (logiciel de gestion) en ligne, comme application séparée : second service Render.
 # Même dépôt que le site vitrine, mais l'application servie est bureau/ ; elle ne parle au site que par l'API
 # (BUREAU_API_URL = https://conseilplus.onrender.com/api) et a sa propre base (BUREAU_DB_NAME, par défaut « gestion »).
-# Sur Render : New → Web Service → ce dépôt, Dockerfile Path = docker/bureau/Dockerfile (voir docs/DEPLOIEMENT.md).
+# Sur Render (second compte) : New → Web Service → Public Git Repository → ce dépôt, branche main,
+# Dockerfile Path = docker/bureau/Dockerfile. Adresse : https://conseilplus-bureau-k8w7.onrender.com
+# Dépôt public sans Blueprint : pas de déploiement automatique, « Manual Deploy » après chaque fusion.
 FROM php:8.3-apache
 
 RUN apt-get update \
