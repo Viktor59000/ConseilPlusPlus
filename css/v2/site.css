@@ -100,16 +100,14 @@
     .entete__dossier { width: 48px; padding: 0; }
   }
 
-  /* ---------- Sections « un écran » : chaque section tient un ou deux écrans (--h: 1 ou 2) ----------
-     Le héros remplit le premier écran sous l'en-tête (--ecran) ; chaque section suivante fait un écran entier
-     (--ecran-plein), l'en-tête collé passant sur le haut de sa marge : le titre se pose 48 px sous l'en-tête, et
-     chaque section commence sur un écran entier. Borné entre 560 et 1000 px (un très grand écran ne fait pas un héros de 2 m). */
-  :root { --ecran: clamp(560px, 100svh - var(--nav), 1000px); --ecran-plein: clamp(560px, 100svh, 1000px); }
+  /* ---------- Sections : chacune prend la hauteur de son contenu, avec la même respiration en haut et en bas.
+     Seul le héros remplit le premier écran sous l'en-tête (--ecran), borné entre 560 et 1000 px.
+     Pas de hauteur forcée : une section courte ne laisse pas un demi-écran vide sous elle. */
+  :root { --ecran: clamp(560px, 100svh - var(--nav), 1000px); --respiration: clamp(var(--e-8), 8vw, var(--e-10)); }
   .ecran {
-    min-height: calc(var(--h, 1) * var(--ecran-plein));
-    padding: calc(var(--nav) + var(--e-7)) 0 var(--e-8);
+    padding: var(--respiration) 0;
     display: flex; flex-direction: column;
-    scroll-margin-top: calc(-1 * var(--nav) - var(--e-4)); /* une ancre arrive sur l'écran, l'en-tête sur la marge */
+    scroll-margin-top: var(--nav);
   }
   .ecran > .conteneur { flex: 1; }
   .ecran--papier { background: var(--papier); }
@@ -117,7 +115,7 @@
   /* Tête de section : le titre, puis une ou deux phrases. Rien au-dessus du titre (ni étiquette, ni filet). */
   .ecran__tete { display: grid; gap: var(--e-4); margin-bottom: var(--e-7); max-width: 46rem; }
   @media (max-width: 639px) {
-    .ecran { min-height: 0; padding: var(--e-8) 0 var(--e-7); scroll-margin-top: 0; }
+    .ecran { padding: var(--e-8) 0 var(--e-7); scroll-margin-top: var(--nav); }
     .ecran__tete { margin-bottom: var(--e-6); }
   }
 
