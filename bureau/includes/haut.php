@@ -4,8 +4,8 @@
  * Attend $titre ; si un agent est connecté : $agent, $bdd et $page (clé de ONGLETS_BUREAU ou RESTE_BUREAU).
  * Facultatif : $scripts (scripts de bureau/js/ en plus de bureau.js), $classe_corps.
  * Sans agent (connexion), la page n'a pas de barre latérale : elle remplit seule le <main>.
- * Thème : « archives » sombre par défaut ; le choix clair est gardé dans le cookie bureau_theme (bureau/js/bureau.js),
- * lu ici pour poser data-theme avant tout affichage (le script de thème du site le respecte).
+ * Thème : comme le site, celui du système par défaut ; le choix de l'agent est gardé dans le cookie bureau_theme
+ * (bureau/js/bureau.js), lu ici pour poser data-theme avant tout affichage (le script de thème du site le respecte).
  * Servi sous /bureau/ par le même conteneur que le site : les ressources du site sont lues sous ../js et ../assets,
  * le CSS est intégré depuis les fichiers du disque (css_v2(), css_integre()).
  */
@@ -14,21 +14,22 @@ $page ??= '';
 $scripts ??= [];
 require_once __DIR__ . '/vues.php';
 ui_racine('../');
-$theme = ($_COOKIE['bureau_theme'] ?? '') === 'clair' ? 'clair' : 'sombre';
+// Thème : le choix de l'agent (cookie) s'il existe, sinon celui du système, comme sur le site
+$theme = in_array($_COOKIE['bureau_theme'] ?? '', ['clair', 'sombre'], true) ? $_COOKIE['bureau_theme'] : null;
 $css = css_v2(['css/v2/jetons.css', 'css/v2/socle.css', 'css/v2/composants.css', 'css/v2/bureau.css'], '../')
     . '@layer page{' . str_replace('../../assets/', '../assets/', css_integre(__DIR__ . '/../css/bureau.css')) . '}';
 $compteurs = $agent && isset($bdd) ? compteurs_laterale($bdd) : [];
 envoyer_csp();
 ?>
 <!DOCTYPE html>
-<html lang="fr" data-espace="bureau" data-theme="<?= $theme ?>">
+<html lang="fr" data-espace="bureau"<?= $theme ? ' data-theme="' . $theme . '"' : '' ?>>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title><?= e($titre) ?> — Le Bureau</title>
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="<?= $theme === 'clair' ? '#E8E8E3' : '#0E0E0C' ?>" data-clair="#E8E8E3" data-sombre="#0E0E0C">
+<meta name="theme-color" content="<?= $theme === 'sombre' ? '#0E0E0C' : '#E8E8E3' ?>" data-clair="#E8E8E3" data-sombre="#0E0E0C">
 <?= theme_script() ?>
 
 <link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
