@@ -355,7 +355,7 @@
         const onVisibilite = () => {
           if (document.hidden) {
             parti = true;
-            setTimeout(() => { document.title = 'PRÉVU. — Messmerde'; }, 0); // après le titre de site.js
+            setTimeout(() => { document.title = 'PRÉVU. — Messmerde'; }, 0); // après les scripts communs
           } else if (parti) {
             document.title = titreInitial;
             document.removeEventListener('visibilitychange', onVisibilite);

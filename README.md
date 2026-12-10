@@ -232,7 +232,7 @@ api/           l'API REST (contacts, conseils, mot-du-jour, horoscope, widget, v
 bureau/        Le Bureau, logiciel de gestion (sa propre base « gestion »)
 includes/      init, BDD et schéma, client HTTP, squelette de l'API, IA, courriels, Web Push, sécurité, générateurs
 data/          banques de contenu (fragments, Kamoulox, mots, sketchs, sigles, règlement, formulaires…) et routes de l'API
-css/ js/       base.css (socle commun), style.css ; un script par fichier, chargé en defer
+css/ js/       css/v2/ (jetons, socle, composants, site, bureau, pages/) ; un script par fichier, chargé en defer
 assets/        polices, icônes, logo, portraits de l'équipe, images des courriels
 android/       appli Android et son widget (APK construit par GitHub Actions)
 tests/         tests des pages, de l'API et du Web Push

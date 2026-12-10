@@ -1,7 +1,6 @@
 <?php
 /**
- * Gabarit commun du nouveau site « Le Guichet » (refonte 2026-11). Remplace, page par page, includes/header.php
- * et includes/footer.php (gardés tant que des pages n'ont pas migré).
+ * Gabarit commun du site « Le Guichet » (refonte 2026-11) : toutes les pages publiques passent par lui.
  *
  *   require_once __DIR__ . '/includes/init.php';
  *   require_once __DIR__ . '/includes/gabarit.php';

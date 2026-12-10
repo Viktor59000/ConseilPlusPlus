@@ -9,9 +9,7 @@ if ($mot['jour'] !== null) {
     $date = 'Page ' . $mot['page'];
 }
 $noms = ['conseiller' => 'Le conseiller', 'stagiaire' => 'Le stagiaire'];
-// Classes des boutons : nouveau gabarit « Le Guichet » (includes/ui) ou anciennes pages (css/style.css)
-$btn_jouer = function_exists('bouton') ? 'bouton bouton--secondaire bouton--compact' : 'btn btn-tampon btn-petit';
-$btn_partage = function_exists('bouton') ? 'bouton bouton--secondaire bouton--compact' : 'btn btn-clair btn-petit';
+$btn_jouer = $btn_partage = 'bouton bouton--secondaire bouton--compact';
 ?>
 <article class="entree-mot">
   <p class="entree-date mono"><?= htmlspecialchars($date) ?></p>

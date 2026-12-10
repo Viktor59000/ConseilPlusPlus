@@ -22,7 +22,7 @@ function theme_script(): string
 }
 
 /**
- * Adresse d'un script avec l'empreinte de son contenu (« js/site.js?v=1a2b3c4d ») : après une mise à jour,
+ * Adresse d'un script avec l'empreinte de son contenu (« js/theme.js?v=1a2b3c4d ») : après une mise à jour,
  * l'adresse change, donc le navigateur et le service worker chargent la nouvelle version tout de suite
  * au lieu de garder l'ancienne en cache. $chemin : depuis la page (« js/… » ou « ../js/… » pour Le Bureau).
  */

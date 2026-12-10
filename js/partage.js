@@ -9,7 +9,7 @@
 
 (() => {
   const SITE = 'conseilplus.onrender.com';
-  const COULEURS = { papier: '#F5F6FA', carte: '#FFFFFF', encre: '#1B2440', douce: '#525A73', filet: '#DDE1EC', seyes: '#D9E1F7', marge: '#F3AEB5', tampon: '#C8102E', surligneur: '#FFE14D' };
+  const COULEURS = { papier: '#E8E8E3', carte: '#F7F7F3', encre: '#181715', douce: '#4A4741', filet: '#D2D1CB', seyes: '#DCDBD4', marge: '#C9A86A', tampon: '#C8102E', surligneur: '#E6DE7A' };
   // Polices du site (déjà chargées par la page)
   const SANS = '"Schibsted Grotesk", Arial, sans-serif';
   const MONO = '"JetBrains Mono", Consolas, monospace';
