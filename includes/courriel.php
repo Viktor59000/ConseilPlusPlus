@@ -20,7 +20,7 @@ function signature_texte(string $signataire, string $fonction): string
 }
 
 /**
- * Courriel HTML complet aux couleurs du cabinet (charte : design-system/conseilplus/MASTER.md).
+ * Courriel HTML complet aux couleurs du cabinet.
  * $o : titre, corps (texte brut : échappé et mis en paragraphes ici), dossier (« 0042 » ou null),
  *      signataire, fonction, tampon (« Traité », « Reçu »…), apercu (texte d'aperçu dans la boîte de réception).
  * Mise en page en tableaux et styles en ligne : seule façon d'être affiché pareil dans Gmail, Outlook et sur mobile.

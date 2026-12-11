@@ -8,7 +8,7 @@
  * Tout texte passé en paramètre est échappé, SAUF les paramètres nommés « …_html » (contenu déjà construit, par
  * exemple le résultat d'un autre composant) : à la page de les échapper avec e().
  * Styles : css/v2/composants.css. Mouvement (tampon qui s'abat, phrase qui s'encre) : js/v2/guichet.js.
- * Le catalogue complet, avec les signatures, est dans design-system/conseilplus/REFONTE-2026-11.md (section « Système »)
+ * Les signatures sont documentées dans chaque fichier de includes/ui/.
  * et se voit dans tests/galerie.php.
  *
  *   actions.php     bouton(), lien_fleche()
