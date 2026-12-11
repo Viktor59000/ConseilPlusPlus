@@ -81,7 +81,7 @@ if (($partage_texte = chute_sketch($mot)) !== null) {
     $partage_texte = $mot['definition'];
     $partage_detail = '« ' . $mot['exemple'] . ' »';
 }
-$partage_url = $mot['jour'] === null ? 'petit-moyen.php?page=' . $mot['page'] . '#feuilleter' : 'petit-moyen.php';
+$partage_url = $mot['jour'] === null ? 'petit-moyen.php' : 'petit-moyen.php';
 ?>
   <div class="entree-actions">
     <div class="votes" data-votes data-mot="<?= htmlspecialchars($mot['mot']) ?>" role="group" aria-label="Votre avis sur ce mot" hidden>

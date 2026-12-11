@@ -139,35 +139,13 @@ if ($depot):
   </div>
 </section>
 <?php else: ?>
-<section class="heros" data-enter aria-labelledby="heros-titre">
-  <div class="conteneur grille">
-    <div class="heros__texte">
-      <h1 id="heros-titre">Prenez rendez-vous au guichet</h1>
-      <p class="heros__chapeau">Un jour du lundi au vendredi, un horaire à la minute près, et votre problème en une phrase. Le cabinet vous remet une attestation de dépôt tamponnée, puis instruit votre demande avec une lenteur réglementaire.</p>
-      <div class="boutons">
-        <?= bouton('Prendre rendez-vous', '#rendez-vous') ?>
-        <?= bouton('Suivre mon dossier', 'compte.php#rendez-vous', ['variante' => 'secondaire']) ?>
-      </div>
-    </div>
-    <div class="heros__visuel heros__visuel--document">
-      <?= attestation([
-          'titre' => 'Attestation de dépôt', 'niveau' => 2, 'reference' => 'RDV-' . date('Y') . '-0000', 'service' => 'Guichet n° 1',
-          'corps' => 'Le cabinet certifie avoir reçu une demande de rendez-vous. Il ne certifie rien d\'autre.',
-          'champs' => ['Jour' => 'un jour ouvré', 'Horaire' => 'à la minute près', 'Problème' => 'en une phrase'],
-          'signataire' => 'Bertrand', 'fonction' => 'Agent d\'accueil',
-          'tampon' => ['texte' => 'Spécimen', 'couleur' => 'encre', 'angle' => -8, 'decoratif' => true],
-      ]) ?>
-      <div class="heros__pose"><?= plaque_guichet('1', 'Rendez-vous') ?></div>
-    </div>
-  </div>
-</section>
 <?php endif; ?>
 
 <?php if (!$depot): ?>
-<section class="ecran ecran--papier" id="rendez-vous" aria-labelledby="rendez-vous-titre">
+<section class="ecran ecran--papier ecran--premier" id="rendez-vous" data-enter aria-labelledby="rendez-vous-titre">
   <div class="conteneur grille guichet-rdv">
     <div class="ecran__tete">
-      <h2 id="rendez-vous-titre">Prendre rendez-vous</h2>
+      <h1 id="rendez-vous-titre">Prendre rendez-vous</h1>
       <p class="chapeau">Le cabinet reçoit du lundi au vendredi, sur les <?= JOURS_PROPOSES ?> jours ouvrés à venir, à six horaires choisis pour ne jamais tomber juste.</p>
     </div>
     <ul class="d-10 guichet-rdv__regles" aria-label="Conditions du guichet">

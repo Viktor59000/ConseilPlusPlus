@@ -79,51 +79,6 @@ page_debut([
   </div>
 </nav>
 
-<section class="ecran ecran--fond-2 cotes" id="deux-cotes" aria-labelledby="cotes-titre">
-  <div class="conteneur">
-    <div class="ecran__tete">
-      <h2 id="cotes-titre">Un dossier, deux exemplaires</h2>
-      <p class="chapeau">Chaque demande est établie en double : un exemplaire pour vous, un pour le registre du cabinet. Entre les deux, un circuit en quatre temps, que rien n'accélère.</p>
-    </div>
-    <p class="cotes__source"><?= $exemple ? "Spécimen : le guichet n'a encore reçu personne aujourd'hui." : "Le dernier dossier reçu au guichet, tel qu'il est à cet instant. Les noms sont couverts : le cabinet est lent, pas indiscret." ?></p>
-    <div class="cotes__grille">
-      <article class="cotes__feuille cotes__feuille--client" aria-labelledby="cotes-client">
-        <p class="cotes__lieu">Votre exemplaire</p>
-        <h3 id="cotes-client" class="cotes__numero"><?= e($numero) ?></h3>
-        <dl class="cotes__champs">
-          <div><dt>Rendez-vous</dt><dd><?= e(libelle_jour_court($depot['jour'])) ?>,<br><span class="mono"><?= e(libelle_horaire($depot['horaire'])) ?></span></dd></div>
-          <div><dt>Déposé le</dt><dd class="mono"><?= e(date('d/m/Y', strtotime($depot['date_creation']))) ?></dd></div>
-          <div><dt>État</dt><dd><?= e(LIBELLES_INSCRIPTION[$statut] ?? $statut) ?></dd></div>
-        </dl>
-<?php if ($statut === 'confirme' || $statut === 'annule'): ?>
-        <?= tampon($statut === 'confirme' ? 'Confirmé' : 'Annulé', ['couleur' => $statut === 'confirme' ? 'vert' : 'rouge', 'taille' => 'petit', 'angle' => -7, 'decoratif' => true, 'classe' => 'cotes__tampon']) ?>
-<?php endif; ?>
-      </article>
-
-      <ol class="cotes__fil" aria-label="Le circuit d'un dossier au cabinet">
-<?php foreach ($circuit as $i => [$etape, $qui, $phrase]): $faite = $i < $rang; ?>
-        <li class="cotes__requete<?= $faite ? ' cotes__requete--faite' : '' ?>">
-          <p class="cotes__ligne"><span class="cotes__methode"><?= e($etape) ?></span> <span><?= e($qui) ?></span></p>
-          <p class="cotes__reponse"><?= $faite ? 'Fait' : 'Pas encore' ?></p>
-          <p class="cotes__phrase"><?= e($phrase) ?></p>
-        </li>
-<?php endforeach; ?>
-      </ol>
-
-      <article class="cotes__feuille cotes__feuille--bureau<?= $statut === 'nouveau' ? ' cotes__feuille--attente' : '' ?>" aria-labelledby="cotes-bureau">
-        <p class="cotes__lieu">Exemplaire du cabinet · registre des rendez-vous</p>
-        <h3 id="cotes-bureau" class="cotes__numero">Registre n° <?= sprintf('%04d', (int) $depot['id']) ?></h3>
-        <dl class="cotes__champs mono">
-          <div><dt>Jour</dt><dd><?= e(date('d/m/Y', strtotime($depot['jour']))) ?></dd></div>
-          <div><dt>Heure</dt><dd><?= e($depot['horaire']) ?></dd></div>
-          <div><dt>État</dt><dd><?= e(ETAT_REGISTRE[$statut] ?? $statut) ?></dd></div>
-        </dl>
-      </article>
-    </div>
-    <p class="cotes__suite"><?= lien_fleche('Ouvrir mon dossier', $dossier) ?></p>
-  </div>
-</section>
-
 <section class="ecran ecran--papier hall-fermeture" id="ouvert" aria-labelledby="ouvert-titre">
   <div class="conteneur">
     <div class="hall-fermeture__tete">
@@ -140,7 +95,7 @@ page_debut([
 <?php endforeach; ?>
       </ul>
     </div>
-    <div class="boutons hall-fermeture__action"><?= bouton('Prendre rendez-vous', 'guichet.php#rendez-vous') ?></div>
+    <div class="boutons hall-fermeture__action"><?= bouton('Demander un conseil', 'contact.php#formulaire') ?></div>
   </div>
 </section>
 <?php page_fin(); ?>

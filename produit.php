@@ -25,32 +25,10 @@ page_debut([
     'scripts' => ['js/v2/formules.js'],
 ]);
 ?>
-<section class="heros" data-enter aria-labelledby="heros-titre">
-  <div class="conteneur grille">
-    <div class="heros__texte">
-      <h1 id="heros-titre">Nos formules</h1>
-      <p class="heros__chapeau">Trois formules, un seul niveau de qualité : <span class="surligne">moyen</span>. Toutes se règlent au guichet, sur rendez-vous, et aucune ne se règle vraiment.</p>
-      <div class="boutons">
-        <?= bouton('Prendre rendez-vous', $rendez_vous) ?>
-        <?= bouton('Voir les tarifs', '#tarifs', ['variante' => 'secondaire']) ?>
-      </div>
-    </div>
-    <div class="heros__visuel heros__visuel--document">
-      <?= attestation([
-          'titre' => 'Facture', 'niveau' => 2, 'reference' => 'FAC-' . date('Y') . '-0000', 'service' => 'Service de la comptabilité moyenne',
-          'champs' => ['Formule' => 'Moyenne', 'Quantité' => '1 conseil', 'Remise' => '100 %', 'Total' => '0,00 €'],
-          'signataire' => 'C. M.', 'fonction' => 'Le conseiller moyen, fondateur',
-          'tampon' => ['texte' => 'Spécimen', 'couleur' => 'encre', 'angle' => -8, 'decoratif' => true],
-      ]) ?>
-      <div class="heros__pose"><?= ticket('0 €', ['guichet' => '1', 'libelle' => 'Prix de la formule la plus choisie', 'attente' => 'Valable jusqu\'à nouvel ordre']) ?></div>
-    </div>
-  </div>
-</section>
-
-<section class="ecran ecran--papier" id="tarifs" aria-labelledby="tarifs-titre">
+<section class="ecran ecran--papier ecran--premier" id="tarifs" data-enter aria-labelledby="tarifs-titre">
   <div class="conteneur">
     <div class="ecran__tete">
-      <h2 id="tarifs-titre">Les tarifs du guichet</h2>
+      <h1 id="tarifs-titre">Nos formules</h1>
       <p class="chapeau">Choisissez une formule, puis prenez rendez-vous au guichet : un agent l'enregistrera, la tamponnera et vous la rendra telle quelle.</p>
     </div>
     <div class="tarifs">
@@ -87,32 +65,6 @@ page_debut([
         <form method="dialog"><?= bouton('Fermer', null, ['variante' => 'secondaire']) ?></form>
       </div>
     </dialog>
-  </div>
-</section>
-
-<section class="ecran" id="comparatif" aria-labelledby="comparatif-titre">
-  <div class="conteneur">
-    <div>
-      <div class="ecran__tete">
-        <h2 id="comparatif-titre">Les trois formules comparées</h2>
-        <p class="chapeau">Le cabinet a comparé ses trois formules avec la plus grande rigueur. Elles sont toutes excellentes, à peu près.</p>
-      </div>
-    </div>
-    <div class="tableau-defile">
-      <table class="comparatif">
-        <caption class="visuellement-cache">Prestations comprises dans chaque formule</caption>
-        <thead>
-          <tr><th scope="col">Prestation</th><th scope="col">Unique</th><th scope="col">Illimité</th><th scope="col">Premium</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Conseils absurdes</th><td>1</td><td>Illimité</td><td>Illimité</td></tr>
-          <tr><th scope="row">Rendez-vous au guichet</th><td>Oui</td><td>Oui</td><td>Oui, en pensée</td></tr>
-          <tr><th scope="row">Compte client (Mon dossier)</th><td>Non</td><td>Oui</td><td>Oui</td></tr>
-          <tr><th scope="row">Pensées positives</th><td>Non</td><td>Non</td><td>Oui, très fort</td></tr>
-          <tr><th scope="row">Résultats</th><td>Aucun</td><td>Aucun</td><td>Aucun, mais premium</td></tr>
-        </tbody>
-      </table>
-    </div>
   </div>
 </section>
 
