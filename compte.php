@@ -5,9 +5,9 @@
  *     confirmé (ou annulé), avec la réponse du cabinet relayée par Le Bureau via l'API ; annulation par le client ;
  *   - ses réclamations (formulaire de contact envoyé connecté) : suivi, réponse du Bureau, suppression ;
  *   - le conseil du jour (ancien conseil.php : un autre conseil, garder au carnet, partager) ;
- *   - ses conseils gardés (ancien carnet.php : retrait sans JavaScript, POST + CSRF) ;
+ *   - ses conseils gardés (retrait sans JavaScript, POST + CSRF) ;
  *   - son compte : informations, mot de passe, déconnexion, suppression définitive (RGPD).
- * conseil.php et carnet.php redirigent ici (301). Après la connexion (auth/ redirige vers conseil.php), un retour
+ * conseil.php redirige ici (301). Après la connexion (auth/ redirige vers conseil.php), un retour
  * retenu par le Guichet (guichet.php?connexion=…) est consommé ici. Styles : css/v2/pages/dossier.css.
  */
 require_once __DIR__ . '/includes/init.php';
