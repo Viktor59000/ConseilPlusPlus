@@ -29,7 +29,7 @@ envoyer_csp();
 <meta name="robots" content="noindex, nofollow">
 <title><?= e($titre) ?> — Le Bureau</title>
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="<?= $theme === 'sombre' ? '#0E0E0C' : '#E8E8E3' ?>" data-clair="#E8E8E3" data-sombre="#0E0E0C">
+<meta name="theme-color" content="<?= $theme === 'sombre' ? '#15161B' : '#EFE8DA' ?>" data-clair="#EFE8DA" data-sombre="#15161B">
 <?= theme_script() ?>
 
 <link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>

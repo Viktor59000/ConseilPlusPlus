@@ -33,7 +33,7 @@
 .dossier-feuille__reponse .mono { color: var(--vert); }
 .dossier-feuille__action { padding-top: var(--e-4); border-top: 1px solid var(--filet); }
 .dossier__feuille { padding-bottom: var(--e-6); }
-.dossier-vide { display: grid; gap: var(--e-4); justify-items: start; max-width: 40em; padding: var(--e-6); border: 1.5px dashed var(--filet-fort); border-radius: var(--r-papier); }
+.dossier-vide { display: grid; gap: var(--e-4); justify-items: start; max-width: 40em; padding: var(--e-6) var(--e-7); background: color-mix(in srgb, var(--fond-2) 70%, transparent); border-radius: var(--r-moyen); } /* un emplacement vide sur le bureau, pas une boîte */
 
 /* ---------- Le conseil du jour ---------- */
 .dossier-conseil { align-items: start; }

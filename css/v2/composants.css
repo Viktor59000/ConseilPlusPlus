@@ -5,10 +5,10 @@
 
   /* ================= Boutons : bouton(), lien_fleche() ================= */
   .bouton {
-    --b-fond: var(--encre); --b-texte: var(--sur-encre); --b-bord: var(--encre);
+    --b-fond: var(--emaille); --b-texte: var(--sur-emaille); --b-bord: var(--emaille);
     display: inline-flex; align-items: center; justify-content: center; gap: var(--e-3);
     min-height: 48px; padding: 0 var(--e-5);
-    border: 1.5px solid var(--b-bord); border-radius: var(--r-petit);
+    border: 1.5px solid var(--b-bord); border-radius: var(--r-bouton);
     background: var(--b-fond); color: var(--b-texte);
     font: var(--g-appui) 1rem/1.2 var(--police); letter-spacing: -.005em; text-decoration: none; text-align: center;
     cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
@@ -23,7 +23,7 @@
   /* Pictogrammes maison (includes/ui/pictos.php) : trait fin, couleur du texte */
   .picto { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   @media (hover: hover) and (pointer: fine) {
-    .bouton:hover { --b-fond: color-mix(in srgb, var(--encre) 86%, var(--fond)); transform: translateY(-1px); transition-duration: var(--d-in); }
+    .bouton:hover { --b-fond: color-mix(in srgb, var(--emaille) 86%, var(--encre)); transform: translateY(-1px); transition-duration: var(--d-in); }
     .bouton--secondaire:hover { --b-fond: color-mix(in srgb, var(--encre) 7%, transparent); }
     .bouton:hover .bouton__fleche { transform: translateX(3px); transition-duration: var(--d-in); }
   }
@@ -197,8 +197,9 @@
   /* ================= Carte : carte() ================= */
   .carte {
     position: relative; display: flex; flex-direction: column; gap: var(--e-3);
-    padding: var(--e-5); background: var(--papier); border: 1px solid var(--filet); border-radius: var(--r-moyen);
-    transition: transform var(--d-out) var(--courbe), border-color var(--d-out) var(--courbe);
+    padding: var(--e-5); background: var(--papier); border-radius: var(--r-moyen);
+    box-shadow: 0 1px 0 var(--filet), 0 12px 28px -20px rgba(27, 31, 42, .45); /* posée, pas encadrée */
+    transition: transform var(--d-out) var(--courbe), box-shadow var(--d-out) var(--courbe);
   }
   .carte__image { margin: calc(-1 * var(--e-5)) calc(-1 * var(--e-5)) var(--e-2); overflow: hidden; border-radius: var(--r-moyen) var(--r-moyen) 0 0; aspect-ratio: 4 / 3; background: var(--fond-2); }
   .carte__image > .scene { height: 100%; }
