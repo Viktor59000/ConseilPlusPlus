@@ -11,7 +11,7 @@
  * page_debut(array $meta) — clés :
  *   titre          titre de l'onglet (« Le Hall » → « Le Hall — ConseilPlus+ ») ; titre_complet : tel quel
  *   description    meta description (une phrase, propre à la page)
- *   page           entrée du menu en cours : hall | guichet | formules | annexes | dossier
+ *   page           entrée du menu en cours : hall | conseil | guichet | formules | annexes | dossier
  *   racine         préfixe des adresses depuis la page ('' à la racine, '../' pour tests/) ; aussi base_href
  *                  (<base href>, pour une page servie à une autre adresse : erreur 404)
  *   canonical      adresse canonique (défaut : adresse publique + nom du script ; false : aucune)
@@ -41,6 +41,7 @@ require_once __DIR__ . '/guichets.php';
 // Menu principal (11/12/2026) : trois portes seulement, ce qu'un visiteur vient faire. Mon dossier est le bouton
 // à droite ; tout le reste (le Personnel, le Petit Moyen, les épreuves…) part de Services annexes et du pied de page.
 const MENU_SITE = [
+    'conseil' => ['contact.php', 'Demander un conseil', 'plume'],
     'guichet' => ['guichet.php', 'Rendez-vous', 'guichet'],
     'formules' => ['produit.php', 'Nos formules', 'tampon'],
     'annexes' => ['services-annexes.php', 'Services annexes', 'casier'],
@@ -162,7 +163,7 @@ function page_fin(): void
     $meta = $GLOBALS['gabarit_meta'] ?? [];
     $racine = (string) ($meta['racine'] ?? '');
     $colonnes = [
-        'Le cabinet' => [['guichet.php', 'Prendre rendez-vous'], ['compte.php', 'Mon dossier'], ['produit.php', 'Nos formules'], ['services-annexes.php', 'Services annexes'], ['contact.php', 'Réclamations']],
+        'Le cabinet' => [['contact.php', 'Demander un conseil'], ['guichet.php', 'Prendre rendez-vous'], ['compte.php', 'Mon dossier'], ['produit.php', 'Nos formules'], ['services-annexes.php', 'Services annexes']],
         'Légal' => [['plan-du-site.php', 'Plan du site'], ['mentions-legales.php', 'Mentions légales'], ['confidentialite.php', 'Confidentialité'], ['accessibilite.php', 'Accessibilité']],
         'Partenaires' => [['developpeurs.php', 'Espace partenaires'], ['application.php', 'L\'application']],
     ];

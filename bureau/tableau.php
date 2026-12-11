@@ -28,6 +28,9 @@ $prochains = $bdd->query("SELECT * FROM inscris WHERE statut <> 'annule' AND (jo
                           ORDER BY jour, horaire, id LIMIT 7")->fetchAll();
 $debit = debit_guichet($bdd, 14);
 $dossiers_a_traiter = (int) ($compte['a_traiter'] ?? 0);
+// Le tableau de liège : les demandes qui attendent une réponse, les plus anciennes d'abord (épinglées par le relevé)
+$epingles = $bdd->query("SELECT id, id_site, nom, type_demande, message, date_demande FROM dossiers
+                         WHERE statut = 'a_traiter' ORDER BY date_demande, id LIMIT 8")->fetchAll();
 
 $titre = 'Tableau';
 $page = 'tableau';
@@ -54,6 +57,37 @@ require __DIR__ . '/includes/haut.php';
 </header>
 
 <div class="zone">
+  <section class="liege" aria-labelledby="titre-liege">
+    <div class="liege__tete">
+      <h2 id="titre-liege">Sur le tableau de liège</h2>
+      <p><?= $dossiers_a_traiter
+          ? e(ucfirst(nombre_de($dossiers_a_traiter, 'demande attend', 'demandes attendent'))) . ' une réponse. Prenez la plus ancienne, à gauche.'
+          : 'Rien d\'épinglé. Relevez le courrier : de nouvelles demandes attendent peut-être sur le site.' ?></p>
+    </div>
+<?php if ($epingles): ?>
+    <ul class="liege__fiches">
+<?php foreach ($epingles as $k => $d): ?>
+      <li class="fiche-l" style="--penche: <?= [-2, 1.5, -1, 2.2, -1.6, .8, -2.4, 1.2][$k % 8] ?>deg">
+        <span class="fiche-l__punaise" aria-hidden="true"></span>
+        <p class="fiche-l__ref"><span><?= numero_dossier($d['id_site']) ?></span><span><?= date_courte($d['date_demande']) ?></span></p>
+        <p class="fiche-l__nom"><?= e($d['nom']) ?></p>
+        <p class="fiche-l__type"><?= e($d['type_demande']) ?></p>
+        <p class="fiche-l__message"><?= e(mb_strimwidth($d['message'], 0, 140, '…')) ?></p>
+        <a class="fiche-l__action" href="dossier.php?id=<?= (int) $d['id'] ?>#reponse-officielle">Répondre<span class="visuellement-cache"> à <?= e($d['nom']) ?></span> <span aria-hidden="true">→</span></a>
+      </li>
+<?php endforeach; ?>
+    </ul>
+<?php if ($dossiers_a_traiter > count($epingles)): ?>
+    <p class="liege__suite"><a class="lien-b" href="salle-de-tri.php">Et <?= $dossiers_a_traiter - count($epingles) ?> autres dans la Salle de tri</a></p>
+<?php endif; ?>
+<?php else: ?>
+    <form method="post" action="releve.php" class="liege__vide">
+      <?= csrf_champ() ?>
+      <?= bouton('Relever le courrier', null, ['fleche' => false, 'icone_html' => picto_bureau('courrier')]) ?>
+    </form>
+<?php endif; ?>
+  </section>
+
   <section class="tuiles" aria-label="Files d'attente">
     <a class="tuile<?= $a_synchroniser ? ' tuile--accent' : '' ?>" href="synchro.php">
       <span class="tuile__libelle">À synchroniser</span>

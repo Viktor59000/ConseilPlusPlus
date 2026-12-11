@@ -118,7 +118,7 @@ page_debut([
       <nav class="dossier-sommaire" aria-label="Sommaire du dossier">
         <ol>
           <li><a href="#rendez-vous"><span>Rendez-vous</span><span class="mono"><?= count($rendez_vous) ?></span></a></li>
-          <li><a href="#demandes"><span>Réclamations</span><span class="mono"><?= count($demandes) ?></span></a></li>
+          <li><a href="#demandes"><span>Mes conseils</span><span class="mono"><?= count($demandes) ?></span></a></li>
           <li><a href="#conseil"><span>Conseil du jour</span><span class="mono">1</span></a></li>
           <li><a href="#carnet"><span>Conseils gardés</span><span class="mono"><?= count($carnet) ?></span></a></li>
           <li><a href="#compte"><span>Mon compte</span><span class="mono"><?= e($numero_client) ?></span></a></li>
@@ -196,7 +196,7 @@ echo dossier($numero_client, $prochain['statut'] ?? 'nouveau', $resume, [
   <div class="conteneur">
     <div class="ecran__tete">
       <h2 id="demandes-titre">Mes réclamations</h2>
-      <p class="chapeau">Les demandes envoyées au <a class="lien" href="contact.php">service des réclamations</a> pendant que vous étiez connecté, et la réponse officielle du cabinet quand elle arrive. Une demande supprimée ici est effacée du site ; si Le Bureau l'a déjà relevée, son dossier suit la <a class="lien" href="confidentialite.php">politique de confidentialité</a>.</p>
+      <p class="chapeau">Les demandes de conseil envoyées <a class="lien" href="contact.php">au cabinet</a> pendant que vous étiez connecté, et la réponse officielle du cabinet quand elle arrive. Une demande supprimée ici est effacée du site ; si Le Bureau l'a déjà relevée, son dossier suit la <a class="lien" href="confidentialite.php">politique de confidentialité</a>.</p>
     </div>
 <?php if (isset($avis['demandes'])): ?>
     <?= bloc_alerte($avis['demandes'][0], $avis['demandes'][1], ['titre' => $avis['demandes'][2]]) ?>
@@ -204,7 +204,7 @@ echo dossier($numero_client, $prochain['statut'] ?? 'nouveau', $resume, [
 <?php if (!$demandes): ?>
     <div class="dossier-vide">
       <p>Aucune réclamation. Le cabinet n'attend rien de vous, et c'est réciproque.</p>
-      <?= lien_fleche('Écrire au service des réclamations', 'contact.php') ?>
+      <?= lien_fleche('Demander un conseil', 'contact.php#formulaire') ?>
     </div>
 <?php else: ?>
     <div class="dossier-pile">
