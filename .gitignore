@@ -12,18 +12,6 @@ bureau/config.php
 # Sauvegardes de base de données (données personnelles)
 *.sql
 
-# Application Android (fichiers de construction)
-android/.gradle/
-android/build/
-android/app/build/
-android/local.properties
-
-# Clés de signature (jamais dans Git : secrets GitHub ANDROID_CLE_P12 / ANDROID_CLE_MDP)
-*.p12
-*.jks
-*.keystore
-
-# Outils de design (skill taste : historique des tirages)
-.taste-skill/
+# Documents privés pour le correcteur (contiennent le mot de passe de démo)
 docs/IDENTIFIANTS-PROFESSEUR.md
 docs/pdf/

@@ -92,7 +92,7 @@ function gabarit_courriel(array $o): string
 }
 
 /**
- * Accusé de réception d'une demande de contact (envoyé par contact.php, prévisualisé par tests/apercu-courriel.php).
+ * Accusé de réception d'une demande de contact (envoyé par contact.php).
  * Retourne ['sujet', 'texte' (version sans HTML, signature comprise), 'html'].
  */
 function accuse_reception(string $type_demande, int $id): array
