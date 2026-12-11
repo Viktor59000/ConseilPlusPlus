@@ -118,52 +118,6 @@ page_debut([
   </div>
 </section>
 
-<section class="ecran ecran--fond-2" id="feuilleter" aria-labelledby="feuilleter-titre">
-  <div class="conteneur grille">
-    <div class="c-5 pm-feuilleter">
-      <div class="ecran__tete">
-        <h2 id="feuilleter-titre">Feuilleter le dictionnaire</h2>
-        <p class="chapeau">Vous ne pouvez pas attendre demain ? Le cabinet comprend. Ouvrez le Petit Moyen à n'importe quelle page.</p>
-      </div>
-      <div class="boutons"><?= bouton('Ouvrir à une autre page', 'petit-moyen.php?page=' . $autre . '#feuilleter', ['variante' => 'secondaire']) ?></div>
-      <nav class="lettrines" aria-label="Ouvrir le dictionnaire à la lettre">
-<?php foreach ($lettres as $lettre => $premiere): ?>
-        <a href="petit-moyen.php?page=<?= $premiere ?>#feuilleter"><?= e((string) $lettre) ?></a>
-<?php endforeach; ?>
-      </nav>
-    </div>
-    <div class="d-7 pm-entree">
-<?php $mot = $feuillet; $titre_niveau = 'h3'; include __DIR__ . '/includes/carte-mot.php'; ?>
-      <details class="volet">
-        <summary>Abréviations et conventions du Petit Moyen</summary>
-        <dl class="glossaire">
-          <div><dt>n. m., n. f., v. tr., adj.</dt><dd>Nature grammaticale, établie par le cabinet à l'issue d'un vote à main levée.</dd></div>
-          <div><dt>Étymologie</dt><dd>Origine du mot, reconstituée à partir de registres que le cabinet est seul à avoir consultés. Les dates sont exactes au siècle près.</dd></div>
-          <div><dt>Attesté</dt><dd>Vu au moins une fois par quelqu'un de confiance.</dd></div>
-          <div><dt>Source fragile</dt><dd>Vu une fois, de loin, par temps de brouillard.</dd></div>
-          <div><dt>Synonyme douteux</dt><dd>Mot que le cabinet a jugé interchangeable, sans l'avoir essayé.</dd></div>
-          <div><dt>Découpage officiel</dt><dd>Démonstration sonore du stagiaire, tamponnée sans réserve.</dd></div>
-          <div><dt>Certitude</dt><dd>Niveau de confiance du cabinet dans sa propre définition, en pourcentage. Au-dessous de 50 %, l'entrée est maintenue par principe.</dd></div>
-        </dl>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section class="ecran ecran--kraft" id="feuilleton" aria-labelledby="feuilleton-titre">
-  <div class="conteneur pm-feuilleton">
-    <div class="ecran__tete">
-      <h2 id="feuilleton-titre"><?= e(feuilleton()['titre']) ?></h2>
-      <p class="chapeau">Chaque semaine, l'équipe du cabinet joue un épisode de cape et d'épée en costume de carton. Cette semaine, l'épisode <?= (int) $episode['numero'] ?> : <strong>« <?= e($episode['titre']) ?> »</strong>.</p>
-    </div>
-    <figure class="pm-episode">
-      <blockquote class="pm-episode__heraut"><p><?= e($episode['heraut']) ?></p></blockquote>
-      <figcaption>Le Héraut, en ouverture de l'épisode</figcaption>
-    </figure>
-    <p class="pm-feuilleton__suite"><?= lien_fleche('Voir l\'épisode en entier', 'feuilleton.php') ?></p>
-  </div>
-</section>
-
 <?php if ($archives): ?>
 <section class="ecran" id="archives" aria-labelledby="archives-titre">
   <div class="conteneur">

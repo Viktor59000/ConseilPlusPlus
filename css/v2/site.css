@@ -206,4 +206,7 @@
     .pied__colonne { grid-column: span 3; }
   }
   @media (max-width: 639px) { .pied__colonne { grid-column: span 6; } .pied__colonne a { min-height: 44px; } }
+  /* Page qui commence directement par son contenu (sans écran d'accueil) : un peu d'air sous l'en-tête */
+  .ecran--premier { padding-top: var(--e-8); }
+  .ecran--premier h1 { margin-bottom: var(--e-3); }
 }
