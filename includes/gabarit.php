@@ -43,7 +43,7 @@ require_once __DIR__ . '/guichets.php';
 const MENU_SITE = [
     'guichet' => ['guichet.php', 'Rendez-vous', 'guichet'],
     'formules' => ['produit.php', 'Nos formules', 'tampon'],
-    'cabinet' => ['cabinet.php', 'Le cabinet', 'sonnette'],
+    'cabinet' => ['cabinet.php', 'Le Personnel', 'sonnette'],
     'petit-moyen' => ['petit-moyen.php', 'Le Petit Moyen', 'plume'],
     'annexes' => ['services-annexes.php', 'Services annexes', 'casier'],
 ];
@@ -164,7 +164,7 @@ function page_fin(): void
     $meta = $GLOBALS['gabarit_meta'] ?? [];
     $racine = (string) ($meta['racine'] ?? '');
     $colonnes = [
-        'Services' => [['guichet.php', 'Rendez-vous'], ['produit.php', 'Nos formules'], ['compte.php', 'Mon dossier'], ['petit-moyen.php', 'Le Petit Moyen'], ['services-annexes.php', 'Services annexes'], ['produit.php', 'Nos formules']],
+        'Services' => [['guichet.php', 'Rendez-vous'], ['produit.php', 'Nos formules'], ['compte.php', 'Mon dossier'], ['petit-moyen.php', 'Le Petit Moyen'], ['services-annexes.php', 'Services annexes']],
         'Le cabinet' => [['index.php', 'Le Hall'], ['cabinet.php', 'Le Personnel'], ['contact.php', 'Réclamations'], ['plan-du-site.php', 'Plan du site']],
         'Légal' => [['mentions-legales.php', 'Mentions légales'], ['confidentialite.php', 'Confidentialité'], ['accessibilite.php', 'Accessibilité']],
         'Partenaires' => [['developpeurs.php', 'Espace partenaires'], ['application.php', 'L\'application']],

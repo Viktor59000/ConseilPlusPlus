@@ -63,7 +63,7 @@ page_debut([
     <ul class="signaletique__liste">
 <?php foreach ([
     ['guichet.php#rendez-vous', 'Guichet 1', 'Prendre rendez-vous', 'Un créneau, un numéro, un suivi.'],
-    ['produit.php', 'Guichet 2', 'Nos formules', 'Trois formules, un seul niveau : moyen.'],
+    ['produit.php', 'Tarifs affichés', 'Nos formules', 'Trois formules, un seul niveau : moyen.'],
     ['services-annexes.php', 'Couloir B', 'Services annexes', 'Le conseil du jour, le Duel, le stagiaire.'],
     ['petit-moyen.php', 'Bibliothèque', 'Le Petit Moyen', 'Le dictionnaire du cabinet, un mot par jour.'],
 ] as [$adresse, $lieu, $nom, $detail]): ?>

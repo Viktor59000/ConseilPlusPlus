@@ -108,7 +108,7 @@ require __DIR__ . '/includes/haut.php';
             <dt>Jour</dt><dd><?= e(ucfirst(jour_long($fiche['jour']))) ?></dd>
             <dt>Horaire</dt><dd class="mono"><?= horaire_court($fiche['horaire']) ?></dd>
             <dt>Email</dt><dd><a href="mailto:<?= e($fiche['email']) ?>"><?= e($fiche['email']) ?></a></dd>
-            <dt>Téléphone</dt><dd class="mono"><?= e($fiche['telephone']) ?></dd>
+            <dt>Téléphone</dt><dd class="mono"><?= e(telephone_lisible($fiche['telephone'])) ?></dd>
             <dt>Déposée le</dt><dd class="mono"><?= date_courte($fiche['create_at']) ?></dd>
             <dt>N° sur le site</dt><dd><span class="mono"><?= (int) $fiche['remote_id'] ?></span> <span class="note-b">(remote_id)</span></dd>
 <?php if ($distante['code'] === 200): ?>
@@ -169,7 +169,7 @@ require __DIR__ . '/includes/haut.php';
           <tr<?= $i['jour'] < date('Y-m-d') ? ' class="ligne-passee"' : '' ?>>
             <td class="mono"><a href="inscrits.php?id=<?= (int) $i['id'] ?>"><?= numero_dossier((int) $i['remote_id']) ?></a></td>
             <td><span class="double"><a href="inscrits.php?id=<?= (int) $i['id'] ?>"><?= e($nom) ?></a><small><?= e($i['email']) ?></small></span></td>
-            <td class="mono"><?= e($i['telephone']) ?></td>
+            <td class="mono"><?= e(telephone_lisible($i['telephone'])) ?></td>
             <td class="mono"><?= date_echeance($i['jour']) ?> à <?= horaire_court($i['horaire']) ?></td>
             <td class="mono muet"><?= date_courte($i['create_at']) ?></td>
             <td><?= pastille($i['statut'], STATUTS_INSCRIS[$i['statut']]) ?></td>

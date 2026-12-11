@@ -103,7 +103,7 @@ require __DIR__ . '/includes/haut.php';
               <span><?= e($titre_fiche) ?></span>
               <span class="pousse mono"><?= date('d/m', strtotime($f['date_demande'])) ?></span>
 <?php else: ?>
-              <span class="pousse mono"><?= e($f['telephone']) ?></span>
+              <span class="pousse mono"><?= e(telephone_lisible($f['telephone'])) ?></span>
 <?php endif; ?>
             </p>
             <h4 class="fiche-tri__titre"><a href="<?= $fiche ?>" data-tiroir="<?= $id_html ?>-detail"><?= e($nom) ?></a></h4>
@@ -153,7 +153,7 @@ require __DIR__ . '/includes/haut.php';
 <?php else: ?>
                 <dt>Rendez-vous</dt><dd><?= e($titre_fiche) ?></dd>
                 <dt>Email</dt><dd><?= e($f['email']) ?></dd>
-                <dt>Téléphone</dt><dd class="mono"><?= e($f['telephone']) ?></dd>
+                <dt>Téléphone</dt><dd class="mono"><?= e(telephone_lisible($f['telephone'])) ?></dd>
                 <dt>Déposée le</dt><dd class="mono"><?= date_courte($f['create_at']) ?></dd>
 <?php endif; ?>
               </dl>
