@@ -45,7 +45,7 @@ $vedette = $mot_jour ? (chute_sketch($mot_jour) ?? $mot_jour['definition']) : nu
 page_debut([
     'titre' => 'Le Petit Moyen',
     'description' => 'Le Petit Moyen, dictionnaire officieux de ConseilPlus+ : un mot (presque) du jour, défini avec une précision moyenne, un sigle redéfini et un feuilleton.',
-    'page' => 'petit-moyen',
+    'page' => 'annexes',
     'css' => ['css/v2/pages/petit-moyen.css'],
     'scripts' => ['js/sketch.js', 'js/partage.js', 'js/votes.js'],
 ]);

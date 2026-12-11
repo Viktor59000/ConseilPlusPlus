@@ -57,21 +57,22 @@ page_debut([
   </div>
 </section>
 
-<?php // Signalétique du hall : les quatre directions qu'un visiteur cherche, comme les panneaux d'une administration ?>
+<?php // Signalétique du hall : trois plaques de rue, comme celles des rues de Paris (cadre vert, émail bleu, liseré blanc) ?>
 <nav class="signaletique" aria-label="Où aller dans le cabinet">
   <div class="conteneur">
     <ul class="signaletique__liste">
 <?php foreach ([
-    ['guichet.php#rendez-vous', 'Guichet 1', 'Prendre rendez-vous', 'Un créneau, un numéro, un suivi.'],
-    ['produit.php', 'Tarifs affichés', 'Nos formules', 'Trois formules, un seul niveau : moyen.'],
-    ['services-annexes.php', 'Couloir B', 'Services annexes', 'Le conseil du jour, le Duel, le stagiaire.'],
-    ['petit-moyen.php', 'Bibliothèque', 'Le Petit Moyen', 'Le dictionnaire du cabinet, un mot par jour.'],
-] as [$adresse, $lieu, $nom, $detail]): ?>
-      <li><a class="panneau-s" href="<?= e($adresse) ?>">
-        <span class="panneau-s__lieu"><?= e($lieu) ?></span>
-        <span class="panneau-s__nom"><?= e($nom) ?></span>
-        <span class="panneau-s__detail"><?= e($detail) ?></span>
-        <span class="panneau-s__fleche" aria-hidden="true">→</span>
+    ['guichet.php#rendez-vous', '1<sup>er</sup> guichet', 'Rue du', 'Rendez-vous', 'Prendre un créneau'],
+    ['produit.php', '2<sup>e</sup> guichet', 'Avenue des', 'Formules', 'Voir les tarifs'],
+    ['services-annexes.php', 'Couloir B', 'Passage des', 'Annexes', 'Tout le reste du cabinet'],
+] as [$adresse, $quartier, $voie, $nom, $action]): ?>
+      <li><a class="plaque-rue" href="<?= e($adresse) ?>">
+        <span class="plaque-rue__email">
+          <span class="plaque-rue__quartier"><?= $quartier ?></span>
+          <span class="plaque-rue__voie"><?= e($voie) ?></span>
+          <span class="plaque-rue__nom"><?= e($nom) ?></span>
+        </span>
+        <span class="plaque-rue__action"><?= e($action) ?> <span aria-hidden="true">→</span></span>
       </a></li>
 <?php endforeach; ?>
     </ul>

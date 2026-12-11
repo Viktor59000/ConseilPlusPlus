@@ -16,7 +16,7 @@ $fondateur = $personnel['membres'][0];
 page_debut([
     'titre' => 'Le Personnel',
     'description' => 'Le personnel du cabinet ConseilPlus+ : un conseiller moyen, un stagiaire depuis 2009, Mireille, Bertrand, un tampon, un mentaliste et une machine à café.',
-    'page' => 'cabinet',
+    'page' => 'annexes',
     'css' => ['css/v2/pages/personnel.css'],
 ]);
 ?>

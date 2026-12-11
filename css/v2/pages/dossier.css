@@ -10,14 +10,24 @@
 .dossier-resume div:last-child { border-bottom: 0; padding-bottom: var(--e-8); }
 .dossier-resume dt { font-size: var(--t-etiquette); color: var(--encre-2); }
 .dossier-resume dd { margin: 0; font: 500 var(--t-petit)/1.5 var(--mono); }
-.dossier-sommaire ol { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--filet); }
+.dossier-sommaire { margin-top: var(--e-6); }
+/* Sommaire en intercalaires de classeur (11/12/2026) : cinq onglets de couleurs pastel qui dépassent en escalier,
+   chacun avec son compteur ; au survol, l'onglet sort un peu plus du classeur. */
+.dossier-sommaire ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; max-width: 26rem; }
+.dossier-sommaire li { --teinte: #E9D9A6; }
+.dossier-sommaire li:nth-child(2) { --teinte: #D6E2C8; margin-left: 14px; }
+.dossier-sommaire li:nth-child(3) { --teinte: #F0CFC4; margin-left: 28px; }
+.dossier-sommaire li:nth-child(4) { --teinte: #CCDAEA; margin-left: 42px; }
+.dossier-sommaire li:nth-child(5) { --teinte: #E2D4E8; margin-left: 56px; }
 .dossier-sommaire a {
-  display: flex; justify-content: space-between; align-items: center; gap: var(--e-4); min-height: 44px;
-  border-bottom: 1px solid var(--filet); text-decoration: none; font-weight: var(--g-appui);
-  transition: padding-left var(--d-out) var(--courbe);
+  display: flex; justify-content: space-between; align-items: center; gap: var(--e-4); min-height: 44px; padding: 0 var(--e-4);
+  background: var(--teinte); color: #1B1F2A; border-radius: 0 12px 12px 0; text-decoration: none; font-weight: var(--g-appui);
+  box-shadow: inset 4px 0 0 rgba(27, 31, 42, .18), 0 6px 12px -10px rgba(27, 31, 42, .6);
+  transition: transform var(--d-out) var(--courbe);
 }
-.dossier-sommaire a:hover { padding-left: var(--e-2); transition-duration: var(--d-in); }
-.dossier-sommaire .mono { font-size: var(--t-petit); color: var(--encre-2); }
+.dossier-sommaire a:hover, .dossier-sommaire a:focus-visible { transform: translateX(8px); transition-duration: var(--d-in); }
+.dossier-sommaire .mono { font-size: var(--t-petit); color: #4A4E5A; }
+:root[data-regime="allege"] .dossier-sommaire a { transition: none; }
 @media (max-width: 1023px) { .dossier-heros .dossier { margin: 0 auto; transform: none; } }
 
 /* ---------- Les pièces du dossier : une chemise par rendez-vous ou réclamation ---------- */

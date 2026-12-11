@@ -32,7 +32,7 @@ $derniere_scene = count($episode['scenes']) - 1;
 page_debut([
     'titre' => $banque['titre'] . ', épisode ' . $episode['numero'],
     'description' => 'La Plume et le Tampon, le feuilleton de cape et d\'épée du cabinet ConseilPlus+ : épisode ' . $episode['numero'] . ', « ' . $episode['titre'] . ' ».',
-    'page' => 'petit-moyen',
+    'page' => 'annexes',
     'canonical' => url_publique() . '/feuilleton.php' . ($demande ? '?episode=' . $episode['numero'] : ''),
     'css' => ['css/v2/pages/petit-moyen.css', 'css/v2/pages/feuilleton.css'],
     'scripts' => ['js/sketch.js'],
