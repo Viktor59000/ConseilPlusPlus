@@ -133,7 +133,7 @@ function page_debut(array $meta): void
     echo '<a class="entete__logo" href="', e($racine), 'index.php"', $page === 'hall' ? ' aria-current="page"' : '', '>', ui_logo('logo-entete'), '</a>';
     echo '<nav class="entete__nav" id="menu-principal" aria-label="Navigation principale"><ul>';
     foreach (MENU_SITE as $cle => [$adresse, $libelle, $picto]) {
-        echo '<li><a href="', e($racine . $adresse), '"', $page === $cle ? ' aria-current="page"' : '', '>', picto($picto), '<span>', e($libelle), '</span></a></li>';
+        echo '<li><a href="', e($racine . $adresse), '"', $page === $cle ? ' aria-current="page"' : '', '>', e($libelle), '</a></li>';
     }
     echo '</ul></nav><div class="entete__outils">';
     echo bouton('Mon dossier', $racine . $dossier, ['variante' => 'secondaire', 'taille' => 'compacte', 'fleche' => false,
@@ -152,7 +152,7 @@ function page_debut(array $meta): void
             '<span class="entete__ticket-numero">N° ', sprintf('%03d', (int) $ticket['id']), '</span>',
             '<span class="entete__ticket-etat">', e(ETAPES_RENDEZ_VOUS[$ticket['statut']]['libelle'] ?? ''), '</span></a>';
     }
-    echo theme_bouton(), regime_volet();
+    echo theme_bouton();
     echo '<button class="outil menu-bouton" type="button" aria-expanded="false" aria-controls="menu-principal">'
         . '<span class="visuellement-cache">Menu</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>';
     echo "</div></div></header>\n<main id=\"contenu\">\n";
@@ -162,25 +162,21 @@ function page_fin(): void
 {
     $meta = $GLOBALS['gabarit_meta'] ?? [];
     $racine = (string) ($meta['racine'] ?? '');
-    $colonnes = [
-        'Le cabinet' => [['contact.php', 'Demander un conseil'], ['guichet.php', 'Prendre rendez-vous'], ['compte.php', 'Mon dossier'], ['produit.php', 'Nos formules'], ['services-annexes.php', 'Services annexes']],
-        'Légal' => [['plan-du-site.php', 'Plan du site'], ['mentions-legales.php', 'Mentions légales'], ['confidentialite.php', 'Confidentialité'], ['accessibilite.php', 'Accessibilité']],
-        'Partenaires' => [['developpeurs.php', 'Espace partenaires'], ['application.php', 'L\'application']],
-    ];
-    echo "</main>\n<footer class=\"pied\"><div class=\"conteneur\"><div class=\"pied__grille\">";
-    // Colonne de la marque : logo, devise, et le régime « Guichet adapté » (CERFA 0-A)
-    echo '<div class="pied__marque">', ui_logo('logo-pied'), '<p class="pied__devise">Des conseils. C\'est déjà ça.</p>',
-        '<div class="pied__regime">', regime_formulaire('pied'),
-        '<p class="pied__sans-js" data-regime-sans-js>Le Guichet adapté suit les réglages de votre appareil (mouvement réduit, contraste renforcé).</p></div></div>';
-    foreach ($colonnes as $titre => $liens) {
-        echo '<nav class="pied__colonne" aria-label="', e($titre), '"><h2 class="pied__titre">', e($titre), '</h2><ul>';
-        foreach ($liens as [$adresse, $libelle]) {
-            echo '<li><a href="', e($racine . $adresse), '">', e($libelle), '</a></li>';
-        }
-        echo '</ul></nav>';
+    // Pied de page sobre (11/12/2026) : la marque, une ligne de liens utiles, une ligne légale ; le Guichet adapté
+    // (régime d'affichage) se règle ici, replié.
+    $liens = [['contact.php', 'Demander un conseil'], ['guichet.php', 'Rendez-vous'], ['compte.php', 'Mon dossier'],
+        ['developpeurs.php', 'L\'API'], ['plan-du-site.php', 'Plan du site'], ['mentions-legales.php', 'Mentions légales'],
+        ['confidentialite.php', 'Confidentialité'], ['accessibilite.php', 'Accessibilité']];
+    echo "</main>\n<footer class=\"pied\"><div class=\"conteneur\">";
+    echo '<div class="pied__haut">', ui_logo('logo-pied'), '<p class="pied__devise">Des conseils. C\'est déjà ça.</p></div>';
+    echo '<nav class="pied__liens" aria-label="Liens du pied de page"><ul>';
+    foreach ($liens as [$adresse, $libelle]) {
+        echo '<li><a href="', e($racine . $adresse), '">', e($libelle), '</a></li>';
     }
-    echo '</div><div class="pied__legal"><p>ConseilPlus+ est une administration fictive : aucun conseil délivré ici ne doit être suivi. '
-        . 'Hommage non officiel à l\'humour absurde.</p><p>© ', date('Y'), ' ConseilPlus+, le conseiller moyen. Polices Schibsted Grotesk et JetBrains Mono, sous licence OFL.</p></div>';
+    echo '</ul></nav>';
+    echo '<details class="pied__regime"><summary>Guichet adapté</summary>', regime_formulaire('pied'),
+        '<p class="pied__sans-js" data-regime-sans-js>Le Guichet adapté suit les réglages de votre appareil (mouvement réduit, contraste renforcé).</p></details>';
+    echo '<p class="pied__legal">© ', date('Y'), ' ConseilPlus+ · administration fictive : aucun conseil délivré ici ne doit être suivi.</p>';
     echo "</div></footer>\n";
     echo '<script type="application/json" id="textes-site">', json_encode(['onglet' => textes()['onglet_absent']], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG), "</script>\n";
     $scripts = array_merge(['js/theme.js', 'js/v2/guichet.js'], $racine === '' ? ['js/pwa.js'] : [], $meta['scripts'] ?? []);
