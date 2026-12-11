@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 page_debut([
     'titre' => 'Consultation approfondie',
     'description' => 'Guichet n° 2 : répondez à un questionnaire sans rapport avec votre situation et recevez le verdict tamponné de notre intelligence artificielle moyenne.',
-    'page' => 'guichet',
+    'page' => 'annexes',
     'robots' => 'noindex',
     'css' => ['css/v2/pages/epreuves.css'],
     'scripts' => ['js/carnet.js'],

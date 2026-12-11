@@ -57,6 +57,27 @@ page_debut([
   </div>
 </section>
 
+<?php // Signalétique du hall : les quatre directions qu'un visiteur cherche, comme les panneaux d'une administration ?>
+<nav class="signaletique" aria-label="Où aller dans le cabinet">
+  <div class="conteneur">
+    <ul class="signaletique__liste">
+<?php foreach ([
+    ['guichet.php#rendez-vous', 'Guichet 1', 'Prendre rendez-vous', 'Un créneau, un numéro, un suivi.'],
+    ['produit.php', 'Guichet 2', 'Nos formules', 'Trois formules, un seul niveau : moyen.'],
+    ['services-annexes.php', 'Couloir B', 'Services annexes', 'Le conseil du jour, le Duel, le stagiaire.'],
+    ['petit-moyen.php', 'Bibliothèque', 'Le Petit Moyen', 'Le dictionnaire du cabinet, un mot par jour.'],
+] as [$adresse, $lieu, $nom, $detail]): ?>
+      <li><a class="panneau-s" href="<?= e($adresse) ?>">
+        <span class="panneau-s__lieu"><?= e($lieu) ?></span>
+        <span class="panneau-s__nom"><?= e($nom) ?></span>
+        <span class="panneau-s__detail"><?= e($detail) ?></span>
+        <span class="panneau-s__fleche" aria-hidden="true">→</span>
+      </a></li>
+<?php endforeach; ?>
+    </ul>
+  </div>
+</nav>
+
 <section class="ecran ecran--fond-2 cotes" id="deux-cotes" aria-labelledby="cotes-titre">
   <div class="conteneur">
     <div class="ecran__tete">

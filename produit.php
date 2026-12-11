@@ -19,6 +19,7 @@ $tarifs = [
 
 page_debut([
     'titre' => 'Nos formules',
+    'page' => 'formules',
     'description' => 'Les tarifs du guichet de ConseilPlus+ : Conseil Unique, Conseil Illimité ou Conseil Premium, toutes garanties sans aucune garantie.',
     'css' => ['css/v2/pages/formules.css'],
     'scripts' => ['js/v2/formules.js'],

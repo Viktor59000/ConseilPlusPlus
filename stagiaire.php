@@ -17,7 +17,7 @@ $g = guichet('stagiaire');
 page_debut([
     'titre' => 'Questions pour un stagiaire',
     'description' => 'Questions pour un stagiaire, guichet n° 3 : le stagiaire de ConseilPlus+ buzze le premier et répond faux, avec un aplomb total. Vous êtes le jury.',
-    'page' => 'guichet',
+    'page' => 'annexes',
     'css' => ['css/v2/pages/epreuves.css'],
     'scripts' => ['js/stagiaire.js'],
 ]);
