@@ -60,6 +60,7 @@ const NAV_BUREAU = [
         'statistiques' => ['statistiques.php', 'Statistiques', 'statistiques'],
         'journal' => ['journal.php', 'Journal', 'journal'],
         'cles' => ['cles.php', 'Clés d\'API', 'cles'],
+        'agents' => ['agents.php', 'Agents', 'inscrits'],
     ],
 ];
 

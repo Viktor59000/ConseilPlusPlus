@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://conseilplus.onrender.com"><strong>conseilplus.onrender.com</strong></a> ·
   <a href="https://conseilplus.onrender.com/developpeurs.php">L'API</a> ·
-  <a href="https://conseilplus.onrender.com/bureau/">Le Bureau</a> ·
+  <a href="https://conseilplus-bureau-k8w7.onrender.com">Le Bureau</a> ·
   <a href="https://github.com/Viktor59000/ConseilPlusPlus/releases/download/android/conseilplus.apk">Appli Android</a><br><br>
   <a href="https://github.com/Viktor59000/ConseilPlusPlus/actions/workflows/tests.yml"><img src="https://github.com/Viktor59000/ConseilPlusPlus/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
 </p>
@@ -21,9 +21,12 @@ Projet du cours **« API PHP — Du site vitrine au logiciel de gestion »** (se
 une **API REST** qui expose ses données, et un **logiciel de gestion** séparé (« Le Bureau ») qui ne communique avec
 le site que par cette API.
 
+> **Pour le correcteur** : le [guide technique](docs/GUIDE-PROFESSEUR.md) explique comment le site fonctionne, comment
+> se connecter au Bureau avec le compte de démonstration et quoi tester, étape par étape.
+
 ## Le parcours noté, de bout en bout
 
-Une demande de contact traverse les deux applications ; chaque flèche est un vrai appel, avec son vrai code HTTP
+Une demande de conseil (page « Demander un conseil », `contact.php`) traverse les deux applications ; chaque flèche est un vrai appel, avec son vrai code HTTP
 (vérifiés par [`tests/test_api.php`](tests/test_api.php)).
 
 ```mermaid
@@ -33,8 +36,8 @@ sequenceDiagram
     participant A as API api/contacts.php
     participant B as Le Bureau bureau/
     participant E as Brevo
-    participant M as Mon compte compte.php
-    V->>C: remplit le formulaire de contact
+    participant M as Mon dossier compte.php
+    V->>C: remplit la liasse « Demander un conseil »
     C->>A: POST /api/contacts.php
     A-->>C: 201 Created, statut nouveau
     B->>A: GET /api/contacts.php?statut=nouveau avec X-API-Key
@@ -51,7 +54,7 @@ sequenceDiagram
 ```
 
 La dernière étape concerne le visiteur qui était connecté quand il a écrit : la demande porte alors son identifiant,
-et la réponse s'affiche dans « Mon compte ». Les autres la reçoivent seulement par courriel.
+et la réponse s'affiche dans « Mon dossier ». Les autres la reçoivent seulement par courriel.
 
 ## Exigences du sujet
 
@@ -99,18 +102,20 @@ et la réponse s'affiche dans « Mon compte ». Les autres la reçoivent seuleme
   - **les attestations** du tampon : on remplit d'abord **le formulaire du jour** de Bertrand, puis l'attestation est
     dessinée dans le navigateur (rien n'est envoyé) ;
   - **le diagnostic** « Quel client êtes-vous ? » (toujours moyen).
-- **Nos formules** (et le faux paiement Premium), **Contact** avec accusé de réception par courriel. L'ancien guichet
-  (`guichet.php`) n'existe plus : il redirige (301) vers Le cabinet.
+- **Demander un conseil** (`contact.php`), le cœur du site : une liasse à carbone, accusé de réception par courriel,
+  réponse d'un conseiller par courriel et dans Mon dossier. **Rendez-vous** (`guichet.php`) : un créneau au guichet,
+  compte obligatoire. **Nos formules** (et le faux paiement Premium).
 - **Espace client** : Mon conseil, une **Consultation** (questionnaire inutile et verdict de l'IA), **Le Duel**
-  (partie en 100 points contre le cabinet), **Mon carnet**, **Mon compte** : mes demandes de contact, leur statut et
+  (partie en 100 points contre le cabinet), **Mon carnet**, **Mon dossier** : mes rendez-vous, mes demandes de conseil, leur statut et
   la réponse du cabinet, suppression des demandes et du compte (RGPD).
 - **Mobile** : site installable, notification quotidienne du mot du jour (Web Push écrit à la main), **appli Android**
   avec son widget « Le Petit Moyen » ([`android/`](android/), APK construit et publié par
   [`android.yml`](.github/workflows/android.yml), clé de signature hors du dépôt), partage d'un conseil en image story.
-- **Le Bureau** ([`bureau/`](bureau/), [docs/BUREAU.md](docs/BUREAU.md)) : relève les demandes par l'API, dossiers avec
+- **Le Bureau** ([`bureau/`](bureau/), [docs/BUREAU.md](docs/BUREAU.md)) : un tableau de liège où sont épinglées les
+  demandes à traiter (« Répondre » ouvre directement la réponse), gestion des **agents**, relève les demandes par l'API, dossiers avec
   **affectation** à un agent et **échéance**, **notes internes**, historique des autres demandes de la même personne,
   **export CSV**, **purge** des demandes classées sur le site, réponses officielles par courriel (trois tons) **renvoyées
-  au site** (lisibles dans « Mon compte »), **relecture du mot de demain** avant sa publication, journal des relevés,
+  au site** (lisibles dans « Mon dossier »), **relecture du mot de demain** avant sa publication, journal des relevés,
   statistiques de l'API, clés d'API, sauvegarde des bases en un clic.
 
 ## Architecture
@@ -132,6 +137,8 @@ flowchart LR
 - Le Bureau a **sa propre base** et ne lit jamais celle du site : tout passe par l'API (clé `X-API-Key`).
 - Chaque appel de l'API est **journalisé** (`api_logs` : date, ressource, code, application ; IP effacées après 90 jours).
 - En ligne : **Render** (Docker, PHP 8.3 + Apache) et **TiDB Cloud** (MySQL, Francfort), redéployés à chaque push.
+  Le site et Le Bureau sont **deux services Render distincts** (deux comptes gratuits, chacun éveillé en continu) ;
+  ils ne se parlent que par l'API.
 
 ## L'API
 
@@ -159,7 +166,7 @@ curl https://conseilplus.onrender.com/api/conseils.php
 | **Sécurité** | Jetons CSRF, champ piège anti-robots, cookies `HttpOnly` / `Secure` / `SameSite`, CSP, HSTS, `X-Frame-Options`, limite des essais de connexion, limites de débit de l'API, clés d'application hachées |
 | **Accessibilité** | RGAA 4.1 (déclaration : partiellement conforme, audit interne), contrastes vérifiés dans les deux thèmes, 320 px et texte à 200 % |
 | **Performance** | Lighthouse mesuré en ligne le 22/10/2026 (profil mobile) : performance 93–100, accessibilité, bonnes pratiques et SEO 100 |
-| **Design** | Identité « La note » : C+ entouré au stylo rouge, thèmes clair / sombre, animations ([charte](design-system/conseilplus/MASTER.md)) |
+| **Design** | Identité « La note » (C+ entouré au stylo rouge) et direction « administration d'antan » : papier ivoire, titres au sérif, bleu des plaques émaillées, objets réels (plaques de rue, liasse à carbone, intercalaires, tableau de liège) ; thèmes clair / sombre ([charte](design-system/conseilplus/MASTER.md)) |
 | **Tests** | À chaque push : syntaxe PHP, toutes les pages, API et Web Push sur une vraie base MySQL ([tests.yml](.github/workflows/tests.yml)) |
 | **Données** | RGPD : pages légales, suppression des demandes et du compte, journal purgé, purge des demandes classées depuis Le Bureau ; sauvegarde des bases en un clic |
 
@@ -205,10 +212,9 @@ Variante sans toucher aux fichiers : les variables d'environnement `DB_HOST`, `D
 2. **L'API (1 min 30)** — la page [L'API du cabinet](https://conseilplus.onrender.com/developpeurs.php) : « Essayer » sur
    `/conseils.php`, puis un `curl` sans clé sur `/contacts.php` (réponse `401`). *Message : une API REST documentée,
    avec des codes HTTP justes, une clé, des limites et un journal.*
-3. **Le parcours site → API → Bureau (1 min 30)** — connecté, envoyer une demande depuis Contact (`201`, accusé de
-   réception par courriel), puis dans Le Bureau : « Relever le courrier » (`GET`, puis `PATCH` → `importe`), ouvrir le
-   dossier, l'affecter, rédiger une réponse « très administrative », l'envoyer (`PATCH` → `repondu`). Retour sur le site :
-   la réponse est dans « Mon compte ». *Message : le logiciel de gestion ne touche jamais la base du site.*
+3. **Le parcours site → API → Bureau (1 min 30)** — connecté, envoyer une demande depuis « Demander un conseil » (`201`, accusé de
+   réception par courriel), puis dans Le Bureau : « Relever le courrier » (`GET`, puis `PATCH` → `importe`), la fiche apparaît sur le tableau de liège ; « Répondre », l'affecter, rédiger une réponse « très administrative », l'envoyer (`PATCH` → `repondu`). Retour sur le site :
+   la réponse est dans « Mon dossier ». *Message : le logiciel de gestion ne touche jamais la base du site.*
 4. **La qualité (1 min)** — les tests verts sur GitHub, la déclaration d'accessibilité, la limite des essais de connexion
    (« Trop d'essais »), la suppression du compte et la purge du Bureau. *Message : sécurité, RGAA et RGPD pris au sérieux,
    sur un sujet qui ne l'est pas.*
@@ -220,12 +226,12 @@ l'utilise) ; que se passe-t-il si l'IA ne répond pas (banques de secours, le si
 ## Arborescence
 
 ```
-index.php, cabinet.php, petit-moyen.php, produit.php, contact.php          pages publiques (menu principal)
+index.php, contact.php, guichet.php, produit.php, services-annexes.php    pages publiques (menu principal)
+cabinet.php, petit-moyen.php, feuilleton.php                                 depuis Services annexes
 messmerde.php, stagiaire.php, standard.php, attestation.php, diagnostic.php  services de l'équipe
 login.php, conseil.php, consultation.php, duel.php, carnet.php, compte.php    espace client
 mot-de-passe-oublie.php, reinitialiser.php, developpeurs.php, application.php, erreur-404.php
 mentions-legales.php, confidentialite.php, accessibilite.php, plan-du-site.php
-guichet.php    ancien guichet : redirection 301 vers cabinet.php
 auth/          connexion, inscription, déconnexion (code du cours, non modifié)
 api/           l'API REST (contacts, conseils, mot-du-jour, horoscope, widget, votes, notifications,
                mes-conseils, statistiques, export, cles, openapi)
