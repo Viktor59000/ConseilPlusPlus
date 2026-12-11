@@ -112,6 +112,16 @@ try {
     if (!$bdd->query("SHOW COLUMNS FROM releves LIKE 'nature'")->fetch()) {
         $bdd->exec("ALTER TABLE releves ADD COLUMN nature VARCHAR(20) NOT NULL DEFAULT 'releve' AFTER date_releve");
     }
+    // Migration ponctuelle, en ligne seulement (Render) : le compte de démonstration du correcteur remplace les agents
+    // existants, une seule fois (marqueur dans « migrations »). Mot de passe de démonstration, transmis hors dépôt.
+    $bdd->exec("CREATE TABLE IF NOT EXISTS migrations (nom VARCHAR(60) PRIMARY KEY, date_passage DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP)");
+    if (getenv('RENDER') && !$bdd->query("SELECT 1 FROM migrations WHERE nom = 'compte-demo'")->fetch()) {
+        $bdd->prepare('INSERT IGNORE INTO agents (nom, email, mdp) VALUES (?, ?, ?)')
+            ->execute(['Admin', 'admin@conseilplus.test', '$2y$10$BDfoucfYH9Oxb4CUMY4Mle.fgHOsxyirULpNDYnuQeeKe2H6uk4Ni']);
+        $bdd->exec("UPDATE dossiers SET id_responsable = NULL WHERE id_responsable IN (SELECT id FROM agents WHERE email <> 'admin@conseilplus.test')");
+        $bdd->exec("DELETE FROM agents WHERE email <> 'admin@conseilplus.test'");
+        $bdd->exec("INSERT INTO migrations (nom) VALUES ('compte-demo')");
+    }
 } catch (PDOException $e) {
     error_log('Le Bureau : base de données indisponible (' . $e->getMessage() . ')');
     http_response_code(503);
