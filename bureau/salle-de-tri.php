@@ -19,7 +19,7 @@ $aides = $genre === 'dossiers'
     : ['a_traiter' => 'Arrivés par la synchro', 'confirme' => 'À venir', 'annule' => 'À venir'];
 // Casier vide : ce qui le remplit (le premier casier se remplit par le relevé ou la synchro, les autres d'un coup de tampon)
 $vides = $genre === 'dossiers'
-    ? ['a_traiter' => 'Aucune réclamation en attente. Relevez le courrier pour faire entrer les nouvelles.',
+    ? ['a_traiter' => 'Aucune demande en attente. Relevez le courrier pour faire entrer les nouvelles.',
        'en_cours' => "Aucun dossier à l'examen. Tamponnez une fiche « À traiter » pour la prendre en charge.",
        'classe' => "Rien de classé pour l'instant. Un dossier se classe une fois sa réponse rédigée."]
     : ['a_traiter' => 'Aucun rendez-vous à traiter. Lancez une synchro pour faire entrer les nouveaux.',
@@ -38,7 +38,7 @@ require __DIR__ . '/includes/haut.php';
   </div>
   <div class="tete__actions">
     <nav class="segments" aria-label="Casiers">
-      <a href="salle-de-tri.php"<?= $genre === 'dossiers' ? ' aria-current="page"' : '' ?>>Réclamations <b><?= $nb_dossiers ?><span class="visuellement-cache"> ouvertes</span></b></a>
+      <a href="salle-de-tri.php"<?= $genre === 'dossiers' ? ' aria-current="page"' : '' ?>>Demandes <b><?= $nb_dossiers ?><span class="visuellement-cache"> ouvertes</span></b></a>
       <a href="salle-de-tri.php?casier=inscriptions"<?= $genre === 'inscriptions' ? ' aria-current="page"' : '' ?>>Rendez-vous <b><?= $nb_inscris ?><span class="visuellement-cache"> à traiter</span></b></a>
     </nav>
 <?php if ($genre === 'dossiers'): ?>
@@ -57,7 +57,7 @@ require __DIR__ . '/includes/haut.php';
 
 <div class="zone">
   <section aria-labelledby="titre-casiers">
-    <h2 id="titre-casiers" class="visuellement-cache"><?= $genre === 'dossiers' ? 'Casiers des réclamations' : 'Casiers des rendez-vous' ?></h2>
+    <h2 id="titre-casiers" class="visuellement-cache"><?= $genre === 'dossiers' ? 'Casiers des demandes' : 'Casiers des rendez-vous' ?></h2>
     <p class="visuellement-cache" id="consigne-tri">Chaque fiche se déplace avec la liste « Déplacer vers » puis le bouton « Tamponner ». À la souris, on peut aussi la glisser dans un autre casier.</p>
     <div class="casiers" data-casiers data-genre="<?= $genre ?>">
 <?php foreach ($statuts as $statut => $libelle):

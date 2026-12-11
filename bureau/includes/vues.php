@@ -51,7 +51,7 @@ const NAV_BUREAU = [
         'synchro' => ['synchro.php', 'Synchro', 'synchro'],
         'export' => ['export-inscrits.php', 'Export', 'export'],
     ],
-    'Réclamations' => [
+    'Demandes de conseil' => [
         'salle-de-tri' => ['salle-de-tri.php', 'Salle de tri', 'casier'],
     ],
     AUTRES_OUTILS => [

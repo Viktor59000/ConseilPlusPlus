@@ -94,7 +94,7 @@ require __DIR__ . '/includes/haut.php';
     <a class="tuile<?= $dossiers_a_traiter + $inscris_a_traiter ? ' tuile--accent' : '' ?>" href="salle-de-tri.php">
       <span class="tuile__libelle">À traiter</span>
       <span class="tuile__valeur"><?= $dossiers_a_traiter + $inscris_a_traiter ?></span>
-      <span class="tuile__detail"><?= $dossiers_a_traiter ?> réclamation<?= $dossiers_a_traiter > 1 ? 's' : '' ?> et <?= $inscris_a_traiter ?> rendez-vous</span>
+      <span class="tuile__detail"><?= $dossiers_a_traiter ?> demande<?= $dossiers_a_traiter > 1 ? 's' : '' ?> et <?= $inscris_a_traiter ?> rendez-vous</span>
     </a>
     <a class="tuile<?= $nb_retard ? ' tuile--alerte' : '' ?>" href="dossiers.php?vue=retard&amp;tri=echeance">
       <span class="tuile__libelle">En retard</span>

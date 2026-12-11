@@ -32,6 +32,6 @@ return [
         'verdict' => ['titre' => 'Verdict', 'texte' => 'Le conseiller tranche. Messmerde confirme qu\'il l\'avait prévu. Le tampon valide le tout, à l\'encre rouge.',
             'lien' => ['compte.php', 'Mon dossier']],
         'reclamations' => ['titre' => 'Réclamations', 'texte' => 'Tout recours passe par le standard de Mireille et finit, au bout de la file, à la machine à café.',
-            'lien' => ['contact.php', 'Réclamations']],
+            'lien' => ['contact.php', 'Demander un conseil']],
     ],
 ];

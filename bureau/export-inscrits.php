@@ -72,7 +72,7 @@ require __DIR__ . '/includes/haut.php';
     <details class="panneau s-12 repli-b">
       <summary class="panneau__tete"><h2 id="titre-autres">Autres exports et sauvegardes</h2></summary>
       <ul class="lignes lignes--hautes">
-        <li><span class="reste"><strong>Dossiers (réclamations)</strong><br><span class="note-b">Tous les dossiers, sans les notes internes. Pour une sélection : le registre.</span></span>
+        <li><span class="reste"><strong>Dossiers (demandes de conseil)</strong><br><span class="note-b">Tous les dossiers, sans les notes internes. Pour une sélection : le registre.</span></span>
           <form class="pousse" method="post" action="export-dossiers.php"><?= csrf_champ() ?><button class="mini" type="submit">CSV</button></form></li>
         <li><span class="reste"><strong>Base du site</strong><br><span class="note-b">Sauvegarde .sql, demandée à l'API (<code>api/export.php</code>).</span></span>
           <form class="pousse" method="post" action="export.php"><?= csrf_champ() ?><button class="mini" name="base" value="site" type="submit">.sql</button></form></li>
