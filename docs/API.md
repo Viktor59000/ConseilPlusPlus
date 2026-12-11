@@ -26,7 +26,7 @@ qu'elles ne disent pas (principes, parcours complets).
   maîtresse), avec les droits `lecture` et/ou `ecriture`. La clé n'est affichée qu'une fois ; le site n'en garde que
   l'empreinte SHA-256. Révocation (`DELETE`), puis effacement (second `DELETE`).
 - Clé absente, inconnue ou révoquée : `401`. Droit manquant (par exemple `PATCH` avec une clé en lecture seule) : `403`.
-- Routes publiques (sans clé) : `POST /contacts.php`, conseils, mot du jour du jour, horoscope, widget, votes,
+- Routes publiques (sans clé) : `POST /contacts.php`, conseils, mot du jour du jour, horoscope, votes,
   abonnement aux notifications (mais pas leur envoi, sous clé). Le carnet (`/mes-conseils.php`) utilise la session du site et le jeton CSRF
   (en-tête `X-CSRF-Token`), pas de clé.
 
@@ -140,7 +140,7 @@ curl -X DELETE -H "X-API-Key: VOTRE_CLE" "http://localhost/Site/api/cles.php?id=
 ```bash
 curl http://localhost/Site/api/conseils.php?nombre=3
 curl "http://localhost/Site/api/horoscope.php?signe=belier"
-curl http://localhost/Site/api/widget.php
+curl http://localhost/Site/api/conseils.php
 ```
 
 ## Tests

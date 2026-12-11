@@ -36,7 +36,6 @@ $plan = [
         ['standard.php', 'Le standard', 'Joindre le cabinet par téléphone, ou presque'],
     ]],
     ['casier', 'Pratique', [
-        ['application.php', 'L\'application', 'Android, widget, notification du mot du jour'],
         ['developpeurs.php', 'L\'API du cabinet', 'Documentation pour les développeurs'],
         ['accessibilite.php', 'Accessibilité', 'Déclaration RGAA 4.1'],
         ['mentions-legales.php', 'Mentions légales', null],

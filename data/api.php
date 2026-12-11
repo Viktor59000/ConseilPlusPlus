@@ -27,10 +27,6 @@ return [
             'role' => 'Modération : rejette le mot de demain (droit « ecriture »). Le jour venu, la banque choisira ; POST peut en préparer un autre d\'ici là.',
             'parametres' => ['date' => 'facultatif : demain (par défaut), seul jour accepté'],
             'reponses' => ['204' => 'rejeté', '403' => 'droit insuffisant', '404' => 'aucun mot préparé pour demain', '409' => 'jour déjà publié']],
-        ['methode' => 'GET', 'chemin' => '/widget.php', 'acces' => 'public', 'essayer' => 'widget.php',
-            'role' => 'Mot du jour et conseil en champs prêts à afficher, pour un widget d\'écran d\'accueil (KWGT, appli Android).',
-            'parametres' => ['conseils' => 'facultatif, 1 à 20 : une réserve de conseils pour le widget'],
-            'reponses' => ['200' => '{ date, mot, nature, ligne1, ligne2, conseil, dossier }']],
     ],
     'Horoscope' => [
         ['methode' => 'GET', 'chemin' => '/horoscope.php', 'acces' => 'public', 'essayer' => 'horoscope.php?signe=belier',

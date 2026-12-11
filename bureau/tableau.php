@@ -1,23 +1,16 @@
 <?php
-// bureau/tableau.php — Page d'arrivée du Bureau (le « tableau » de la séance) : quatre files d'attente (à synchroniser,
-// rendez-vous du jour, à traiter, en retard), les listes de travail (prochains rendez-vous, mes dossiers, retards), puis
-// la vue d'ensemble (débit du guichet sur 14 jours, statuts) ; au second plan : types de demandes, palmarès du Petit
-// Moyen, sauvegardes, purge.
+// bureau/tableau.php — Page d'arrivée du Bureau : le tableau de liège (demandes à traiter), quatre compteurs, les
+// prochains rendez-vous et mes dossiers. Sauvegardes et purge sont repliées en bas ; les chiffres sont dans Statistiques.
 require_once __DIR__ . '/includes/amorce.php';
 
 $compte = $bdd->query("SELECT statut, COUNT(*) AS n FROM dossiers GROUP BY statut")->fetchAll(PDO::FETCH_KEY_PAIR);
 $compte_rdv = $bdd->query("SELECT statut, COUNT(*) AS n FROM inscris WHERE jour >= CURDATE() GROUP BY statut")->fetchAll(PDO::FETCH_KEY_PAIR);
-$par_type = $bdd->query("SELECT type_demande, COUNT(*) AS n FROM dossiers GROUP BY type_demande ORDER BY n DESC")->fetchAll();
 $mes_dossiers = filtrer_dossiers($bdd, criteres_dossiers(['vue' => 'moi', 'tri' => 'echeance']), $agent['id'], 50);
 $mes_dossiers = array_slice(array_filter($mes_dossiers, fn ($d) => $d['statut'] !== 'classe'), 0, 6);
 $en_retard = filtrer_dossiers($bdd, criteres_dossiers(['vue' => 'retard', 'tri' => 'echeance']), $agent['id'], 6);
 $nb_retard = (int) $bdd->query('SELECT COUNT(*) FROM dossiers d WHERE ' . SQL_EN_RETARD)->fetchColumn();
 $purgeables = (int) $bdd->query('SELECT COUNT(*) FROM dossiers WHERE ' . SQL_PURGEABLES)->fetchColumn();
 $dernier = $bdd->query("SELECT * FROM releves WHERE nature = 'releve' ORDER BY date_releve DESC LIMIT 1")->fetch();
-// Palmarès des votes du public, lu par l'API publique du site (le Bureau ne touche pas à sa base)
-$palmares = api('GET', 'votes.php?palmares=5', null, false);
-$palmares = $palmares['code'] === 200 && is_array($palmares['data']) ? $palmares['data'] : null;
-$total = array_sum($compte);
 // Inscriptions aux rendez-vous : en attente sur le site (total lu par l'API), à traiter et rendez-vous du jour (base du Bureau)
 $attente = api('GET', 'inscriptions.php?statut=nouveau&page=1&par_page=1', null, true, 5);
 $a_synchroniser = $attente['code'] === 200 ? (int) ($attente['data']['total'] ?? 0) : null;
@@ -26,7 +19,6 @@ $rdv_du_jour = filtrer_inscris($bdd, criteres_inscris(['jour' => date('Y-m-d')])
 $rdv_du_jour = array_values(array_filter($rdv_du_jour, fn ($i) => $i['statut'] !== 'annule'));
 $prochains = $bdd->query("SELECT * FROM inscris WHERE statut <> 'annule' AND (jour > CURDATE() OR (jour = CURDATE() AND horaire >= CURTIME()))
                           ORDER BY jour, horaire, id LIMIT 7")->fetchAll();
-$debit = debit_guichet($bdd, 14);
 $dossiers_a_traiter = (int) ($compte['a_traiter'] ?? 0);
 // Le tableau de liège : les demandes qui attendent une réponse, les plus anciennes d'abord (épinglées par le relevé)
 $epingles = $bdd->query("SELECT id, id_site, nom, type_demande, message, date_demande FROM dossiers
@@ -158,68 +150,11 @@ require __DIR__ . '/includes/haut.php';
 <?php endif; ?>
     </section>
 
-    <section class="panneau s-7" aria-labelledby="titre-debit">
-      <div class="panneau__tete">
-        <h2 id="titre-debit">Débit du guichet</h2>
-        <span class="note-b">Demandes et rendez-vous déposés sur le site</span>
-      </div>
-      <div class="panneau__corps">
-        <?= graphique_barres($debit, ['titre' => '14 derniers jours', 'sous_titre' => 'du ' . date('d/m', strtotime('-13 day')) . ' au ' . date('d/m') . ', aujourd\'hui en surbrillance',
-            'unite' => 'dépôts', 'entete' => 'Jour du mois', 'accent' => 13, 'hauteur' => 168]) ?>
-      </div>
-    </section>
-
-    <section class="panneau s-5" aria-labelledby="titre-statuts">
-      <div class="panneau__tete">
-        <h2 id="titre-statuts">Où en sont les dossiers</h2>
-        <a class="lien-b" href="salle-de-tri.php">Salle de tri</a>
-      </div>
-      <div class="panneau__corps">
-        <?= repartition('Réclamations', [
-            [STATUTS_BUREAU['a_traiter'], (int) ($compte['a_traiter'] ?? 0)],
-            [STATUTS_BUREAU['en_cours'], (int) ($compte['en_cours'] ?? 0)],
-            [STATUTS_BUREAU['classe'], (int) ($compte['classe'] ?? 0)],
-        ], 'dossier', 'dossiers', 'rep-dossiers') ?>
-        <?= repartition('Rendez-vous à venir', [
-            [STATUTS_INSCRIS['a_traiter'], (int) ($compte_rdv['a_traiter'] ?? 0)],
-            [STATUTS_INSCRIS['confirme'], (int) ($compte_rdv['confirme'] ?? 0)],
-            [STATUTS_INSCRIS['annule'], (int) ($compte_rdv['annule'] ?? 0)],
-        ], 'rendez-vous', 'rendez-vous', 'rep-rdv') ?>
-        <p class="note-b">Taux de classement : <?= $total ? round(100 * ($compte['classe'] ?? 0) / $total) : 0 ?> %. Objectif : moyen.</p>
-      </div>
-    </section>
   </div>
 
-  <section class="second-plan" aria-labelledby="titre-reste">
-    <h2 id="titre-reste" class="second-plan__titre">Le reste du Bureau</h2>
+  <details class="tiroir-b">
+    <summary>Sauvegardes et purge</summary>
     <div class="grille-b">
-      <section class="panneau s-4" aria-labelledby="titre-types">
-        <div class="panneau__tete"><h3 id="titre-types">Demandes par type</h3></div>
-        <div class="panneau__corps">
-<?php if (!$par_type): ?>
-          <p class="note-b">Pas encore de dossier. La répartition est donc parfaitement équilibrée.</p>
-<?php else: ?>
-          <?= barres($par_type, 'type_demande', 'n', $total) ?>
-<?php endif; ?>
-        </div>
-      </section>
-
-      <section class="panneau s-4" aria-labelledby="titre-palmares">
-        <div class="panneau__tete"><h3 id="titre-palmares">Palmarès du Petit Moyen</h3><a class="lien-b" href="petit-moyen.php">Relire le mot de demain</a></div>
-<?php if ($palmares === null): ?>
-        <p class="vide">Palmarès indisponible : le site ne répond pas.</p>
-<?php elseif (!$palmares): ?>
-        <p class="vide">Aucun vote pour l'instant. Le public réfléchit.</p>
-<?php else: ?>
-        <ol class="lignes">
-<?php foreach ($palmares as $rang => $p): ?>
-          <li><span class="mono"><?= $rang + 1 ?></span><strong class="reste"><?= e($p['mot']) ?></strong>
-            <span class="pousse note-b"><?= (int) $p['moyen'] ?> moyen, <?= (int) $p['pas_moyen'] ?> pas moyen</span></li>
-<?php endforeach; ?>
-        </ol>
-<?php endif; ?>
-      </section>
-
       <section class="panneau s-4" aria-labelledby="titre-sauvegarde">
         <div class="panneau__tete"><h3 id="titre-sauvegarde">Sauvegardes</h3></div>
         <div class="panneau__corps">
@@ -231,7 +166,7 @@ require __DIR__ . '/includes/haut.php';
         </div>
       </section>
 
-      <section class="panneau s-12" aria-labelledby="titre-purge">
+      <section class="panneau s-8" aria-labelledby="titre-purge">
         <div class="panneau__tete"><h3 id="titre-purge">Purge des anciens dossiers</h3></div>
         <div class="panneau__corps">
           <p class="note-b"><?= $purgeables
@@ -248,6 +183,6 @@ require __DIR__ . '/includes/haut.php';
         </div>
       </section>
     </div>
-  </section>
+  </details>
 </div>
 <?php require __DIR__ . '/includes/bas.php'; ?>

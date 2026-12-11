@@ -463,4 +463,8 @@
   .liege__suite { margin-top: var(--e-5); } .liege__suite .lien-b { color: #FFF8EA; }
   .liege__vide { margin-top: var(--e-2); }
   :root[data-regime="allege"] .fiche-l { transform: none; transition: none; }
+  /* Tiroir replié en bas du Tableau (sauvegardes, purge) */
+  .tiroir-b { margin-top: var(--e-6); }
+  .tiroir-b > summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; color: var(--encre-2); font-weight: 600; }
+  .tiroir-b[open] > summary { margin-bottom: var(--e-4); }
 }

@@ -5,7 +5,7 @@
  * les mots préférés du public et les archives (table mots_du_jour, jamais les jours à venir).
  * ?jour=AAAA-MM-JJ (un jour passé) ouvre l'entrée de ce jour à la place de celle d'aujourd'hui ; les archives n'affichent
  * qu'une ligne par jour, qui y renvoie (une fiche complète par archive alourdissait la page de 2 000 éléments).
- * Le widget et l'API du mot du jour (api/mot-du-jour.php, api/widget.php) lisent les mêmes fonctions : rien ne change pour eux.
+* L'API du mot du jour (api/mot-du-jour.php) lit les mêmes fonctions : rien ne change pour eux.
  */
 require_once __DIR__ . '/includes/init.php';
 require_once __DIR__ . '/includes/gabarit.php';
