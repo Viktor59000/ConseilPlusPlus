@@ -105,7 +105,7 @@ et la réponse s'affiche dans « Mon dossier ». Les autres la reçoivent seulem
   réponse d'un conseiller par courriel et dans Mon dossier. **Rendez-vous** (`guichet.php`) : un créneau au guichet,
   compte obligatoire. **Nos formules** (et le faux paiement Premium).
 - **Espace client** : Mon conseil, une **Consultation** (questionnaire inutile et verdict de l'IA), **Le Duel**
-  (partie en 100 points contre le cabinet), **Mon carnet**, **Mon dossier** : mes rendez-vous, mes demandes de conseil, leur statut et
+  (partie en 100 points contre le cabinet), **Mon dossier** : mes rendez-vous, mes demandes de conseil, leur statut et
   la réponse du cabinet, suppression des demandes et du compte (RGPD).
 - **Mobile** : site installable (PWA), notification quotidienne du mot du jour (Web Push écrit à la main), partage d'un conseil en image story.
 - **Le Bureau** ([`bureau/`](bureau/), [docs/BUREAU.md](docs/BUREAU.md)) : un tableau de liège où sont épinglées les
@@ -221,11 +221,13 @@ l'utilise) ; que se passe-t-il si l'IA ne répond pas (banques de secours, le si
 
 ## Arborescence
 
+Pourquoi autant de fichiers PHP à la racine ? Le site n'utilise ni framework ni routeur : **chaque page est un fichier**, et son adresse est son nom (`guichet.php` → `/guichet.php`). La racine ne contient donc que les pages ; toute la logique est rangée dans `includes/` (fonctions), `data/` (contenus) et `api/` (l'API REST). `db.php` reste à la racine parce que le code d'authentification du cours (`auth/`) l'inclut par ce chemin, et `conseil.php` parce que `auth/` y redirige après la connexion.
+
 ```
 index.php, contact.php, guichet.php, produit.php, services-annexes.php    pages publiques (menu principal)
 cabinet.php, petit-moyen.php, feuilleton.php                                 depuis Services annexes
 messmerde.php, stagiaire.php, standard.php, attestation.php, diagnostic.php  services de l'équipe
-login.php, conseil.php, consultation.php, duel.php, carnet.php, compte.php    espace client
+login.php, conseil.php, consultation.php, duel.php, compte.php    espace client
 mot-de-passe-oublie.php, reinitialiser.php, developpeurs.php, erreur-404.php
 mentions-legales.php, confidentialite.php, accessibilite.php, plan-du-site.php
 auth/          connexion, inscription, déconnexion (code du cours, non modifié)

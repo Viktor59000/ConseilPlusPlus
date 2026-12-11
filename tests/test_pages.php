@@ -15,7 +15,7 @@ $pages = [
     // pages réservées : redirection vers la connexion
     'compte.php' => 302, 'consultation.php' => 302, 'duel.php' => 302, 'bureau/statistiques.php' => 302,
     // pages fusionnées dans Mon dossier (compte.php) : redirection permanente
-    'conseil.php' => 301, 'carnet.php' => 301,
+    'conseil.php' => 301,
     // API publique et API protégée
     'api/conseils.php' => 200, 'api/export.php' => 401, 'api/contacts.php' => 401, 'api/statistiques.php' => 401,
     'bureau/connexion.php' => 200,
