@@ -11,7 +11,7 @@
  * page_debut(array $meta) — clés :
  *   titre          titre de l'onglet (« Le Hall » → « Le Hall — ConseilPlus+ ») ; titre_complet : tel quel
  *   description    meta description (une phrase, propre à la page)
- *   page           entrée du menu en cours : hall | guichet | petit-moyen | annexes | dossier
+ *   page           entrée du menu en cours : hall | guichet | formules | annexes | dossier
  *   racine         préfixe des adresses depuis la page ('' à la racine, '../' pour tests/) ; aussi base_href
  *                  (<base href>, pour une page servie à une autre adresse : erreur 404)
  *   canonical      adresse canonique (défaut : adresse publique + nom du script ; false : aucune)
@@ -38,13 +38,11 @@ require_once __DIR__ . '/guichets.php';
 /** Entrées du menu principal : clé de page => [adresse, libellé, pictogramme (includes/ui/pictos.php)]. */
 // Menu resserré à l'essentiel : le guichet (prendre rendez-vous) et la publication du cabinet. « Mon dossier » est à
 // droite ; le Hall est le logo ; le reste (Personnel, Réclamations, Messmerde, standard…) passe par les Services annexes.
-// Menu principal : ce que le visiteur vient faire, dans l'ordre où il le cherche (refonte du 11/12/2026).
-// Les libellés disent la chose (« Rendez-vous ») ; le vocabulaire du cabinet reste dans les pages.
+// Menu principal (11/12/2026) : trois portes seulement, ce qu'un visiteur vient faire. Mon dossier est le bouton
+// à droite ; tout le reste (le Personnel, le Petit Moyen, les épreuves…) part de Services annexes et du pied de page.
 const MENU_SITE = [
     'guichet' => ['guichet.php', 'Rendez-vous', 'guichet'],
     'formules' => ['produit.php', 'Nos formules', 'tampon'],
-    'cabinet' => ['cabinet.php', 'Le Personnel', 'sonnette'],
-    'petit-moyen' => ['petit-moyen.php', 'Le Petit Moyen', 'plume'],
     'annexes' => ['services-annexes.php', 'Services annexes', 'casier'],
 ];
 
@@ -164,9 +162,8 @@ function page_fin(): void
     $meta = $GLOBALS['gabarit_meta'] ?? [];
     $racine = (string) ($meta['racine'] ?? '');
     $colonnes = [
-        'Services' => [['guichet.php', 'Rendez-vous'], ['produit.php', 'Nos formules'], ['compte.php', 'Mon dossier'], ['petit-moyen.php', 'Le Petit Moyen'], ['services-annexes.php', 'Services annexes']],
-        'Le cabinet' => [['index.php', 'Le Hall'], ['cabinet.php', 'Le Personnel'], ['contact.php', 'Réclamations'], ['plan-du-site.php', 'Plan du site']],
-        'Légal' => [['mentions-legales.php', 'Mentions légales'], ['confidentialite.php', 'Confidentialité'], ['accessibilite.php', 'Accessibilité']],
+        'Le cabinet' => [['guichet.php', 'Prendre rendez-vous'], ['compte.php', 'Mon dossier'], ['produit.php', 'Nos formules'], ['services-annexes.php', 'Services annexes'], ['contact.php', 'Réclamations']],
+        'Légal' => [['plan-du-site.php', 'Plan du site'], ['mentions-legales.php', 'Mentions légales'], ['confidentialite.php', 'Confidentialité'], ['accessibilite.php', 'Accessibilité']],
         'Partenaires' => [['developpeurs.php', 'Espace partenaires'], ['application.php', 'L\'application']],
     ];
     echo "</main>\n<footer class=\"pied\"><div class=\"conteneur\"><div class=\"pied__grille\">";

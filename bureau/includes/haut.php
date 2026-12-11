@@ -50,13 +50,21 @@ envoyer_csp();
   <nav class="laterale" id="laterale" aria-label="Le Bureau">
     <a class="laterale__marque" href="tableau.php"><?= logo_bureau('logo-laterale') ?>
       <span class="laterale__nom"><strong>Le Bureau</strong><span>Logiciel de gestion</span></span></a>
-<?php $n = 0; foreach (NAV_BUREAU as $groupe => $liens): $n++; ?>
+<?php $n = 0; foreach (NAV_BUREAU as $groupe => $liens): $n++; $tiroir = $groupe === AUTRES_OUTILS; ?>
+<?php if ($tiroir): ?>
+    <details class="laterale__tiroir"<?= isset($liens[$page]) ? ' open' : '' ?>>
+    <summary class="laterale__groupe" id="nav-<?= $n ?>"><?= e($groupe) ?></summary>
+<?php else: ?>
     <p class="laterale__groupe<?= $groupe === '' ? ' visuellement-cache' : '' ?>" id="nav-<?= $n ?>"><?= e($groupe ?: 'Accueil') ?></p>
+<?php endif; ?>
     <ul aria-labelledby="nav-<?= $n ?>">
 <?php foreach ($liens as $cle => [$adresse, $libelle, $picto]): ?>
       <li><a class="nav-b" href="<?= $adresse ?>"<?= $page === $cle ? ' aria-current="page"' : '' ?>><?= picto_bureau($picto) ?><span><?= e($libelle) ?></span><?php if (!empty($compteurs[$cle])): ?><span class="nav-b__compte" title="À traiter"><?= $compteurs[$cle] ?><span class="visuellement-cache"> à traiter</span></span><?php endif; ?></a></li>
 <?php endforeach; ?>
     </ul>
+<?php if ($tiroir): ?>
+    </details>
+<?php endif; ?>
 <?php endforeach; ?>
     <div class="laterale__pied">
       <a class="nav-b" href="<?= e(url_publique()) ?>/"><?= picto_bureau('site') ?><span>Voir le site</span></a>

@@ -36,10 +36,11 @@ const PICTOS_BUREAU = [
 ];
 
 /**
- * Barre latérale, rangée par tâche (refonte du 11/12/2026) : groupe => [clé de page => [adresse, libellé, pictogramme]].
- * Groupe '' : sans intitulé, en tête (la page d'accueil de l'agent). L'ordre suit la journée d'un agent :
- * voir ce qui attend, traiter les rendez-vous, puis les dossiers, puis les réglages.
+ * Barre latérale (11/12/2026) : groupe => [clé de page => [adresse, libellé, pictogramme]].
+ * En vue : le Tableau, les quatre onglets du tableau de la séance, la Salle de tri. Le groupe AUTRES_OUTILS
+ * est un tiroir replié (ouvert d'office quand la page courante y est) : on ne cherche plus parmi onze liens.
  */
+const AUTRES_OUTILS = 'Autres outils';
 const NAV_BUREAU = [
     '' => [
         'tableau' => ['tableau.php', 'Tableau', 'tableau'],
@@ -50,14 +51,12 @@ const NAV_BUREAU = [
         'synchro' => ['synchro.php', 'Synchro', 'synchro'],
         'export' => ['export-inscrits.php', 'Export', 'export'],
     ],
-    'Dossiers' => [
+    'Réclamations' => [
         'salle-de-tri' => ['salle-de-tri.php', 'Salle de tri', 'casier'],
-        'dossiers' => ['dossiers.php', 'Registre', 'chemise'],
     ],
-    'Le cabinet' => [
+    AUTRES_OUTILS => [
+        'dossiers' => ['dossiers.php', 'Registre des dossiers', 'chemise'],
         'petit-moyen' => ['petit-moyen.php', 'Le Petit Moyen', 'plume'],
-    ],
-    'Administration' => [
         'statistiques' => ['statistiques.php', 'Statistiques', 'statistiques'],
         'journal' => ['journal.php', 'Journal', 'journal'],
         'cles' => ['cles.php', 'Clés d\'API', 'cles'],
