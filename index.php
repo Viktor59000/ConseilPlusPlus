@@ -45,8 +45,8 @@ page_debut([
       <h1 id="heros-titre">Votre problème mérite un dossier</h1>
       <p class="heros__chapeau">Prenez rendez-vous au guichet du cabinet. Votre demande est reçue, tamponnée, instruite, puis tranchée, et vous suivez chaque étape dans Mon dossier, comme un colis, en plus lent.</p>
       <div class="boutons">
-        <?= bouton('Prendre rendez-vous', 'guichet.php#rendez-vous') ?>
-        <?= bouton('Suivre mon dossier', $dossier, ['variante' => 'secondaire']) ?>
+        <?= bouton('Demander un conseil', 'contact.php#formulaire') ?>
+        <?= bouton('Prendre rendez-vous', 'guichet.php#rendez-vous', ['variante' => 'secondaire']) ?>
       </div>
     </div>
     <div class="heros__visuel">
@@ -62,8 +62,8 @@ page_debut([
   <div class="conteneur">
     <ul class="signaletique__liste">
 <?php foreach ([
-    ['guichet.php#rendez-vous', '1<sup>er</sup> guichet', 'Rue du', 'Rendez-vous', 'Prendre un créneau'],
-    ['produit.php', '2<sup>e</sup> guichet', 'Avenue des', 'Formules', 'Voir les tarifs'],
+    ['contact.php#formulaire', '1<sup>er</sup> guichet', 'Rue du', 'Conseil', 'Écrire, réponse par email'],
+    ['guichet.php#rendez-vous', '2<sup>e</sup> guichet', 'Rue du', 'Rendez-vous', 'Prendre un créneau'],
     ['services-annexes.php', 'Couloir B', 'Passage des', 'Annexes', 'Tout le reste du cabinet'],
 ] as [$adresse, $quartier, $voie, $nom, $action]): ?>
       <li><a class="plaque-rue" href="<?= e($adresse) ?>">

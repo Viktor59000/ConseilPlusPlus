@@ -1,6 +1,7 @@
 <?php
 /**
- * contact.php — Réclamations : le formulaire de contact du cabinet, accueilli par Mireille (son standard : standard.php).
+ * contact.php — Demander un conseil : le cœur du cabinet. Une liasse à carbone (trois exemplaires) ; la demande part
+ * au Bureau, un conseiller y répond, la réponse arrive par email et dans Mon dossier. Mireille garde le standard (standard.php).
  * La demande est envoyée en POST à l'API (api/contacts.php), qui la valide et l'enregistre
  * avec le statut « nouveau ». Le logiciel de gestion la récupère ensuite via l'API.
  * Client connecté : la demande lui est rattachée (id_utilisateur) pour qu'il lise la réponse dans Mon dossier (compte.php).
@@ -14,7 +15,7 @@ require_once __DIR__ . '/includes/courriel.php';
 require_once __DIR__ . '/includes/formulaire.php';
 require_once __DIR__ . '/includes/textes.php';
 
-$valeurs = ['nom' => '', 'email' => '', 'message' => '', 'type_demande' => ''];
+$valeurs = ['nom' => '', 'email' => '', 'message' => '', 'type_demande' => 'Demande de conseil'];
 $erreurs = [];
 $erreur_api = false;
 $erreur_session = false;
@@ -58,45 +59,29 @@ $types = ['' => 'Choisir…'] + array_combine(TYPES_DEMANDE, TYPES_DEMANDE);
 $delai = ucfirst(texte_hasard('delais'));
 
 page_debut([
-    'titre' => 'Réclamations',
-    'description' => 'Les Réclamations de ConseilPlus+ : une question, une réclamation, un devis Premium ? Mireille enregistre votre demande. Réponse sous 3 jours ou jamais.',
-    'page' => 'annexes',
+    'titre' => 'Demander un conseil',
+    'description' => 'Demandez un conseil à ConseilPlus+ : remplissez la liasse, un conseiller instruit votre demande et vous répond par email.',
+    'page' => 'conseil',
     'css' => ['css/v2/pages/formulaire.css', 'css/v2/pages/reclamations.css'],
 ]);
 ?>
-<section class="heros" data-enter aria-labelledby="heros-titre">
-  <div class="conteneur grille">
-    <div class="heros__texte">
-      <h1 id="heros-titre">Réclamations</h1>
-      <p class="heros__chapeau">Une question, une réclamation, un besoin de conseil ? Mireille enregistre votre demande, lui attribue un délai et la transmet au cabinet. Elle sera lue. Délai annoncé ce jour : <?= e(lcfirst($delai)) ?>.</p>
-      <div class="boutons">
-        <?= bouton('Écrire au cabinet', '#formulaire') ?>
-        <?= bouton('Joindre le standard', 'standard.php', ['variante' => 'secondaire', 'icone_html' => picto('telephone')]) ?>
-      </div>
-    </div>
-    <div class="heros__visuel heros__visuel--document">
-      <?= attestation([
-          'titre' => 'Accusé de réception', 'niveau' => 2, 'reference' => 'REC-' . date('Y') . '-0000', 'service' => 'Service des réclamations',
-          'corps' => 'Votre réclamation sera lue. Le cabinet ne s\'engage pas sur la suite, mais il s\'engage sur la lecture.',
-          'champs' => ['Délai annoncé' => $delai, 'Transmise à' => 'le cabinet'],
-          'signataire' => 'Mireille', 'fonction' => 'Responsable des délais',
-          'tampon' => ['texte' => 'Spécimen', 'couleur' => 'encre', 'angle' => -8, 'decoratif' => true],
-      ]) ?>
-      <div class="heros__pose accueil-mireille" data-papier>
-        <img src="assets/equipe/delais.webp" alt="" width="640" height="640" decoding="async">
-        <div>
-          <p class="libelle">Accueil</p>
-          <p class="accueil-mireille__nom">Mireille</p>
-          <p class="accueil-mireille__role">Standardiste, responsable des délais</p>
-        </div>
-      </div>
-    </div>
+<section class="heros heros--court" data-enter aria-labelledby="heros-titre">
+  <div class="conteneur">
+    <h1 id="heros-titre">Demander un conseil</h1>
+    <p class="heros__chapeau">Remplissez la liasse ci-dessous. Un conseiller l'instruit au cabinet et vous répond par email, signé et tamponné. Délai annoncé ce jour : <?= e(lcfirst($delai)) ?>.</p>
+<?php // Le parcours de la demande, du site au Bureau puis à votre boîte mail ?>
+    <ol class="parcours" aria-label="Ce qui se passe ensuite">
+      <li><span class="parcours__no">1</span><strong>Vous remplissez la liasse</strong><span>Trois exemplaires : le blanc part au cabinet, le rose vous est remis.</span></li>
+      <li><span class="parcours__no">2</span><strong>Un conseiller l'instruit</strong><span>Votre demande est relevée, épinglée, puis tranchée par un agent.</span></li>
+      <li><span class="parcours__no">3</span><strong>La réponse arrive par email</strong><span>Signée, tamponnée « Traité », et rangée aussi dans <a class="lien" href="compte.php#demandes">Mon dossier</a>.</span></li>
+    </ol>
   </div>
 </section>
 
 <section class="ecran ecran--papier" id="formulaire" aria-labelledby="titre-contact">
   <div class="conteneur grille">
-    <form class="c-7 formulaire" action="contact.php#formulaire" method="POST" novalidate aria-labelledby="titre-contact">
+    <div class="c-7 liasse">
+    <form class="formulaire liasse__feuille" action="contact.php#formulaire" method="POST" novalidate aria-labelledby="titre-contact">
       <?= csrf_champ() ?>
       <!-- Champ piège : invisible pour les humains, rempli par les robots -->
       <div class="piege" aria-hidden="true">
@@ -104,13 +89,13 @@ page_debut([
         <input id="ct-site" type="text" name="site_web" tabindex="-1" autocomplete="off">
       </div>
       <div class="ecran__tete">
-        <p class="reference reference--coin"><span>Formulaire R-1</span></p>
-        <h2 id="titre-contact">Formulaire de demande</h2>
-        <p class="muet">Tous les champs sont obligatoires.<?= isset($_SESSION['user_id']) ? ' Vous êtes connecté : la réponse arrivera aussi dans Mon dossier.' : '' ?></p>
+        <p class="liasse__entete"><span>Liasse C-1 · Demande de conseil</span><span>Exemplaire 1/3 · cabinet</span></p>
+        <h2 id="titre-contact">Votre demande</h2>
+        <p class="muet">Écrire en capitales d'imprimerie n'est pas obligatoire. Tous les champs le sont.<?= isset($_SESSION['user_id']) ? ' Vous êtes connecté : la réponse arrivera aussi dans Mon dossier.' : '' ?></p>
       </div>
 <?php if (isset($_GET['envoye'])): ?>
-      <?= bloc_alerte('Demande enregistrée sous le statut « nouveau ». Nous la traiterons avec la lenteur qui nous caractérise.'
-          . (isset($_SESSION['user_id']) ? ' Vous suivrez sa réponse dans Mon dossier.' : ''), 'succes', ['titre' => 'Demande reçue']) ?>
+      <?= bloc_alerte('L\'exemplaire blanc est parti au cabinet ; un accusé de réception vient de partir à votre adresse. Un conseiller va relever votre demande et vous répondra par email.'
+          . (isset($_SESSION['user_id']) ? ' Vous suivrez aussi sa réponse dans Mon dossier.' : ''), 'succes', ['titre' => 'Exemplaire rose : votre demande est déposée']) ?>
 <?php elseif ($erreur_session): ?>
       <?= bloc_alerte('Le formulaire a expiré. Merci de le renvoyer.', 'erreur', ['titre' => 'Formulaire expiré']) ?>
 <?php elseif ($trop_de_demandes): ?>
@@ -126,9 +111,12 @@ page_debut([
       </div>
       <?= champ('type_demande', 'Type de demande', $erreurs, ['id' => 'ct-type', 'type' => 'select', 'options' => $types, 'valeur' => $valeurs['type_demande'], 'requis' => true]) ?>
       <?= champ('message', 'Message', $erreurs, ['id' => 'ct-message', 'type' => 'textarea', 'rows' => 6, 'valeur' => $valeurs['message'], 'requis' => true,
-          'aide' => 'Une réclamation à la fois : le cabinet n\'en lit qu\'une par jour, de préférence la vôtre.']) ?>
-      <div class="boutons"><?= bouton('Envoyer ma demande', null, ['type' => 'submit']) ?></div>
+          'aide' => 'Une question à la fois : le cabinet n\'en tranche qu\'une par jour, de préférence la vôtre.']) ?>
+      <div class="boutons liasse__pied"><?= bouton('Déposer ma demande', null, ['type' => 'submit']) ?><span class="liasse__note">Appuyez fort, il y a deux carbones.</span></div>
     </form>
+    <div class="liasse__double liasse__double--rose" aria-hidden="true"><span>Exemplaire 2/3 · client</span></div>
+    <div class="liasse__double liasse__double--jaune" aria-hidden="true"><span>Exemplaire 3/3 · archives</span></div>
+    </div>
 
     <aside class="d-9 coordonnees" aria-labelledby="titre-coordonnees">
       <h3 id="titre-coordonnees" class="coordonnees__titre">Coordonnées</h3>
