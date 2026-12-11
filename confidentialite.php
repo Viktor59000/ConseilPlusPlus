@@ -50,12 +50,12 @@ page_debut([
           visible des autres clients, avec votre prénom seulement. Supprimé avec le compte.</li>
         <li><strong>Formulaire de contact</strong> : nom, adresse email, type de demande et message. Sert à vous répondre (accusé de réception et réponse
           par courriel). Une demande envoyée en étant connecté est rattachée à votre compte : vous y lisez la réponse du cabinet
-          et pouvez la supprimer depuis « Mon compte ». La demande reste sur le site jusqu'à sa suppression par vous (depuis « Mon compte »
+          et pouvez la supprimer depuis « Mon dossier ». La demande reste sur le site jusqu'à sa suppression par vous (depuis « Mon dossier »
           ou avec le compte) ou par le cabinet. Pour les demandes classées depuis plus de 6 mois, Le Bureau propose une purge
           à ses agents : la suppression du site a lieu quand un agent la déclenche, elle n'est pas automatique.</li>
         <li><strong>Rendez-vous au guichet</strong> (compte obligatoire) : nom, prénom, adresse email, téléphone, jour et horaire
           choisis, et le problème que vous déposez. Sert à organiser le rendez-vous et à vous répondre ; vous en suivez l'état
-          dans « Mon compte ». Annuler un rendez-vous le marque « annulé » et libère le créneau, sans effacer la demande.
+          dans « Mon dossier ». Annuler un rendez-vous le marque « annulé » et libère le créneau, sans effacer la demande.
           Une fois le jour passé et le rendez-vous copié par Le Bureau, il est retiré du site à la synchro suivante ;
           sinon, il est effacé avec le compte.</li>
         <li><strong>Votes « Moyen / Pas moyen »</strong> : une empreinte calculée à partir de votre adresse IP et du mot voté, qui empêche
@@ -75,7 +75,7 @@ page_debut([
       <ul>
         <li><strong>Durée de conservation</strong> : aujourd'hui, aucune suppression automatique n'est prévue dans Le Bureau.
           Sa copie est conservée tant qu'elle n'est pas effacée à la main.</li>
-        <li><strong>Suppression depuis « Mon compte »</strong> : supprimer une demande, ou tout le compte, efface la copie du site.
+        <li><strong>Suppression depuis « Mon dossier »</strong> : supprimer une demande, ou tout le compte, efface la copie du site.
           Si la demande avait déjà été relevée par Le Bureau, sa copie au Bureau n'est pas effacée par cette action.</li>
         <li><strong>Purge du site</strong> : quand un agent purge une demande classée, elle est retirée du site, mais le dossier reste au Bureau.</li>
         <li><strong>Effacement complet</strong> : pour faire effacer aussi la copie du Bureau, écrivez-nous via le
@@ -99,7 +99,7 @@ page_debut([
 
       <h2 id="vos-droits">Vos droits</h2>
       <p>Vous pouvez consulter, corriger ou supprimer vos données. La suppression du compte se fait vous-même, à tout moment,
-        depuis <a href="compte.php">Mon compte</a> ; elle n'efface pas les copies déjà relevées par Le Bureau (voir ci-dessus).
+        depuis <a href="compte.php">Mon dossier</a> ; elle n'efface pas les copies déjà relevées par Le Bureau (voir ci-dessus).
         Pour tout le reste, dont l'effacement des dossiers du Bureau, écrivez-nous via le <a href="contact.php">formulaire de contact</a>.
         En cas de désaccord, vous pouvez saisir la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
 

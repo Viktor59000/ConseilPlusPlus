@@ -77,11 +77,11 @@ et la réponse s'affiche dans « Mon dossier ». Les autres la reçoivent seulem
 |---|---|---|
 | ![Accueil en thème sombre](docs/captures/accueil-sombre.webp) | ![Le Petit Moyen, le mot du jour](docs/captures/petit-moyen.webp) | ![Accueil sur mobile](docs/captures/mobile.webp) |
 
-| Questions pour un stagiaire | Le cabinet | Documentation de l'API |
+| Demander un conseil | Nos formules | Documentation de l'API |
 |---|---|---|
-| ![Questions pour un stagiaire](docs/captures/stagiaire.webp) | ![Page Le cabinet](docs/captures/cabinet.webp) | ![Page L'API du cabinet](docs/captures/api.webp) |
+| ![La liasse à carbone de Demander un conseil](docs/captures/conseil.webp) | ![Les trois fiches tarifaires](docs/captures/formules.webp) | ![Page L'API du cabinet](docs/captures/api.webp) |
 
-| Le Bureau : tableau de bord | Le Bureau : fiche dossier |
+| Le Bureau : le tableau de liège | Le Bureau : fiche dossier |
 |---|---|
 | ![Tableau de bord du Bureau](docs/captures/bureau.webp) | ![Fiche dossier du Bureau](docs/captures/bureau-dossier.webp) |
 

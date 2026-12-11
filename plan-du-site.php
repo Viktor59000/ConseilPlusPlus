@@ -11,9 +11,9 @@ $connecte = isset($_SESSION['user_id']);
 // [pictogramme, titre de colonne, [[adresse, libellé, précision, [sous-pages]], …]]
 $plan = [
     ['guichet', 'Services', [
-        ['index.php', 'Le Hall', 'Le ticket, le même dossier des deux côtés du guichet'],
+        ['index.php', 'Le Hall', 'L\'accueil du cabinet'],
         ['services-annexes.php', 'Services annexes', 'Le conseil du jour et le tableau d\'affichage des services'],
-        ['guichet.php', 'Le Guichet', 'Déposer une demande, prendre rendez-vous', [
+        ['guichet.php', 'Rendez-vous', 'Prendre un créneau au guichet', [
             ['stagiaire.php', 'Questions pour un stagiaire'],
             ['duel.php', 'Le Duel'],
             ['diagnostic.php', 'Quel client êtes-vous ?'],
@@ -24,15 +24,15 @@ $plan = [
             : ['login.php', 'Mon dossier', 'Connexion et ouverture d\'un dossier', [['mot-de-passe-oublie.php', 'Mot de passe oublié']]],
     ]],
     ['tampon', 'Le cabinet', [
-        ['cabinet.php', 'Le Personnel', 'L\'équipe, le circuit d\'un dossier, les valeurs'],
+        ['cabinet.php', 'Le Personnel', 'L\'équipe du cabinet'],
         ['petit-moyen.php', 'Le Petit Moyen', 'Le mot (presque) du jour, le sigle, les archives', [
             ['feuilleton.php', 'La Plume et le Tampon, le feuilleton'],
         ]],
         ['messmerde.php', 'Les expériences de Messmerde', 'Prédictions rétroactives, horoscope'],
         ['produit.php', 'Nos formules', 'Les tarifs du guichet'],
     ]],
-    ['telephone', 'Réclamations', [
-        ['contact.php', 'Réclamations', 'Le formulaire de demande, accueilli par Mireille'],
+    ['telephone', 'Le conseil', [
+        ['contact.php', 'Demander un conseil', 'La liasse de demande ; réponse par email'],
         ['standard.php', 'Le standard', 'Joindre le cabinet par téléphone, ou presque'],
     ]],
     ['casier', 'Pratique', [
