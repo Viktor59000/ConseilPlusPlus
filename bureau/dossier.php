@@ -218,8 +218,8 @@ $numero = numero_dossier((int) $dossier['id_site']);
         </div>
       </section>
 
-      <section class="panneau" id="notes" aria-labelledby="titre-notes">
-        <div class="panneau__tete"><h2 id="titre-notes">Notes internes</h2><span class="note-b">Visibles des seuls agents</span></div>
+      <details class="panneau repli-b" id="notes"<?= $notes ? ' open' : '' ?>>
+        <summary class="panneau__tete"><h2 id="titre-notes">Notes internes<?= $notes ? ' (' . count($notes) . ')' : '' ?></h2><span class="note-b">Visibles des seuls agents</span></summary>
 <?php if (!$notes): ?>
         <p class="vide">Aucune note. Une note reste entre agents : elle ne part jamais au demandeur.</p>
 <?php else: ?>
@@ -239,7 +239,7 @@ $numero = numero_dossier((int) $dossier['id_site']);
             <div><button class="mini" name="action" value="noter" type="submit">Ajouter la note</button></div>
           </form>
         </div>
-      </section>
+      </details>
     </div>
 
     <aside class="s-4 pile-b inspecteur" aria-label="Propriétés du dossier">
@@ -248,11 +248,7 @@ $numero = numero_dossier((int) $dossier['id_site']);
         <div class="panneau__corps">
           <dl class="fiche-b">
             <dt>Statut</dt><dd><?= pastille($dossier['statut'], STATUTS_BUREAU[$dossier['statut']]) ?></dd>
-            <dt>Demandeur</dt><dd><?= e($dossier['nom']) ?></dd>
             <dt>Reçue</dt><dd class="mono"><?= date_courte($dossier['date_demande']) ?></dd>
-            <dt>Importée</dt><dd class="mono"><?= date_courte($dossier['date_import']) ?></dd>
-            <dt>Responsable</dt><dd><?= $dossier['responsable'] ? e($dossier['responsable']) : 'Personne, pour l\'instant' ?></dd>
-            <dt>Échéance</dt><dd class="mono<?= en_retard($dossier) ? ' note-b--alerte' : '' ?>"><?= date_echeance($dossier['echeance']) ?></dd>
             <dt>Intervenant</dt><dd><?= $dossier['intervenant'] ? e($dossier['intervenant']) : '—' ?></dd>
 <?php if (!$classe): ?>
             <dt>Délai annoncé</dt><dd><?= e(delai_estime((int) $dossier['id'])) ?></dd>
@@ -283,11 +279,9 @@ $numero = numero_dossier((int) $dossier['id_site']);
         </div>
       </section>
 
+<?php if ($autres): ?>
       <section class="panneau" aria-labelledby="titre-autres">
         <div class="panneau__tete"><h2 id="titre-autres">Autres demandes de cette adresse</h2></div>
-<?php if (!$autres): ?>
-        <p class="vide">Première demande à cette adresse. Le cabinet fait bonne impression, pour l'instant.</p>
-<?php else: ?>
         <ul class="lignes">
 <?php foreach ($autres as $o): ?>
           <li><a class="mono" href="dossier.php?id=<?= $o['id'] ?>"><?= numero_dossier((int) $o['id_site']) ?></a>
@@ -295,12 +289,12 @@ $numero = numero_dossier((int) $dossier['id_site']);
             <span class="pousse"><?= pastille($o['statut'], STATUTS_BUREAU[$o['statut']]) ?></span></li>
 <?php endforeach; ?>
         </ul>
-<?php endif; ?>
       </section>
+<?php endif; ?>
 
 <?php if ($classe && !$dossier['date_purge']): ?>
-      <section class="panneau panneau--danger" aria-labelledby="titre-purge">
-        <div class="panneau__tete"><h2 id="titre-purge">Purger du site</h2></div>
+      <details class="panneau panneau--danger repli-b">
+        <summary class="panneau__tete"><h2 id="titre-purge">Purger du site</h2></summary>
         <div class="panneau__corps">
           <p class="note-b">Supprime définitivement la demande dans la base du site (<code>DELETE /api/contacts.php</code>). Le dossier reste au Bureau.</p>
           <form method="post" action="purge.php" class="formulaire-b">
@@ -310,7 +304,7 @@ $numero = numero_dossier((int) $dossier['id_site']);
             <div><button class="mini mini--danger" type="submit">Purger du site</button></div>
           </form>
         </div>
-      </section>
+      </details>
 <?php endif; ?>
     </aside>
   </div>
