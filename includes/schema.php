@@ -190,6 +190,35 @@ function installer_schema(PDO $bdd): void
         $bdd->exec("ALTER TABLE contacts MODIFY statut ENUM('nouveau', 'importe', 'repondu') NOT NULL DEFAULT 'nouveau'");
     }
 
+    // Données de démonstration : quelques clients fictifs et leurs rendez-vous, posés une seule fois
+    if (!$bdd->query("SELECT 1 FROM utilisateurs WHERE mail LIKE '%@clients.exemple' LIMIT 1")->fetch()) {
+        $clients = [
+            ['Gérard', 'Plumeau', "Mon voisin taille sa haie au rapporteur. Dois-je m'inquiéter ?"],
+            ['Odile', 'Fourchon', 'Mon chat refuse de signer le bail. Quels recours ?'],
+            ['Marcel', 'Tirebouchon', "J'ai perdu le mode d'emploi de mon parapluie."],
+            ['Huguette', 'Lavabo', 'Ma plante verte ne me répond plus depuis mardi.'],
+            ['Firmin', 'Courgette', "Est-il raisonnable de repasser ses chaussettes à l'envers ?"],
+            ['Solange', 'Moquette', "Mon horloge avance d'une heure par an. Faut-il la sanctionner ?"],
+            ['Désiré', 'Pompon', "Je voudrais un avis sur un avis que l'on m'a donné."],
+            ['Ginette', 'Escabeau', 'Mon frigo fait du bruit uniquement quand je le regarde.'],
+            ['Anatole', 'Bretelle', 'Comment annoncer à ma famille que je préfère le lundi ?'],
+            ['Berthe', 'Chausson', "J'ai rêvé d'un formulaire. Est-ce un signe ?"],
+        ];
+        $horaires = ['09:07:00', '10:41:00', '14:12:00', '14:27:00', '14:47:00', '16:58:00'];
+        $jour = new DateTimeImmutable('tomorrow');
+        $mdp = password_hash(bin2hex(random_bytes(16)), PASSWORD_DEFAULT);
+        $u = $bdd->prepare('INSERT IGNORE INTO utilisateurs (prenom, nom, mail, mdp) VALUES (?, ?, ?, ?)');
+        $r = $bdd->prepare('INSERT IGNORE INTO inscriptions (id_utilisateur, nom, prenom, email, telephone, jour, horaire, message) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+        foreach ($clients as $i => [$prenom, $nom, $message]) {
+            $mail = strtolower(strtr($prenom . '.' . $nom, ['é' => 'e', 'è' => 'e'])) . '@clients.exemple';
+            $u->execute([$prenom, $nom, $mail, $mdp]);
+            $id = $bdd->lastInsertId() ?: $bdd->query('SELECT id FROM utilisateurs WHERE mail = ' . $bdd->quote($mail))->fetchColumn();
+            do { $jour = $jour->modify('+1 day'); } while ((int) $jour->format('N') > 5);
+            $r->execute([$id, $nom, $prenom, $mail, sprintf('06 00 00 %02d %02d', $i, $i * 7 % 100), $jour->format('Y-m-d'),
+                $horaires[($i * 5 + 2) % 6], $message]);
+        }
+    }
+
     // Recharge la table fragments depuis data/fragments.php. Pas de comparaison du nombre de lignes : cette fonction ne
     // tourne que si le fichier a changé, et un texte réécrit à nombre égal doit aussi arriver en base.
     $fragments = require __DIR__ . '/../data/fragments.php';

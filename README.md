@@ -163,7 +163,7 @@ curl https://conseilplus.onrender.com/api/conseils.php
 | **Sécurité** | Jetons CSRF, champ piège anti-robots, cookies `HttpOnly` / `Secure` / `SameSite`, CSP, HSTS, `X-Frame-Options`, limite des essais de connexion, limites de débit de l'API, clés d'application hachées |
 | **Accessibilité** | RGAA 4.1 (déclaration : partiellement conforme, audit interne), contrastes vérifiés dans les deux thèmes, 320 px et texte à 200 % |
 | **Performance** | Lighthouse mesuré en ligne le 22/10/2026 (profil mobile) : performance 93–100, accessibilité, bonnes pratiques et SEO 100 |
-| **Design** | Identité « La note » (C+ entouré au stylo rouge) et direction « administration d'antan » : papier ivoire, titres au sérif, bleu des plaques émaillées, objets réels (plaques de rue, liasse à carbone, intercalaires, tableau de liège) ; thèmes clair / sombre ([charte](design-system/conseilplus/MASTER.md)) |
+| **Design** | Identité « La note » (C+ entouré au stylo rouge) et direction « administration d'antan » : papier ivoire, titres au sérif, bleu des plaques émaillées, objets réels (plaques de rue, liasse à carbone, intercalaires, tableau de liège) ; thèmes clair / sombre |
 | **Tests** | À chaque push : syntaxe PHP, toutes les pages, API et Web Push sur une vraie base MySQL ([tests.yml](.github/workflows/tests.yml)) |
 | **Données** | RGPD : pages légales, suppression des demandes et du compte, journal purgé, purge des demandes classées depuis Le Bureau ; sauvegarde des bases en un clic |
 
@@ -238,7 +238,7 @@ data/          banques de contenu (fragments, Kamoulox, mots, sketchs, sigles, r
 css/ js/       css/v2/ (jetons, socle, composants, site, bureau, pages/) ; un script par fichier, chargé en defer
 assets/        polices, icônes, logo, portraits de l'équipe, images des courriels
 tests/         tests des pages, de l'API et du Web Push
-docs/          API, Bureau, déploiement, reprise, journal, idées, images, captures ; design-system/ : la charte
+docs/          API, Bureau, déploiement, guide du correcteur, reprise, journal, captures
 docker/, Dockerfile, .github/workflows/      mise en ligne, tests, réveil, garde éveillé
 ```
 
@@ -248,4 +248,4 @@ Contenus originaux. Le générateur de conseils et les sketchs du Petit Moyen so
 Kamoulox (Kad Merad et Olivier Baroux) et aux « Mots » (Éric et Ramzy) : aucune réplique ni aucun visuel n'est repris.
 « Questions pour un stagiaire » est une parodie non officielle d'un jeu télévisé, sans lien avec l'émission.
 Les personnes citées dans les conseils le sont dans des situations inoffensives et imaginaires. Polices
-Schibsted Grotesk et JetBrains Mono (SIL Open Font License). Portraits de l'équipe générés par IA ([docs/IMAGES.md](docs/IMAGES.md)).
+Schibsted Grotesk et JetBrains Mono (SIL Open Font License). Portraits de l'équipe générés par IA.

@@ -1,5 +1,5 @@
 /* ConseilPlus+ « Le Guichet » (refonte 2026-11) — 1. JETONS
-   Seules valeurs brutes du système : tout le reste lit ces variables. Concept : design-system/conseilplus/REFONTE-2026-11.md.
+   Seules valeurs brutes du système : tout le reste lit ces variables. Concept « administration d'antan ».
    Ordre des couches, déclaré ici une fois pour toutes (ce fichier est intégré en premier) :
    jetons < socle < composants < site < bureau < page (styles propres à une page, s'il en faut). */
 @layer jetons, socle, composants, site, bureau, page;
