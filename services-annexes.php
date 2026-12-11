@@ -15,7 +15,7 @@ $conseil = tirer_conseil($bdd);
 
 // [adresse, service, responsable, état, ouvert ?] — « fermé » ne ferme rien : la porte reste ouverte pendant les travaux
 $services = [
-    ['cabinet.php', 'Le Personnel', 'Bertrand, à l\'accueil', 'Ouvert', true],
+    ['consultation.php', 'La consultation', 'L\'intelligence artificielle moyenne', 'Ouvert sur compte, verdict garanti', true],
     ['contact.php', 'Réclamations', 'Le cabinet', 'Ouvert, réponse sous un jour ouvré moyen', true],
     ['standard.php', 'Le standard', 'Mireille', 'En ligne, musique d\'attente comprise', true],
     ['messmerde.php', 'Expériences et horoscope', 'Messmerde', 'Fermé pour réorganisation. Il l\'avait prévu', false],

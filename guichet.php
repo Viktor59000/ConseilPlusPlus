@@ -1,6 +1,6 @@
 <?php
 /**
- * guichet.php — Le Guichet : la prise de rendez-vous (exigence du cours) et les épreuves du cabinet.
+ * guichet.php — Le Guichet : la prise de rendez-vous (exigence du cours). Les épreuves sont dans Services annexes.
  *
  * Rendez-vous : réservé aux clients connectés. Hors connexion, la page invite à se connecter ou à ouvrir un compte
  * (?connexion=connexion|inscription retient le retour au guichet en session, compte.php le consomme après la connexion :
@@ -91,7 +91,7 @@ foreach (HORAIRES_GUICHET as $h) {
 
 page_debut([
     'titre' => $depot ? 'Demande reçue au guichet' : 'Le Guichet',
-    'description' => 'Le Guichet de ConseilPlus+ : prenez rendez-vous, déposez votre problème et repartez avec une attestation de dépôt tamponnée. Cinq épreuves vous attendent aux guichets voisins.',
+    'description' => 'Le Guichet de ConseilPlus+ : prenez rendez-vous, déposez votre problème et repartez avec une attestation de dépôt tamponnée. Suivez ensuite votre demande dans Mon dossier.',
     'page' => 'guichet',
     'robots' => $depot ? 'noindex' : null,
     'css' => ['css/v2/pages/guichet.css'],
@@ -146,7 +146,7 @@ if ($depot):
       <p class="heros__chapeau">Un jour du lundi au vendredi, un horaire à la minute près, et votre problème en une phrase. Le cabinet vous remet une attestation de dépôt tamponnée, puis instruit votre demande avec une lenteur réglementaire.</p>
       <div class="boutons">
         <?= bouton('Prendre rendez-vous', '#rendez-vous') ?>
-        <?= bouton('Voir les épreuves', '#epreuves', ['variante' => 'secondaire']) ?>
+        <?= bouton('Suivre mon dossier', 'compte.php#rendez-vous', ['variante' => 'secondaire']) ?>
       </div>
     </div>
     <div class="heros__visuel heros__visuel--document">
@@ -223,24 +223,4 @@ if ($depot):
 </section>
 <?php endif; ?>
 
-<section class="ecran" id="epreuves" aria-labelledby="epreuves-titre">
-  <div class="conteneur">
-    <div class="ecran__tete">
-      <h2 id="epreuves-titre">Les épreuves du guichet</h2>
-      <p class="chapeau">Chaque guichet rend son verdict, tamponné, et vous délivre le document qui va avec. Aucun n'est obligatoire, tous sont officiels.</p>
-    </div>
-    <ol class="guichets-tableau">
-<?php foreach (GUICHETS as $cle => $g): ?>
-      <li>
-        <a class="guichets-tableau__ligne" href="<?= e($g['adresse']) ?>">
-          <span class="guichets-tableau__numero" aria-hidden="true"><?= e($g['numero']) ?></span>
-          <span class="guichets-tableau__nom"><span class="visuellement-cache">Guichet n° <?= e($g['numero']) ?> : </span><?= e($g['nom']) ?></span>
-          <span class="guichets-tableau__detail"><?= e($g['detail']) ?></span>
-          <span class="guichets-tableau__acces"><?= $g['connexion'] ? 'Compte exigé' : 'Accès libre' ?></span>
-        </a>
-      </li>
-<?php endforeach; ?>
-    </ol>
-  </div>
-</section>
 <?php page_fin(); ?>

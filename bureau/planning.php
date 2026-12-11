@@ -15,6 +15,13 @@ $liste = ($_GET['vue'] ?? '') === 'liste';
 $semaine = $lundi === lundi_de(null) ? '' : $lundi; // paramètre gardé dans les liens (vide : cette semaine)
 $lien = fn (array $p) => 'planning.php' . (($q = http_build_query(array_filter($p))) !== '' ? '?' . $q : '');
 $par_statut = array_count_values(array_column($planning['liste'], 'statut'));
+// Semaine vide : où est le prochain rendez-vous ? (l'agent n'a pas à cliquer « Suivante » à l'aveugle)
+$prochain_jour = null;
+if ($actifs === 0) {
+    $stmt = $bdd->prepare("SELECT MIN(jour) FROM inscris WHERE jour > ? AND statut <> 'annule'");
+    $stmt->execute([$vendredi]);
+    $prochain_jour = $stmt->fetchColumn() ?: null;
+}
 
 $titre = 'Planning';
 $page = 'planning';
@@ -24,8 +31,11 @@ require __DIR__ . '/includes/haut.php';
   <div class="tete__texte">
     <p class="tete__ref"><span>Semaine <?= (int) date('W', strtotime($lundi)) ?></span></p>
     <h1>Du <?= e(jour_long($lundi)) ?> au <?= e(jour_long($vendredi)) ?></h1>
-    <p class="tete__sous"><?= ucfirst(nombre_de($actifs, 'rendez-vous', 'rendez-vous')) ?> cette semaine, dont <?= (int) ($par_statut['a_traiter'] ?? 0) ?> à traiter<?php if (!empty($par_statut['annule'])): ?>,
+    <p class="tete__sous"><?= ucfirst(nombre_de($actifs, 'rendez-vous', 'rendez-vous')) ?> cette semaine<?php if (!empty($par_statut['a_traiter'])): ?>, dont <?= (int) $par_statut['a_traiter'] ?> à traiter<?php endif; ?><?php if (!empty($par_statut['annule'])): ?>,
       sans compter <?= nombre_de((int) $par_statut['annule'], 'annulation') ?><?php endif; ?>. Le guichet reçoit du lundi au vendredi, à la minute près.</p>
+<?php if ($prochain_jour): ?>
+    <p><a class="bouton bouton--secondaire" href="<?= e($lien(['semaine' => lundi_de($prochain_jour), 'vue' => $liste ? 'liste' : ''])) ?>">Aller au prochain rendez-vous, <?= e(jour_long($prochain_jour)) ?></a></p>
+<?php endif; ?>
   </div>
   <div class="tete__actions">
     <nav class="semaines-b" aria-label="Changer de semaine">
@@ -77,7 +87,7 @@ require __DIR__ . '/includes/haut.php';
 <?php foreach ($planning['grille'][$jour][$horaire] as $i): ?>
               <a class="rdv-b rdv-b--<?= $i['statut'] ?>" href="inscrits.php?id=<?= (int) $i['id'] ?>">
                 <span class="rdv-b__nom"><?= e($i['prenom'] . ' ' . $i['nom']) ?></span>
-                <span class="rdv-b__meta"><?= e($i['telephone']) ?></span>
+                <span class="rdv-b__meta"><?= e(telephone_lisible($i['telephone'])) ?></span>
                 <span class="rdv-b__statut"><?= STATUTS_INSCRIS[$i['statut']] ?></span>
               </a>
 <?php endforeach; ?>
@@ -107,7 +117,7 @@ require __DIR__ . '/includes/haut.php';
 <?php foreach ($du_jour as $i): ?>
         <li><span class="mono"><?= horaire_court($i['horaire']) ?></span>
           <a class="reste" href="inscrits.php?id=<?= (int) $i['id'] ?>"><?= e($i['prenom'] . ' ' . $i['nom']) ?></a>
-          <span class="mono masque-etroit"><?= e($i['telephone']) ?></span>
+          <span class="mono masque-etroit"><?= e(telephone_lisible($i['telephone'])) ?></span>
           <span class="pousse"><?= pastille($i['statut'], STATUTS_INSCRIS[$i['statut']]) ?></span></li>
 <?php endforeach; ?>
       </ul>

@@ -38,32 +38,3 @@
 .guichet-porte__jours { list-style: none; padding: 0; display: grid; border-top: 1px solid var(--filet); }
 .guichet-porte__jours li { display: flex; justify-content: space-between; gap: var(--e-4); padding: var(--e-2) 0; border-bottom: 1px dotted var(--filet-fort); font-size: var(--t-petit); }
 
-/* ---------- Le tableau d'affichage des guichets : une ligne par guichet, toute la ligne est un lien ---------- */
-.guichets-tableau { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--filet-fort); }
-.guichets-tableau li { border-bottom: 1px solid var(--filet-fort); }
-.guichets-tableau__ligne {
-  display: grid; grid-template-columns: 72px minmax(0, 4fr) minmax(0, 6fr) 11.5rem; gap: var(--e-5); align-items: center;
-  padding: var(--e-5) 0; text-decoration: none; color: var(--encre);
-  transition: background-color var(--d-out) var(--courbe);
-}
-.guichets-tableau__numero {
-  display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--r-petit);
-  background: var(--laiton); color: #181715; font: 500 1.75rem/1 var(--mono);
-  box-shadow: inset 0 0 0 2px rgba(24, 23, 21, .5), inset 0 0 0 5px var(--laiton), inset 0 0 0 6px rgba(24, 23, 21, .25);
-}
-.guichets-tableau__nom { font-size: var(--t-h3); font-weight: var(--g-titre); letter-spacing: -.02em; line-height: 1.15; }
-.guichets-tableau__detail { max-width: 38em; }
-.guichets-tableau__acces { font-size: var(--t-petit); color: var(--encre-2); white-space: nowrap; text-align: right; }
-.guichets-tableau__ligne:hover { background: color-mix(in srgb, var(--encre) 4%, transparent); transition-duration: var(--d-in); }
-@media (hover: hover) and (pointer: fine) { .guichets-tableau__ligne:hover .guichets-tableau__nom { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .18em; } }
-.guichets-tableau__ligne:focus-visible { outline-offset: -2px; }
-@media (max-width: 1023px) {
-  .guichets-tableau__ligne { grid-template-columns: 64px minmax(0, 1fr) auto; row-gap: var(--e-2); }
-  .guichets-tableau__detail { grid-column: 2 / -1; grid-row: 2; }
-}
-@media (max-width: 639px) {
-  .guichets-tableau__ligne { grid-template-columns: 56px minmax(0, 1fr); }
-  .guichets-tableau__numero { width: 48px; height: 48px; font-size: 1.5rem; }
-  .guichets-tableau__detail, .guichets-tableau__acces { grid-column: 2; }
-  .guichets-tableau__acces { grid-row: 3; text-align: left; }
-}

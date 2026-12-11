@@ -121,7 +121,7 @@ page_debut([
           <li><a href="#demandes"><span>Réclamations</span><span class="mono"><?= count($demandes) ?></span></a></li>
           <li><a href="#conseil"><span>Conseil du jour</span><span class="mono">1</span></a></li>
           <li><a href="#carnet"><span>Conseils gardés</span><span class="mono"><?= count($carnet) ?></span></a></li>
-          <li><a href="#compte"><span>Mon compte</span><span class="mono">—</span></a></li>
+          <li><a href="#compte"><span>Mon compte</span><span class="mono"><?= e($numero_client) ?></span></a></li>
         </ol>
       </nav>
     </div>

@@ -227,3 +227,10 @@ function barres(array $lignes, string $cle, string $valeur = 'appels', ?int $bas
     }
     return $html . '</ul>';
 }
+
+/** Téléphone lisible : « 0612345678 » → « 06 12 34 56 78 » ; tout autre format est rendu tel quel. */
+function telephone_lisible(string $numero): string
+{
+    $chiffres = preg_replace('/\D/', '', $numero);
+    return strlen($chiffres) === 10 && $chiffres[0] === '0' ? trim(chunk_split($chiffres, 2, ' ')) : $numero;
+}
