@@ -5,7 +5,7 @@
  *   Thème : choix enregistré (localStorage « conseilplus-theme ») ; sans choix, le réglage du système s'applique.
  *   Régime (data-regime : ordinaire | allege | prioritaire) : choix enregistré (« conseilplus-regime ») ; sans choix,
  *   prefers-contrast: more → prioritaire, prefers-reduced-motion: reduce → allege, sinon ordinaire.
- *   Un data-theme ou data-regime déjà écrit sur <html> par le serveur l'emporte (galerie de revue : tests/galerie.php).
+ *   Un data-theme ou data-regime déjà écrit sur <html> par le serveur l'emporte.
  *   Son empreinte CSP est recalculée automatiquement par envoyer_csp() : rien à mettre à jour à la main.
  * - theme_bouton() : le bouton soleil / lune (comportement dans js/theme.js).
  */

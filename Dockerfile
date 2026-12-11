@@ -14,6 +14,8 @@ RUN apt-get update \
 COPY docker/apache.conf /etc/apache2/conf-enabled/conseilplus.conf
 # Cookies de session protégés, version de PHP masquée (docker/securite.ini)
 COPY docker/securite.ini $PHP_INI_DIR/conf.d/securite.ini
+# Sessions en base : elles survivent aux redémarrages du conteneur (includes/session-bdd.php)
+RUN echo "auto_prepend_file = /var/www/html/includes/session-site.php" > $PHP_INI_DIR/conf.d/sessions.ini
 COPY . /var/www/html/
 
 # Les fichiers de configuration lisent les variables d'environnement (valeurs locales par défaut)

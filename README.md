@@ -169,7 +169,7 @@ curl https://conseilplus.onrender.com/api/conseils.php
 
 ## Installation locale (WAMP)
 
-1. Placer le dossier dans le `www` de WAMP (ou un lien, voir [docs/REPRISE.md](docs/REPRISE.md)).
+1. Placer le dossier dans le `www` de WAMP (ou le `htdocs` de MAMP).
 2. Copier `config.example.php` en `config.php` et `bureau/config.example.php` en
    `bureau/config.php` (valeurs locales par défaut ; clés Groq et Brevo facultatives). `db.php` est déjà dans le dépôt.
 3. Ouvrir `http://localhost/<dossier>/` : les bases `site` et `gestion` et leurs tables se créent au premier chargement.
@@ -177,7 +177,6 @@ curl https://conseilplus.onrender.com/api/conseils.php
 4. Tests : `php tests/test_pages.php`, `php tests/test_api.php`, `php tests/test_push.php`.
 
 Mise en ligne, variables d'environnement et sauvegardes : [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md).
-Reprendre le projet sur un autre PC : [docs/REPRISE.md](docs/REPRISE.md). Où en est-on : [docs/JOURNAL.md](docs/JOURNAL.md).
 
 ## Installer chez le professeur (MAMP)
 
@@ -238,7 +237,7 @@ data/          banques de contenu (fragments, Kamoulox, mots, sketchs, sigles, r
 css/ js/       css/v2/ (jetons, socle, composants, site, bureau, pages/) ; un script par fichier, chargé en defer
 assets/        polices, icônes, logo, portraits de l'équipe, images des courriels
 tests/         tests des pages, de l'API et du Web Push
-docs/          API, Bureau, déploiement, guide du correcteur, reprise, journal, captures
+docs/          API, Bureau, déploiement, guide du correcteur, captures
 docker/, Dockerfile, .github/workflows/      mise en ligne, tests, réveil, garde éveillé
 ```
 

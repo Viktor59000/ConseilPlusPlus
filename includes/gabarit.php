@@ -20,7 +20,7 @@
  *   css            feuilles en plus, chemins depuis la racine du dépôt (intégrées dans la couche « page »)
  *   scripts        scripts en plus, chemins depuis la racine (« js/v2/hall.js »), chargés en defer et versionnés
  *   bureau         true : intègre aussi css/v2/bureau.css
- *   html_attributs attributs de <html> écrits par le serveur (galerie : data-theme, data-regime forcés)
+ *   html_attributs attributs de <html> écrits par le serveur (data-theme, data-regime forcés)
  *   classe_corps   classes de <body>
  *
  * Fournit : CSP (envoyer_csp()), CSS intégré et minifié (css/v2/*.css), police préchargée, script du thème et du

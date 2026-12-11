@@ -15,6 +15,8 @@ RUN apt-get update \
 
 COPY docker/bureau/apache.conf /etc/apache2/conf-enabled/bureau.conf
 COPY docker/securite.ini $PHP_INI_DIR/conf.d/securite.ini
+# Sessions en base : elles survivent aux redémarrages du conteneur (includes/session-bdd.php)
+RUN echo "auto_prepend_file = /var/www/app/bureau/includes/session-bdd.php" > $PHP_INI_DIR/conf.d/sessions.ini
 # Tout le dépôt est copié (le Bureau réutilise quelques fichiers partagés : includes/, js/, assets/, css/),
 # mais seul bureau/ est la racine web ; le reste n'est servi que par les alias de apache.conf.
 COPY . /var/www/app/
