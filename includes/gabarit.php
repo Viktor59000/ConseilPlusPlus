@@ -117,7 +117,7 @@ function page_debut(array $meta): void
     echo '<meta property="og:image:alt" content="', e($meta['image_alt'] ?? 'ConseilPlus+ : Des conseils. C\'est déjà ça.'), '"><meta name="twitter:card" content="summary_large_image">', "\n";
     echo '<link rel="icon" href="', e($racine), 'assets/icons/favicon.ico" sizes="48x48"><link rel="icon" href="', e($racine), 'assets/icons/favicon.svg" type="image/svg+xml">', "\n";
     echo '<link rel="apple-touch-icon" href="', e($racine), 'assets/icons/apple-touch-icon.png"><link rel="manifest" href="', e($racine), 'manifest.webmanifest">', "\n";
-    echo '<meta name="theme-color" content="#E8E8E3" data-clair="#E8E8E3" data-sombre="#141412"><meta name="apple-mobile-web-app-title" content="ConseilPlus+">', "\n";
+    echo '<meta name="theme-color" content="#EFE8DA" data-clair="#EFE8DA" data-sombre="#15161B"><meta name="apple-mobile-web-app-title" content="ConseilPlus+">', "\n";
     if ($connecte) {
         echo '<meta name="csrf" content="', csrf_jeton(), '">', "\n";
     }

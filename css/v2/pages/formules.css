@@ -1,10 +1,20 @@
 /* Nos formules (produit.php) : la grille des tarifs du guichet, la fenêtre Premium, le comparatif, la FAQ. Couche « page ». */
 
-/* ---------- Grille des tarifs : un tableau d'affichage, trois colonnes bord à bord ---------- */
-.tarifs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--encre); border-left: 1px solid var(--filet-fort); }
-.tarif { position: relative; display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-6) var(--e-5) var(--e-5); border-right: 1px solid var(--filet-fort); border-bottom: 1px solid var(--filet-fort); }
-.tarif--phare { background: var(--fond); box-shadow: inset 0 4px 0 var(--encre); }
-.tarif__nom { font-size: var(--t-h3); }
+/* ---------- Grille des tarifs : trois fiches tarifaires posées sur le comptoir (refonte du 11/12/2026) ----------
+   Des feuilles, pas un tableau : chacune sur papier, coins de papier, ombre portée ; la formule phare est la
+   seule en bleu émaillé et se tient un peu plus haut, les deux autres légèrement de biais. */
+.tarifs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-6); align-items: center; padding-top: var(--e-5); }
+.tarif {
+  position: relative; display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-6) var(--e-6) var(--e-6);
+  background: var(--papier); border-radius: var(--r-papier); box-shadow: var(--ombre-papier);
+}
+.tarif:first-child { transform: rotate(-1.2deg); }
+.tarif:last-child { transform: rotate(1deg); }
+.tarif--phare { --encre: var(--sur-emaille); --encre-2: color-mix(in srgb, var(--sur-emaille) 78%, transparent); --filet: color-mix(in srgb, var(--sur-emaille) 22%, transparent); --filet-fort: color-mix(in srgb, var(--sur-emaille) 45%, transparent);
+  background: var(--emaille); color: var(--sur-emaille); padding-block: var(--e-7); box-shadow: var(--ombre-papier-haute); border-radius: var(--r-moyen); }
+.tarif--phare .bouton { --b-fond: var(--sur-emaille); --b-texte: var(--emaille); --b-bord: var(--sur-emaille); }
+:root[data-regime="allege"] .tarif { transform: none; }
+.tarif__nom { font: 400 1.75rem/1.1 var(--serif); letter-spacing: -.01em; }
 .tarif__prix { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--e-2); padding: var(--e-4) 0; border-bottom: 1px dotted var(--filet-fort); }
 .tarif__montant { font: 500 clamp(1.75rem, 1.3rem + 1.4vw, 2.75rem)/1 var(--mono); letter-spacing: -.04em; }
 .tarif__periode { color: var(--encre-2); font-size: var(--t-petit); }

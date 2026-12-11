@@ -13,8 +13,8 @@
 @layer bureau {
   :root[data-espace="bureau"] {
     --accent: var(--encre);         /* l'encre, comme sur le site ; ce qui attend l'agent est surligné */
-    --sur-accent: var(--sur-encre);
-    --accent-plein: var(--encre);
+    --sur-accent: var(--sur-emaille);
+    --accent-plein: var(--emaille);  /* bouton principal : le bleu émaillé du site */
     --laterale: 236px;
     --t-corps: .9375rem;            /* 15 px : une application se lit de près */
     --ligne: 40px;                  /* hauteur d'une ligne de tableau */
@@ -30,7 +30,8 @@
   @media (max-width: 639px) { :root[data-espace="bureau"] { --p-zone: 16px; } }
 
   .bureau { font-size: var(--t-corps); line-height: 1.5; }
-  .bureau h1 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem); letter-spacing: -.035em; line-height: 1.05; font-weight: 500; }
+  .bureau h1 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem); letter-spacing: -.01em; line-height: 1.05; font-weight: 400; }
+  .bureau h2 { font-family: var(--police); } /* titres de panneau : l'interface reste au grotesque, seul le h1 prend le sérif */
   .bureau h2 { font-size: 1rem; letter-spacing: -.005em; line-height: 1.3; font-weight: var(--g-appui); }
   .bureau h3 { font-size: .9375rem; letter-spacing: 0; line-height: 1.35; font-weight: var(--g-appui); }
   .bureau code { font: 500 .8125rem var(--mono); padding: 1px 5px; border-radius: var(--r-petit); background: var(--survol); }

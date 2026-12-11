@@ -18,8 +18,8 @@
 
 /* Le formulaire officiel : une feuille posée sur le comptoir */
 .guichet-formulaire, .guichet-porte {
-  display: grid; gap: var(--e-5); padding: var(--e-6); background: var(--fond); border: 1px solid var(--filet-fort);
-  border-radius: var(--r-papier); box-shadow: var(--ombre-papier);
+  display: grid; gap: var(--e-5); padding: var(--e-7); background: var(--fond);
+  border-radius: var(--r-papier); box-shadow: var(--ombre-papier); /* une feuille : son ombre suffit, pas de cadre */
 }
 .ecran--papier .guichet-formulaire, .ecran--papier .guichet-porte { background: var(--papier); }
 .guichet-formulaire__entete { display: grid; gap: var(--e-1); padding-bottom: var(--e-4); border-bottom: 1px solid var(--filet); }

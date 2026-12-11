@@ -16,32 +16,34 @@
      papier sur encre (bouton principal) : 16,7:1 ; encre sur surligneur #E6DE7A : 12,9:1 */
   :root {
     color-scheme: light;
-    --fond: #E8E8E3;            /* papier journal : le sol de la page */
-    --fond-2: #DEDDD6;          /* bande alternée (une marche plus sombre) */
-    --papier: #F7F7F3;          /* feuilles, cartes, champs */
+    --fond: #EFE8DA;            /* papier ivoire, chaud (refonte du 11/12/2026 : fini le gris froid) */
+    --fond-2: #E6DCC8;          /* bande alternée : un buvard */
+    --papier: #FBF7EE;          /* feuilles, cartes, champs */
     --kraft: #C9A86A;           /* chemises cartonnées (décor) */
     --kraft-onglet: #C9A86A;    /* surface kraft qui porte du texte (encre-sur-kraft dessus) */
     --kraft-ombre: #B08F52;     /* pli, tranche de la chemise */
-    --encre-sur-kraft: #181715; /* 7,9:1 */
+    --encre-sur-kraft: #1B1F2A; /* 8,6:1 */
     --laiton: #BFB21A;          /* filets, surligneur, cloche : décor seulement */
     --laiton-texte: #6E6608;
-    --surligneur: #E6DE7A;
+    --surligneur: #EADF7E;
+    --emaille: #1F3B73;         /* bleu des plaques émaillées : bouton principal, signalétique (sur-emaille 11,3:1) */
+    --sur-emaille: #FBF7EE;
     --accent: var(--encre);     /* l'interface est encre sur papier ; le rouge (--rouge) est réservé à ce qui se passe
-                                   vraiment : tampon posé, décision, erreur, suppression, requête faite (Le Bureau prend le laiton) */
-    --encre: #181715;
-    --encre-2: #4A4741;
-    --encre-pale: #57544C;      /* phrase pas encore encrée : déjà lisible (6,2:1, grand texte) */
+                                   vraiment : tampon posé, décision, erreur, suppression, requête faite */
+    --encre: #1B1F2A;           /* encre bleu-noir de stylo-plume : 14,2:1 sur fond, 16,1:1 sur papier */
+    --encre-2: #4A4E5A;         /* 7,3:1 sur fond, 8,3:1 sur papier */
+    --encre-pale: #5A5E69;
     --rouge: #C8102E;
     --vert: #2F5D50;
-    --contour: #7D7A70;
-    --filet: rgba(24, 23, 21, .16);
-    --filet-fort: rgba(24, 23, 21, .42);
-    --fond-erreur: #F4DEDF;
-    --fond-ok: #DCE7E2;
-    --fond-attention: #EEE9C4;
-    --sur-encre: #F7F7F3;       /* texte posé sur l'encre (bouton principal, bande sombre) */
+    --contour: #7A7668;
+    --filet: rgba(27, 31, 42, .15);
+    --filet-fort: rgba(27, 31, 42, .40);
+    --fond-erreur: #F4DEDA;
+    --fond-ok: #DDE6DA;
+    --fond-attention: #F0E6BC;
+    --sur-encre: #FBF7EE;       /* texte posé sur l'encre (bande sombre) */
     --tampon-melange: multiply; /* l'encre du tampon se mélange au papier */
-    --theme-couleur: #E8E8E3;   /* barre du navigateur (meta theme-color) */
+    --theme-couleur: #EFE8DA;   /* barre du navigateur (meta theme-color) */
 
     /* Ombres : RÉSERVÉES AUX PAPIERS (feuille, attestation, ticket, chemise). Les panneaux et cartes restent à plat. */
     --ombre-papier: 0 1px 0 rgba(24, 23, 21, .10), 0 2px 3px -1px rgba(24, 23, 21, .10), 0 22px 36px -22px rgba(24, 23, 21, .45);
@@ -51,6 +53,9 @@
        (numéros de dossier, tickets, tampons, champs officiels). Échelle 1440 / 390 px. */
     --police: "Schibsted Grotesk", "Schibsted repli", Arial, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    /* Titres : un sérif humaniste d'imprimerie (celui des formulaires et des plaques), présent sur les systèmes :
+       aucun téléchargement de police. Le grotesque garde le texte courant et l'interface. */
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
     --echelle-texte: 1;                                   /* 1,125 en régime prioritaire */
     --t-h1: clamp(2.375rem, 1.55rem + 3.4vw, 4.5rem);     /* 38 → 72 */
     --t-h2: clamp(1.875rem, 1.4rem + 1.95vw, 3rem);       /* 30 → 48 */
@@ -79,11 +84,12 @@
     --pad-bas: 72px;
     --colonne-gap: 24px;
 
-    /* Rayons : une feuille a des coins, pas des arrondis */
-    --r-papier: 2px;
-    --r-petit: 4px;             /* champs, boutons */
-    --r-moyen: 6px;             /* cartes, panneaux */
-    --r-grand: 10px;            /* cadres d'image */
+    /* Rayons : les papiers ont des coins ; tout ce qui n'est pas du papier s'arrondit */
+    --r-papier: 3px;            /* une feuille garde ses coins */
+    --r-petit: 8px;             /* champs */
+    --r-bouton: 999px;          /* boutons : des jetons ronds, plus des touches carrées */
+    --r-moyen: 16px;            /* cartes, panneaux, plaques */
+    --r-grand: 24px;            /* cadres d'image */
     --r-pastille: 999px;
 
     /* Mouvement */
@@ -110,28 +116,28 @@
      contour #85827A : 4,8:1 sur fond, 4,1:1 sur papier */
   :root[data-theme="sombre"] {
     color-scheme: dark;
-    --fond: #141412; --fond-2: #1C1C19; --papier: #232320;
+    --fond: #15161B; --fond-2: #1C1D23; --papier: #23242B;
     --kraft: #8C7444; --kraft-onglet: #BFA06C; --kraft-ombre: #6B5733; --encre-sur-kraft: #141412;
     --laiton: #D9CB3A; --laiton-texte: #D9CB3A; --surligneur: #5B5517;
-    --encre: #EDEDE6; --encre-2: #B9B6AB; --encre-pale: #ABA89D;
+    --encre: #EEEBE3; --encre-2: #B8B6AE; --encre-pale: #ABA89D;
     --rouge: #FF5F6D; --vert: #6FB3A0; --contour: #85827A;
     --filet: rgba(237, 237, 230, .14); --filet-fort: rgba(237, 237, 230, .4);
     --fond-erreur: #3A1A1D; --fond-ok: #18302A; --fond-attention: #34311A;
-    --sur-encre: #141412; --tampon-melange: screen; --theme-couleur: #141412;
+    --sur-encre: #141412; --tampon-melange: screen; --theme-couleur: #141412; --emaille: #9DB7EA; --sur-emaille: #141821;
     --ombre-papier: 0 1px 0 rgba(0, 0, 0, .5), 0 22px 36px -20px rgba(0, 0, 0, .85);
     --ombre-papier-haute: 0 1px 0 rgba(0, 0, 0, .5), 0 30px 46px -22px rgba(0, 0, 0, .9);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="clair"]) {
       color-scheme: dark;
-      --fond: #141412; --fond-2: #1C1C19; --papier: #232320;
+      --fond: #15161B; --fond-2: #1C1D23; --papier: #23242B;
       --kraft: #8C7444; --kraft-onglet: #BFA06C; --kraft-ombre: #6B5733; --encre-sur-kraft: #141412;
       --laiton: #D9CB3A; --laiton-texte: #D9CB3A; --surligneur: #5B5517;
-      --encre: #EDEDE6; --encre-2: #B9B6AB; --encre-pale: #ABA89D;
+      --encre: #EEEBE3; --encre-2: #B8B6AE; --encre-pale: #ABA89D;
       --rouge: #FF5F6D; --vert: #6FB3A0; --contour: #85827A;
       --filet: rgba(237, 237, 230, .14); --filet-fort: rgba(237, 237, 230, .4);
       --fond-erreur: #3A1A1D; --fond-ok: #18302A; --fond-attention: #34311A;
-      --sur-encre: #141412; --tampon-melange: screen; --theme-couleur: #141412;
+      --sur-encre: #141412; --tampon-melange: screen; --theme-couleur: #141412; --emaille: #9DB7EA; --sur-emaille: #141821;
       --ombre-papier: 0 1px 0 rgba(0, 0, 0, .5), 0 22px 36px -20px rgba(0, 0, 0, .85);
       --ombre-papier-haute: 0 1px 0 rgba(0, 0, 0, .5), 0 30px 46px -22px rgba(0, 0, 0, .9);
     }
