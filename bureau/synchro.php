@@ -39,7 +39,7 @@ require __DIR__ . '/includes/haut.php';
 
 <div class="zone">
   <div class="grille-b">
-    <section class="panneau synchro-b s-7" aria-labelledby="titre-lancer">
+    <section class="panneau synchro-b s-12" aria-labelledby="titre-lancer">
       <div class="panneau__tete"><h2 id="titre-lancer">Guichet du site</h2>
         <span class="note-b">Dernière synchro : <?= $derniere ? date_courte($derniere['date_releve']) . ($derniere['agent'] ? ', par ' . e($derniere['agent']) : '') : 'jamais' ?></span></div>
       <div class="synchro-b__corps">
@@ -70,8 +70,8 @@ require __DIR__ . '/includes/haut.php';
 <?php endif; ?>
     </section>
 
-    <section class="panneau s-5" aria-labelledby="titre-fonctionnement">
-      <div class="panneau__tete"><h2 id="titre-fonctionnement">Ce que fait la synchro, dans l'ordre</h2></div>
+    <details class="panneau s-12 repli-b">
+      <summary class="panneau__tete"><h2 id="titre-fonctionnement">Ce que fait la synchro, dans l'ordre</h2></summary>
       <ol class="etapes-b">
         <li><strong>Elle lit les inscriptions nouvelles du site</strong><code>GET /api/inscriptions.php?statut=nouveau</code></li>
         <li><strong>Elle les range dans la table inscris</strong><span class="note-b">sans doublon : <code>remote_id</code> est unique</span></li>
@@ -80,7 +80,7 @@ require __DIR__ . '/includes/haut.php';
         <li><strong>Elle retire du site les rendez-vous passés</strong><code>DELETE /api/inscriptions.php {"ids":[…]}</code></li>
       </ol>
       <p class="vide">Une inscription dont le marquage a échoué reste « nouveau » sur le site : la synchro suivante la retrouve et la marque, sans la recréer. Le cabinet appelle cela de la redondance maîtrisée.</p>
-    </section>
+    </details>
   </div>
 
   <section class="panneau" aria-labelledby="titre-historique">

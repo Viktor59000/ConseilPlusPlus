@@ -41,7 +41,7 @@ require __DIR__ . '/includes/haut.php';
 
 <div class="zone">
   <div class="grille-b">
-    <section class="panneau s-7" aria-labelledby="titre-csv">
+    <section class="panneau s-12" aria-labelledby="titre-csv">
       <div class="panneau__tete"><h2 id="titre-csv">Inscrits au guichet</h2><span class="note-b">Table <code>inscris</code></span></div>
       <div class="panneau__corps">
         <form class="formulaire-b" method="post" action="export-inscrits.php">
@@ -69,8 +69,8 @@ require __DIR__ . '/includes/haut.php';
       </div>
     </section>
 
-    <section class="panneau s-5" aria-labelledby="titre-autres">
-      <div class="panneau__tete"><h2 id="titre-autres">Autres exports</h2></div>
+    <details class="panneau s-12 repli-b">
+      <summary class="panneau__tete"><h2 id="titre-autres">Autres exports et sauvegardes</h2></summary>
       <ul class="lignes lignes--hautes">
         <li><span class="reste"><strong>Dossiers (réclamations)</strong><br><span class="note-b">Tous les dossiers, sans les notes internes. Pour une sélection : le registre.</span></span>
           <form class="pousse" method="post" action="export-dossiers.php"><?= csrf_champ() ?><button class="mini" type="submit">CSV</button></form></li>
@@ -80,7 +80,7 @@ require __DIR__ . '/includes/haut.php';
           <form class="pousse" method="post" action="export.php"><?= csrf_champ() ?><button class="mini" name="base" value="gestion" type="submit">.sql</button></form></li>
       </ul>
       <p class="vide">Les sauvegardes contiennent les adresses email et les mots de passe chiffrés : à garder en lieu sûr.</p>
-    </section>
+    </details>
   </div>
 </div>
 <?php require __DIR__ . '/includes/bas.php'; ?>

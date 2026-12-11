@@ -467,4 +467,10 @@
   .tiroir-b { margin-top: var(--e-6); }
   .tiroir-b > summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; color: var(--encre-2); font-weight: 600; }
   .tiroir-b[open] > summary { margin-bottom: var(--e-4); }
+  /* Panneau repliable : l'intitulé reste visible, le contenu s'ouvre au clic (+ / −) */
+  .repli-b > summary { cursor: pointer; list-style: none; }
+  .repli-b > summary::-webkit-details-marker { display: none; }
+  .repli-b > summary h2::after { content: "  +" / ""; color: var(--encre-2); font-weight: 400; }
+  .repli-b[open] > summary h2::after { content: "  −" / ""; }
+  .repli-b:not([open]) > summary { border-bottom: 0; }
 }
