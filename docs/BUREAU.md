@@ -5,7 +5,7 @@ les demandes de contact et les inscriptions aux rendez-vous arrivent uniquement 
 `api/inscriptions.php`, clé `X-API-Key`).
 
 - En local : http://localhost/Site/bureau/
-- En ligne : https://conseilplus.onrender.com/bureau/
+- En ligne : https://conseilplus-bureau-k8w7.onrender.com (service Render distinct ; l’ancienne adresse /bureau/ du site y redirige)
 
 ## Fonctionnement
 
@@ -29,7 +29,7 @@ les demandes de contact et les inscriptions aux rendez-vous arrivent uniquement 
      le dossier reste au Bureau avec sa date de purge. Case de confirmation obligatoire (`bureau/purge.php`).
    - **Boucle retour** : au classement (email envoyé ou réponse archivée), le Bureau dépose aussi la réponse sur le site
      (`PATCH /api/contacts.php?id=…` avec `{ "statut": "repondu", "reponse": … }`) : le client qui était connecté en
-     écrivant la lit dans « Mon compte ». Si le site ne répond pas, le dossier est quand même classé et l'annonce le dit :
+     écrivant la lit dans « Mon dossier ». Si le site ne répond pas, le dossier est quand même classé et l'annonce le dit :
      le bouton « Redéposer sur le site » refait seulement ce dépôt, sans renvoyer d'email. Demande déjà supprimée
      sur le site (par le client ou par une purge) : `404`, signalé sans erreur.
 4. **Tableau de bord** : chiffres (dont le nombre de dossiers en retard), « Mes dossiers », « En retard » (échéance
@@ -133,6 +133,7 @@ Pas de clé étrangère sur les nouvelles colonnes : la base locale (WAMP) crée
   le Bureau appelle l'API à l'intérieur du conteneur (`URL_INTERNE`).
 - **Premier agent** : à la première ouverture, la page de connexion propose de créer le compte ; elle demande la
   **clé d'API** du site, pour que personne d'autre ne puisse s'approprier le Bureau.
+- **Autres agents** : page **Agents** (tiroir « Autres outils ») : ajouter un collègue ou un compte de démonstration, retirer un agent (ses dossiers restent, sans responsable). Mots de passe hachés par `password_hash()`.
 
 ## Sécurité
 
