@@ -29,7 +29,7 @@ page_debut([
 <section class="doc-entete" data-enter aria-labelledby="doc-titre">
   <div class="conteneur">
     <h1 id="doc-titre">L'API du cabinet</h1>
-    <p class="chapeau">Des conseils absurdes, maintenant au format JSON. Le site, l'appli Android, le widget et le logiciel de gestion « Le Bureau » passent tous par elle.</p>
+    <p class="chapeau">Des conseils absurdes, maintenant au format JSON. Le site et le logiciel de gestion « Le Bureau » passent tous deux par elle.</p>
   </div>
 </section>
 

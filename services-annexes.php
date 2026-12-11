@@ -26,7 +26,6 @@ $services = [
     ['diagnostic.php', 'Quel client êtes-vous ?', 'Le conseiller moyen', 'Ouvert, résultat connu d\'avance', true],
     ['attestation.php', 'Documents officiels', 'Le doyen', 'Ouvert, tampon encré ce matin', true],
     ['feuilleton.php', 'Le feuilleton', 'La troupe du cabinet', 'Un épisode par semaine', true],
-    ['application.php', 'L\'application', 'Le service mobile', 'Ouvert, même hors ligne', true],
 ];
 
 page_debut([

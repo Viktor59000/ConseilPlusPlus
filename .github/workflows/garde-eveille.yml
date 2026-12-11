@@ -28,7 +28,7 @@ jobs:
           while [ "$(date +%s)" -lt "$fin" ]; do
             curl --silent --show-error --max-time 120 -o /dev/null \
               -w "$(date +%H:%M) HTTP %{http_code} en %{time_total} s\n" \
-              https://conseilplus.onrender.com/api/widget.php || true
+              https://conseilplus.onrender.com/api/conseils.php || true
             # Le Bureau, hébergé à part : sa page de connexion suffit à le garder éveillé
             curl --silent --show-error --max-time 120 -o /dev/null \
               -w "$(date +%H:%M) Bureau HTTP %{http_code} en %{time_total} s\n" \

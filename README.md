@@ -10,8 +10,7 @@
 <p align="center">
   <a href="https://conseilplus.onrender.com"><strong>conseilplus.onrender.com</strong></a> ·
   <a href="https://conseilplus.onrender.com/developpeurs.php">L'API</a> ·
-  <a href="https://conseilplus-bureau-k8w7.onrender.com">Le Bureau</a> ·
-  <a href="https://github.com/Viktor59000/ConseilPlusPlus/releases/download/android/conseilplus.apk">Appli Android</a><br><br>
+  <a href="https://conseilplus-bureau-k8w7.onrender.com">Le Bureau</a><br><br>
   <a href="https://github.com/Viktor59000/ConseilPlusPlus/actions/workflows/tests.yml"><img src="https://github.com/Viktor59000/ConseilPlusPlus/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
 </p>
 
@@ -108,9 +107,7 @@ et la réponse s'affiche dans « Mon dossier ». Les autres la reçoivent seulem
 - **Espace client** : Mon conseil, une **Consultation** (questionnaire inutile et verdict de l'IA), **Le Duel**
   (partie en 100 points contre le cabinet), **Mon carnet**, **Mon dossier** : mes rendez-vous, mes demandes de conseil, leur statut et
   la réponse du cabinet, suppression des demandes et du compte (RGPD).
-- **Mobile** : site installable, notification quotidienne du mot du jour (Web Push écrit à la main), **appli Android**
-  avec son widget « Le Petit Moyen » ([`android/`](android/), APK construit et publié par
-  [`android.yml`](.github/workflows/android.yml), clé de signature hors du dépôt), partage d'un conseil en image story.
+- **Mobile** : site installable (PWA), notification quotidienne du mot du jour (Web Push écrit à la main), partage d'un conseil en image story.
 - **Le Bureau** ([`bureau/`](bureau/), [docs/BUREAU.md](docs/BUREAU.md)) : un tableau de liège où sont épinglées les
   demandes à traiter (« Répondre » ouvre directement la réponse), gestion des **agents**, relève les demandes par l'API, dossiers avec
   **affectation** à un agent et **échéance**, **notes internes**, historique des autres demandes de la même personne,
@@ -122,7 +119,7 @@ et la réponse s'affiche dans « Mon dossier ». Les autres la reçoivent seulem
 
 ```mermaid
 flowchart LR
-    V([Visiteur]) -->|navigateur, appli, widget| S[Site vitrine<br/>PHP]
+    V([Visiteur]) -->|navigateur| S[Site vitrine<br/>PHP]
     S -->|POST /contacts| A{{API REST<br/>api/*.php}}
     S --- B[(Base « site »<br/>TiDB Cloud)]
     A --- B
@@ -149,7 +146,7 @@ La liste des routes n'est écrite qu'à un seul endroit, [`data/api.php`](data/a
 - la description **OpenAPI 3.1** (à importer dans Postman, Insomnia ou Swagger UI) :
   [en ligne](https://conseilplus.onrender.com/api/openapi.php) ou `/api/v1/` en local.
 
-Ressources : contacts, inscriptions aux rendez-vous, conseils, mot du jour (et modération du mot de demain), horoscope, widget, votes, notifications,
+Ressources : contacts, inscriptions aux rendez-vous, conseils, mot du jour (et modération du mot de demain), horoscope, votes, notifications,
 carnet du client, statistiques, sauvegarde, clés d'application. Principes (clés et droits, journal, limites de débit,
 versions, pagination) et exemples `curl` des parcours importants : [docs/API.md](docs/API.md).
 
@@ -230,20 +227,19 @@ index.php, contact.php, guichet.php, produit.php, services-annexes.php    pages 
 cabinet.php, petit-moyen.php, feuilleton.php                                 depuis Services annexes
 messmerde.php, stagiaire.php, standard.php, attestation.php, diagnostic.php  services de l'équipe
 login.php, conseil.php, consultation.php, duel.php, carnet.php, compte.php    espace client
-mot-de-passe-oublie.php, reinitialiser.php, developpeurs.php, application.php, erreur-404.php
+mot-de-passe-oublie.php, reinitialiser.php, developpeurs.php, erreur-404.php
 mentions-legales.php, confidentialite.php, accessibilite.php, plan-du-site.php
 auth/          connexion, inscription, déconnexion (code du cours, non modifié)
-api/           l'API REST (contacts, conseils, mot-du-jour, horoscope, widget, votes, notifications,
+api/           l'API REST (contacts, conseils, mot-du-jour, horoscope, votes, notifications,
                mes-conseils, statistiques, export, cles, openapi)
 bureau/        Le Bureau, logiciel de gestion (sa propre base « gestion »)
 includes/      init, BDD et schéma, client HTTP, squelette de l'API, IA, courriels, Web Push, sécurité, générateurs
 data/          banques de contenu (fragments, Kamoulox, mots, sketchs, sigles, règlement, formulaires…) et routes de l'API
 css/ js/       css/v2/ (jetons, socle, composants, site, bureau, pages/) ; un script par fichier, chargé en defer
 assets/        polices, icônes, logo, portraits de l'équipe, images des courriels
-android/       appli Android et son widget (APK construit par GitHub Actions)
 tests/         tests des pages, de l'API et du Web Push
 docs/          API, Bureau, déploiement, reprise, journal, idées, images, captures ; design-system/ : la charte
-docker/, Dockerfile, .github/workflows/      mise en ligne, tests, réveil, garde éveillé, appli Android
+docker/, Dockerfile, .github/workflows/      mise en ligne, tests, réveil, garde éveillé
 ```
 
 ## Crédits

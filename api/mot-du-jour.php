@@ -10,7 +10,7 @@
  * PATCH  ?date=<demain>  Corrige les textes du mot de demain (clé « ecriture ») → 200 | 404 | 409 | 422
  * DELETE ?date=<demain>  Rejette le mot de demain (clé « ecriture »)        → 204 | 404 | 409
  *
- * GET public, sans clé (widget téléphone) : sans clé, on ne publie pas à l'avance (404 pour demain).
+ * GET public, sans clé (lecture publique) : sans clé, on ne publie pas à l'avance (404 pour demain).
  * Modération : seul le mot de DEMAIN se relit, se corrige ou se rejette ; un jour publié ne se réécrit pas (409).
  * POST : clé avec le droit « ecriture » (il déclenche l'IA), 3 appels par minute.
  */
