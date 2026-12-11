@@ -1,7 +1,7 @@
 <?php
 /**
  * En-tête des pages du Bureau : application à barre latérale fine (« La Salle de tri »).
- * Attend $titre ; si un agent est connecté : $agent, $bdd et $page (clé de ONGLETS_BUREAU ou RESTE_BUREAU).
+ * Attend $titre ; si un agent est connecté : $agent, $bdd et $page (clé d'une page de NAV_BUREAU).
  * Facultatif : $scripts (scripts de bureau/js/ en plus de bureau.js), $classe_corps.
  * Sans agent (connexion), la page n'a pas de barre latérale : elle remplit seule le <main>.
  * Thème : comme le site, celui du système par défaut ; le choix de l'agent est gardé dans le cookie bureau_theme
@@ -50,18 +50,14 @@ envoyer_csp();
   <nav class="laterale" id="laterale" aria-label="Le Bureau">
     <a class="laterale__marque" href="tableau.php"><?= logo_bureau('logo-laterale') ?>
       <span class="laterale__nom"><strong>Le Bureau</strong><span>Logiciel de gestion</span></span></a>
-    <p class="laterale__groupe visuellement-cache" id="nav-onglets">Onglets</p>
-    <ul aria-labelledby="nav-onglets">
-<?php foreach (ONGLETS_BUREAU as $cle => [$adresse, $libelle, $picto]): ?>
-      <li><a class="nav-b" href="<?= $adresse ?>"<?= $page === $cle ? ' aria-current="page"' : '' ?>><?= picto_bureau($picto) ?><span><?= e($libelle) ?></span><?php if (!empty($compteurs[$cle])): ?><span class="nav-b__compte" title="Rendez-vous à venir à traiter"><?= $compteurs[$cle] ?><span class="visuellement-cache"> à traiter</span></span><?php endif; ?></a></li>
+<?php $n = 0; foreach (NAV_BUREAU as $groupe => $liens): $n++; ?>
+    <p class="laterale__groupe<?= $groupe === '' ? ' visuellement-cache' : '' ?>" id="nav-<?= $n ?>"><?= e($groupe ?: 'Accueil') ?></p>
+    <ul aria-labelledby="nav-<?= $n ?>">
+<?php foreach ($liens as $cle => [$adresse, $libelle, $picto]): ?>
+      <li><a class="nav-b" href="<?= $adresse ?>"<?= $page === $cle ? ' aria-current="page"' : '' ?>><?= picto_bureau($picto) ?><span><?= e($libelle) ?></span><?php if (!empty($compteurs[$cle])): ?><span class="nav-b__compte" title="À traiter"><?= $compteurs[$cle] ?><span class="visuellement-cache"> à traiter</span></span><?php endif; ?></a></li>
 <?php endforeach; ?>
     </ul>
-    <p class="laterale__groupe" id="nav-reste">Dossiers et outils</p>
-    <ul aria-labelledby="nav-reste">
-<?php foreach (RESTE_BUREAU as $cle => [$adresse, $libelle, $picto]): ?>
-      <li><a class="nav-b" href="<?= $adresse ?>"<?= $page === $cle ? ' aria-current="page"' : '' ?>><?= picto_bureau($picto) ?><span><?= e($libelle) ?></span><?php if (!empty($compteurs[$cle])): ?><span class="nav-b__compte" title="Dossiers à traiter"><?= $compteurs[$cle] ?><span class="visuellement-cache"> à traiter</span></span><?php endif; ?></a></li>
 <?php endforeach; ?>
-    </ul>
     <div class="laterale__pied">
       <a class="nav-b" href="<?= e(url_publique()) ?>/"><?= picto_bureau('site') ?><span>Voir le site</span></a>
       <div class="laterale__agent">

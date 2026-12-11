@@ -35,7 +35,7 @@ if ($complet) {
 page_debut([
     'titre' => 'Quel client êtes-vous ?',
     'description' => 'Le diagnostic du conseiller moyen, guichet n° 1 : sept questions pour savoir quel client moyen vous êtes. Résultat garanti moyen, verdict tamponné.',
-    'page' => 'guichet',
+    'page' => 'annexes',
     'css' => ['css/v2/pages/epreuves.css'],
     'scripts' => ['js/partage.js'],
 ]);

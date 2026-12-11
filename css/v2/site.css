@@ -97,7 +97,11 @@
   @media (max-width: 639px) {
     .entete__logo { height: 28px; }
     .entete__dossier .bouton__libelle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .entete__dossier { width: 48px; padding: 0; }
+    .entete__dossier { width: 44px; padding: 0; }
+    /* Logo et quatre boutons sur une seule ligne dès 320 px (44 px chacun, la taille tactile minimale) */
+    .entete__in { gap: var(--e-2); }
+    .entete__outils { gap: 4px; }
+    .entete__outils > :is(button, a) { min-width: 44px; width: 44px; height: 44px; }
   }
 
   /* ---------- Ticket du visiteur dans l'en-tête : son prochain rendez-vous, de page en page ---------- */

@@ -78,7 +78,7 @@ $victoire = $partie['gagnant'] === 'joueur';
 page_debut([
     'titre' => 'Le Duel',
     'description' => 'Guichet n° 4 : affrontez le cabinet ConseilPlus+ en 100 points, à coups de phrases absurdes. Règlement disponible sur demande, puis égaré.',
-    'page' => 'guichet',
+    'page' => 'annexes',
     'robots' => 'noindex',
     'css' => ['css/v2/pages/epreuves.css'],
     'scripts' => ['js/duel.js'],

@@ -26,7 +26,7 @@ $types = ['texte' => 'text', 'nombre' => 'number', 'date' => 'date'];
 page_debut([
     'titre' => 'Les attestations',
     'description' => 'Le Service des documents officiels de ConseilPlus+ : conseil non suivi, client moyen, avis favorable… Formulaire du jour rempli, attestation tamponnée par le doyen du cabinet.',
-    'page' => 'guichet',
+    'page' => 'annexes',
     'css' => ['css/v2/pages/epreuves.css'],
     'scripts' => ['js/attestation.js'],
 ]);

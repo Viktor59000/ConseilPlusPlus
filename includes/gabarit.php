@@ -38,10 +38,14 @@ require_once __DIR__ . '/guichets.php';
 /** Entrées du menu principal : clé de page => [adresse, libellé, pictogramme (includes/ui/pictos.php)]. */
 // Menu resserré à l'essentiel : le guichet (prendre rendez-vous) et la publication du cabinet. « Mon dossier » est à
 // droite ; le Hall est le logo ; le reste (Personnel, Réclamations, Messmerde, standard…) passe par les Services annexes.
+// Menu principal : ce que le visiteur vient faire, dans l'ordre où il le cherche (refonte du 11/12/2026).
+// Les libellés disent la chose (« Rendez-vous ») ; le vocabulaire du cabinet reste dans les pages.
 const MENU_SITE = [
-    'guichet' => ['guichet.php', 'Le Guichet', 'guichet'],
+    'guichet' => ['guichet.php', 'Rendez-vous', 'guichet'],
+    'formules' => ['produit.php', 'Nos formules', 'tampon'],
+    'cabinet' => ['cabinet.php', 'Le cabinet', 'sonnette'],
     'petit-moyen' => ['petit-moyen.php', 'Le Petit Moyen', 'plume'],
-    'annexes' => ['services-annexes.php', 'Services annexes', 'tampon'],
+    'annexes' => ['services-annexes.php', 'Services annexes', 'casier'],
 ];
 
 /** Feuilles du nouveau site intégrées dans la page, minifiées, chemins des polices réécrits depuis la page. */
@@ -160,7 +164,7 @@ function page_fin(): void
     $meta = $GLOBALS['gabarit_meta'] ?? [];
     $racine = (string) ($meta['racine'] ?? '');
     $colonnes = [
-        'Services' => [['guichet.php', 'Le Guichet'], ['compte.php', 'Mon dossier'], ['petit-moyen.php', 'Le Petit Moyen'], ['services-annexes.php', 'Services annexes'], ['produit.php', 'Nos formules']],
+        'Services' => [['guichet.php', 'Rendez-vous'], ['produit.php', 'Nos formules'], ['compte.php', 'Mon dossier'], ['petit-moyen.php', 'Le Petit Moyen'], ['services-annexes.php', 'Services annexes'], ['produit.php', 'Nos formules']],
         'Le cabinet' => [['index.php', 'Le Hall'], ['cabinet.php', 'Le Personnel'], ['contact.php', 'Réclamations'], ['plan-du-site.php', 'Plan du site']],
         'Légal' => [['mentions-legales.php', 'Mentions légales'], ['confidentialite.php', 'Confidentialité'], ['accessibilite.php', 'Accessibilité']],
         'Partenaires' => [['developpeurs.php', 'Espace partenaires'], ['application.php', 'L\'application']],

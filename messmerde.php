@@ -14,6 +14,7 @@ $retro = prediction_retroactive();
 
 page_debut([
     'titre' => 'Les expériences de Messmerde',
+    'page' => 'annexes',
     'description' => "Messmerde, mentaliste du cabinet ConseilPlus+, lit dans vos pensées avec une précision moyenne : une vingtaine d'expériences, un interrogatoire, des prédictions rétroactives, que des évidences.",
     'css' => ['css/v2/pages/messmerde.css'],
     'scripts' => ['js/messmerde.js', 'js/partage.js'],
